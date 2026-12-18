@@ -13,6 +13,7 @@
 - [3. 高频报错速查（insufficient_quota / add-phone）](#3-高频报错速查insufficient_quota--add-phone)
 - [4. 官方免费与开源福利入口](#4-官方免费与开源福利入口)
 - [5. 延伸阅读与完整图文教程](#5-延伸阅读与完整图文教程)
+- [6. 专题文档：国内 GPT 怎么充值](docs/chatgpt-recharge-guide.md)
 
 ## 1. 一键诊断脚本（不打印明文 Key）
 
@@ -61,8 +62,11 @@ Get-ChildItem Env:OPENAI*
 - OpenAI Codex for Open Source（活跃开源项目维护者申请）：https://developers.openai.com/community/codex-for-oss
 
 ## 5. 延伸阅读与完整图文教程
+- [GPT 怎么充值？2026 国内 ChatGPT Plus / Pro 与 API 充值完整指南（本仓库专题文档）](docs/chatgpt-recharge-guide.md)
+- [Codex 登录与手机验证 6 项深度诊断工具（OAuth / IPv6 / ASN / HLR 排查）](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
 - [Codex 怎么充值？2026 Plus/Pro 订阅、点数加购与 API 完整教程](https://gptwelfare.com/guides/codex-recharge/)（AI 福利站）
 - [GPT 怎么充值？ChatGPT Plus 开通与 OpenAI API 排查教程](https://gptwelfare.com/guides/gpt-recharge/)（AI 福利站）
 - [Codex 免费福利申请与手机短信接码避坑指南](https://gptwelfare.com/guides/codex-welfare-sms-guide/)（AI 福利站）
 - [Codex 入门教程：安装登录、首个项目与用量检查](https://goodshopit.online/blog/codex-getting-started)
 - [Codex 点数是什么？与 Plus、Pro 订阅及 API 额度的区别](https://goodshopit.online/blog/plans-and-codex-credits)
+- [GPT 充值方式与商品区别（实时价格与库存核对）](https://goodshopit.online/blog/gpt-recharge-options)
