@@ -1,24 +1,44 @@
-# OpenAI Codex 中文上手与计费排坑清单（2026）
+# OpenAI Codex 中文上手、环境变量诊断与计费排坑清单（2026）
 
-面向中文开发者的 OpenAI Codex（桌面端 / VS Code 插件 / Codex CLI）实操核对清单，重点解决首次登录 `add-phone` 验证、Plus 订阅与 API Key 扣费冲突、周期配额触顶选型等高频问题。
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Guide](https://img.shields.io/badge/Codex%20%E5%85%85%E5%80%BC%E6%8C%87%E5%8D%97-2026-blue)](https://gptwelfare.com/guides/codex-recharge/)
+
+面向中文开发者的 OpenAI Codex（桌面端 / VS Code 插件 / Codex CLI）实操核对清单与轻量自检脚本，重点解决首次登录 `auth.openai.com/add-phone` 验证、开通 Plus 后仍报 `insufficient_quota`（`OPENAI_API_KEY` 冲突）、以及 Plus 订阅 / Codex 点数加购 / API 额度选型问题。
+
+> **English TL;DR:** Troubleshooting checklist and zero-secret environment diagnostic scripts (`scripts/check-codex-env.sh` & `scripts/check-codex-env.ps1`) for **OpenAI Codex CLI / App** billing conflicts (`insufficient_quota` caused by leftover `OPENAI_API_KEY` when signed in with ChatGPT Plus/Pro), `auth.openai.com/add-phone` SMS verification checks, and comparing ChatGPT Plus/Pro subscriptions vs. Codex Credits vs. API billing.
 
 ## 目录
-- [1. 两种计费模式速查](#1-两种计费模式速查)
-- [2. 高频报错速查（insufficient_quota / add-phone）](#2-高频报错速查insufficient_quota--add-phone)
-- [3. 官方免费与开源福利入口](#3-官方免费与开源福利入口)
-- [4. 延伸阅读与完整图文教程](#4-延伸阅读与完整图文教程)
+- [1. 一键诊断脚本（不打印明文 Key）](#1-一键诊断脚本不打印明文-key)
+- [2. 两种计费模式速查](#2-两种计费模式速查)
+- [3. 高频报错速查（insufficient_quota / add-phone）](#3-高频报错速查insufficient_quota--add-phone)
+- [4. 官方免费与开源福利入口](#4-官方免费与开源福利入口)
+- [5. 延伸阅读与完整图文教程](#5-延伸阅读与完整图文教程)
 
-## 1. 两种计费模式速查
+## 1. 一键诊断脚本（不打印明文 Key）
+
+已开通 ChatGPT Plus 却在终端报 `insufficient_quota`？先运行仓库内自检脚本，排查是否残留 `OPENAI_API_KEY` / `OPENAI_BASE_URL` 导致 CLI 误走 API 计费：
+
+```bash
+# macOS / Linux
+bash scripts/check-codex-env.sh
+```
+
+```powershell
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1
+```
+
+## 2. 两种计费模式速查
 
 | 使用方式 | 实际消耗来源 | 是否受 `OPENAI_API_KEY` 影响 | 适用场景 |
 | :--- | :--- | :--- | :--- |
 | 账号登录（Sign in with ChatGPT） | ChatGPT Plus / Pro 订阅配额 + 可选 Codex Credits 点数加购 | 若终端残留环境变量，CLI 可能误走 API 计费 | 日常主力开发 + 网页聊天 |
 | API Key 接入（官方 / 自定义 Base URL） | OpenAI API 组织预付余额或第三方中转 API 额度包 | 直接由配置的 Key 与 Base URL 决定 | 自动化脚本、短期大流量冲刺、无客户端验证场景 |
 
-## 2. 高频报错速查（insufficient_quota / add-phone）
+## 3. 高频报错速查（insufficient_quota / add-phone）
 
 ### Q1: 已开通 ChatGPT Plus，但 Codex CLI 提示 `insufficient_quota`
-检查当前终端是否残留旧的 `OPENAI_API_KEY`：
+检查当前终端是否残留旧的 `OPENAI_API_KEY`（可直接运行上方脚本，或手动核对）：
 
 ```bash
 # macOS / Linux
@@ -32,15 +52,15 @@ Get-ChildItem Env:OPENAI*
 
 ### Q2: 首次登录卡在 `auth.openai.com/add-phone`
 - 确保浏览器 OAuth 回调页与客户端处于同一稳定网络节点。
-- 避免使用公开免费接码站与常规 VoIP 虚拟号段。
+- 避免使用公开免费接码站与常规 VoIP 虚拟号段（如 Google Voice）。
 - 输入号码前先选好国家区号，勿重复输入国家码，通道选择 SMS。
 - 验证通过后建议立即开启本地 TOTP 2FA 验证器。
 
-## 3. 官方免费与开源福利入口
+## 4. 官方免费与开源福利入口
 - OpenAI Codex 官方文档与 CLI 仓库：https://github.com/openai/codex
 - OpenAI Codex for Open Source（活跃开源项目维护者申请）：https://developers.openai.com/community/codex-for-oss
 
-## 4. 延伸阅读与完整图文教程
+## 5. 延伸阅读与完整图文教程
 - [Codex 怎么充值？2026 Plus/Pro 订阅、点数加购与 API 完整教程](https://gptwelfare.com/guides/codex-recharge/)（AI 福利站）
 - [GPT 怎么充值？ChatGPT Plus 开通与 OpenAI API 排查教程](https://gptwelfare.com/guides/gpt-recharge/)（AI 福利站）
 - [Codex 免费福利申请与手机短信接码避坑指南](https://gptwelfare.com/guides/codex-welfare-sms-guide/)（AI 福利站）
