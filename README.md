@@ -31,6 +31,8 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1
 
 > 也可以直接前往右侧 **[Releases](https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases)** 下载独立脚本文件，无需安装 Git。Windows 下载 `check-codex-env.ps1` 后右键选择 **「使用 PowerShell 运行」**，自检完毕会自动保持界面并提供快捷跳转菜单。
 
+![Codex CLI 环境变量冲突与计费自检脱敏运行效果（-Redact）](assets/demo-terminal-redacted.svg)
+
 ## 2. 两种计费模式速查
 
 | 使用方式 | 实际消耗来源 | 是否受 `OPENAI_API_KEY` 影响 | 适用场景 |
