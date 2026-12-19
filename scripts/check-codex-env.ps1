@@ -1,20 +1,329 @@
-Write-Host "=== OpenAI Codex CLI Environment & Billing Conflict Check (Windows) ==="
-$vars = @("OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_ORG_ID", "OPENAI_PROJECT", "CODEX_API_KEY")
-$found = $false
-Write-Host "`n[1/3] Checking conflicting OPENAI_* / CODEX_* env vars (masked)..."
+﻿# ==============================================================================
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · Windows)
+# 适用平台 : Windows PowerShell 5.1 / PowerShell 7+
+# 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
+#            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
+#            安装状态与 OpenAI 端点连通性。
+# 使用方式 : .\scripts\check-codex-env.ps1 [-Redact] [-NoPause] [-Help]
+#            -Redact,  -r : 脱敏模式（隐藏外部扩展链接，适合录屏/截图/提 Issue）
+#            -NoPause, -n : 运行结束后直接退出，不保持界面（适合自动化脚本调用）
+# ==============================================================================
+
+[CmdletBinding()]
+param(
+    [Alias('r')]
+    [switch]$Redact,
+
+    [Alias('n')]
+    [switch]$NoPause,
+
+    [Alias('h')]
+    [switch]$Help
+)
+
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'SilentlyContinue'
+
+if ($Help) {
+    Write-Host '用法: .\scripts\check-codex-env.ps1 [-Redact] [-NoPause]'
+    Write-Host '  -Redact,  -r   脱敏模式（自动隐藏外部扩展链接，方便录屏/截图/提 Issue）'
+    Write-Host '  -NoPause, -n   运行结束后直接退出，不保持界面（适合自动化脚本）'
+    Write-Host ''
+    Write-Host '自检目的:'
+    Write-Host '  排查 OPENAI_API_KEY 等环境变量残留导致的 Codex CLI 计费通道冲突（不打印明文 Key），'
+    Write-Host '  检查 Node.js / Codex CLI / ~/.codex 配置与 OpenAI 连通性。'
+    exit 0
+}
+
+try {
+    $proto = [Net.SecurityProtocolType]::Tls12
+    if ([Enum]::GetNames([Net.SecurityProtocolType]) -contains 'Tls13') {
+        $proto = $proto -bor [Net.SecurityProtocolType]::Tls13
+    }
+    [Net.ServicePointManager]::SecurityProtocol = $proto
+} catch {}
+
+$script:PassCount = 0
+$script:WarnCount = 0
+$script:FailCount = 0
+$script:NoColor = -not [string]::IsNullOrEmpty($env:NO_COLOR)
+$script:FixHints = New-Object System.Collections.Generic.List[string]
+
+$script:UtmBase = 'utm_source=github&utm_medium=script_menu&utm_campaign=codex-cli-guide'
+$script:CodexGuideUrl = "https://gptwelfare.com/guides/codex-recharge/?$($script:UtmBase)&utm_content=menu-codex-recharge"
+$script:GptGuideUrl = "https://gptwelfare.com/guides/gpt-recharge/?$($script:UtmBase)&utm_content=menu-gpt-recharge"
+$script:PlusDirectUrl = "https://goodshopit.online/products/goodshop-gpt-plus-direct?$($script:UtmBase)&utm_content=menu-gpt-plus"
+$script:ShopCatUrl = "https://goodshopit.online/categories/gpt-recharge?$($script:UtmBase)&utm_content=menu-shop-cat"
+$script:SmsOnceUrl = "https://goodshopit.online/products/codex-phone-once-channel-2?$($script:UtmBase)&utm_content=menu-sms-ch2"
+$script:CodexApiUrl = "https://goodshopit.online/products/goodshop-prodseller-codex10m?$($script:UtmBase)&utm_content=menu-codex-api10m"
+$script:LoginToolRepoUrl = 'https://github.com/betterzhu6-glitch/codex-login-troubleshooter'
+$script:RepoUrl = 'https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh'
+
+function Write-ColorLine {
+    param(
+        [string]$Text,
+        [ConsoleColor]$Color = [ConsoleColor]::Gray,
+        [switch]$NoNewline
+    )
+    if ($script:NoColor) {
+        if ($NoNewline) { Write-Host -NoNewline $Text } else { Write-Host $Text }
+    } else {
+        if ($NoNewline) { Write-Host -NoNewline $Text -ForegroundColor $Color } else { Write-Host $Text -ForegroundColor $Color }
+    }
+}
+
+function Add-FixHint {
+    param([string]$Hint)
+    if (-not [string]::IsNullOrWhiteSpace($Hint) -and -not $script:FixHints.Contains($Hint)) {
+        $script:FixHints.Add($Hint)
+    }
+}
+
+function Write-Section {
+    param([string]$Index, [string]$Title)
+    Write-Host ''
+    Write-ColorLine ("[{0}] {1}" -f $Index, $Title) -Color Cyan
+    Write-ColorLine '----------------------------------------------------------------------' -Color DarkGray
+}
+
+function Write-Ok {
+    param([string]$Message)
+    $script:PassCount++
+    Write-Host -NoNewline '  '
+    Write-ColorLine '[通过]' -Color Green -NoNewline
+    Write-Host (" {0}" -f $Message)
+}
+
+function Write-Warn {
+    param([string]$Message)
+    $script:WarnCount++
+    Write-Host -NoNewline '  '
+    Write-ColorLine '[警告]' -Color Yellow -NoNewline
+    Write-Host (" {0}" -f $Message)
+}
+
+function Write-Fail {
+    param([string]$Message)
+    $script:FailCount++
+    Write-Host -NoNewline '  '
+    Write-ColorLine '[失败]' -Color Red -NoNewline
+    Write-Host (" {0}" -f $Message)
+}
+
+function Write-Info {
+    param([string]$Message)
+    Write-Host -NoNewline '  '
+    Write-ColorLine '[信息]' -Color DarkGray -NoNewline
+    Write-Host (" {0}" -f $Message)
+}
+
+function Open-BrowserUrl {
+    param([string]$Url, [string]$Label)
+    try {
+        Start-Process $Url | Out-Null
+        Write-ColorLine ("  -> 已在默认浏览器打开 {0}: {1}" -f $Label, $Url) -Color Green
+    } catch {
+        Write-ColorLine ("  -> 自动打开浏览器失败，请手动复制访问: {0}" -f $Url) -Color Yellow
+    }
+}
+
+function Show-InteractiveMenu {
+    $isInteractive = (-not $NoPause) -and [Environment]::UserInteractive
+    if ($isInteractive) {
+        try {
+            if ([Console]::IsInputRedirected) { $isInteractive = $false }
+        } catch {}
+    }
+
+    Write-Host ''
+    if ($Redact) {
+        if ($isInteractive) {
+            Write-ColorLine '当前处于脱敏模式（-Redact），已自动隐藏外部扩展链接，界面已保持方便截图/录屏。' -Color DarkGray
+            Write-ColorLine '按 Enter 键关闭窗口... (自动化调用可加 -NoPause 跳过停留)' -Color Cyan
+            try { $null = Read-Host } catch {}
+        }
+        return
+    }
+
+    Write-ColorLine '----------------------------------------------------------------------' -Color DarkGray
+    Write-ColorLine '[一键快捷跳转]（输入序号即可在浏览器打开对应教程或核对页）' -Color Cyan
+    Write-Host '  [1] AI 福利站：Codex 充值/点数/API 完整免费教程    : gptwelfare.com/guides/codex-recharge/'
+    Write-Host '  [2] AI 福利站：ChatGPT Plus 国内充值图文教程       : gptwelfare.com/guides/gpt-recharge/'
+    Write-Host '  [3] ChatGPT Plus 本人直充（含 Codex 配额·免密码）  : goodshopit.online/products/goodshop-gpt-plus-direct'
+    Write-Host '  [4] Codex 点数加购 & 全部 GPT 现货分类页           : goodshopit.online/categories/gpt-recharge'
+    Write-Host '  [5] Codex 单次接码·渠道2（过 add-phone 手机验证）  : goodshopit.online/products/codex-phone-once-channel-2'
+    Write-Host '  [6] Codex API 10M 短期包（按量直用，免客户端验证） : goodshopit.online/products/goodshop-prodseller-codex10m'
+    Write-Host ("  [7] Codex 登录 6 项深度自检工具（OAuth/IPv6/ASN）  : {0}" -f $script:LoginToolRepoUrl)
+    if ($isInteractive) {
+        Write-ColorLine '  [Enter] 直接关闭当前窗口' -Color DarkGray
+    }
+    Write-ColorLine '----------------------------------------------------------------------' -Color DarkGray
+
+    if (-not $isInteractive) { return }
+
+    while ($true) {
+        try {
+            $choice = Read-Host '请输入 1~7 一键跳转浏览器，或直接按 Enter 退出'
+        } catch {
+            break
+        }
+        if ([string]::IsNullOrWhiteSpace($choice)) { break }
+        switch ($choice.Trim().ToLowerInvariant()) {
+            '1' { Open-BrowserUrl -Url $script:CodexGuideUrl -Label 'AI 福利站 Codex 充值教程' }
+            '2' { Open-BrowserUrl -Url $script:GptGuideUrl -Label 'AI 福利站 GPT 充值教程' }
+            '3' { Open-BrowserUrl -Url $script:PlusDirectUrl -Label 'ChatGPT Plus 本人账号直充' }
+            '4' { Open-BrowserUrl -Url $script:ShopCatUrl -Label 'GoodShopit GPT/Codex 全部现货' }
+            '5' { Open-BrowserUrl -Url $script:SmsOnceUrl -Label 'Codex 单次接码·渠道2' }
+            '6' { Open-BrowserUrl -Url $script:CodexApiUrl -Label 'Codex API 10M 短期包' }
+            '7' { Open-BrowserUrl -Url $script:LoginToolRepoUrl -Label 'Codex 登录 6 项深度诊断工具' }
+            'q' { return }
+            '0' { return }
+            default {
+                Write-ColorLine '  输入无效，请输入 1~7，或直接按 Enter 键关闭窗口。' -Color Yellow
+            }
+        }
+    }
+}
+
+$redactLabel = if ($Redact) { '已开启（录屏/截图脱敏）' } else { '未开启（标准模式）' }
+Write-ColorLine '======================================================================' -Color Cyan
+Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · Windows)' -Color Cyan
+Write-ColorLine '======================================================================' -Color Cyan
+Write-ColorLine ("PowerShell: {0} | 时间: {1} | 脱敏模式: {2}" -f $PSVersionTable.PSVersion.ToString(), (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $redactLabel) -Color DarkGray
+
+# ==============================================================================
+# [1/3] 环境变量与计费通道冲突检查（全程不打印明文 Key）
+# ==============================================================================
+Write-Section '1/3' '环境变量与计费通道冲突检查（不打印明文 Key）'
+
+$vars = @('OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_ORG_ID', 'OPENAI_PROJECT', 'CODEX_API_KEY')
+$conflictFound = $false
 foreach ($v in $vars) {
-  $val = [Environment]::GetEnvironmentVariable($v)
-  if ($val) {
-    $found = $true
-    Write-Host "  [WARN] $v is SET (len=$($val.Length)) -> Codex CLI may use API billing instead of ChatGPT Plus/Pro!"
-  } else {
-    Write-Host "  [OK]   $v is unset"
-  }
+    $procVal = [Environment]::GetEnvironmentVariable($v, 'Process')
+    $userVal = [Environment]::GetEnvironmentVariable($v, 'User')
+    $machVal = [Environment]::GetEnvironmentVariable($v, 'Machine')
+    $scopes = New-Object System.Collections.Generic.List[string]
+    $valLen = 0
+    if (-not [string]::IsNullOrWhiteSpace($procVal)) { $scopes.Add('当前会话'); $valLen = $procVal.Length }
+    if (-not [string]::IsNullOrWhiteSpace($userVal)) { $scopes.Add('用户级持久化'); if ($valLen -eq 0) { $valLen = $userVal.Length } }
+    if (-not [string]::IsNullOrWhiteSpace($machVal)) { $scopes.Add('系统级持久化'); if ($valLen -eq 0) { $valLen = $machVal.Length } }
+
+    if ($scopes.Count -gt 0) {
+        $conflictFound = $true
+        Write-Warn ("检测到 {0} 已设置（长度={1}，作用域：{2}）-> Codex CLI 可能误走 API 计费！" -f $v, $valLen, ($scopes -join '/'))
+    } else {
+        Write-Ok ("{0} 未设置（无冲突）" -f $v)
+    }
 }
-if ($found) {
-  Write-Host "  -> Tip: If you use ChatGPT Plus/Pro subscription login and see insufficient_quota, clear stale OPENAI_API_KEY."
+
+if ($conflictFound) {
+    Add-FixHint '【解除 Plus 与 API 计费冲突】若你已开通 ChatGPT Plus/Pro 却报 insufficient_quota，请先清理残留环境变量：Remove-Item Env:OPENAI_API_KEY, Env:OPENAI_BASE_URL -ErrorAction SilentlyContinue；如存在于用户级持久化，请执行 [Environment]::SetEnvironmentVariable("OPENAI_API_KEY",$null,"User") 后重开终端。'
 }
-Write-Host "`n[2/3] Checking Node.js & Codex CLI..."
-if (Get-Command node -ErrorAction SilentlyContinue) { Write-Host ("  node:  " + (node -v)) } else { Write-Host "  node:  NOT FOUND" }
-if (Get-Command codex -ErrorAction SilentlyContinue) { Write-Host ("  codex: " + (codex --version 2>$null)) } else { Write-Host "  codex: NOT FOUND (npm i -g @openai/codex)" }
-Write-Host "`n[3/3] Full billing & troubleshooting guide: https://gptwelfare.com/guides/codex-recharge/"
+
+# ==============================================================================
+# [2/3] Node.js / Codex CLI 与本地配置目录检查
+# ==============================================================================
+Write-Section '2/3' 'Node.js / Codex CLI 与 ~/.codex 配置检查'
+
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    Write-Ok ("Node.js 已安装: {0}" -f ((node -v 2>$null) -join '').Trim())
+} else {
+    Write-Warn '未检测到 Node.js（安装 Codex CLI 需要 Node.js 18+）'
+    Add-FixHint '【安装 Node.js】前往 https://nodejs.org/ 安装 LTS 版本后重开终端。'
+}
+
+if (Get-Command codex -ErrorAction SilentlyContinue) {
+    $cVer = ((codex --version 2>$null) | Select-Object -First 1)
+    Write-Ok ("Codex CLI 已安装: {0}" -f $(if ($cVer) { $cVer } else { '已就绪' }))
+} else {
+    Write-Warn '未检测到 codex 命令（可通过 npm i -g @openai/codex 安装）'
+    Add-FixHint '【安装 Codex CLI】在终端执行：npm i -g @openai/codex'
+}
+
+$codexDir = Join-Path $HOME '.codex'
+if (Test-Path $codexDir) {
+    Write-Info ("已检测到配置目录: {0}" -f $codexDir)
+    $authFile = Join-Path $codexDir 'auth.json'
+    if (Test-Path $authFile) {
+        Write-Info '存在 ~/.codex/auth.json（如切换账号后仍异常，可备份移走后重新 codex login）'
+    }
+    $cfgFile = Join-Path $codexDir 'config.toml'
+    if (Test-Path $cfgFile) {
+        $cfgText = Get-Content -Path $cfgFile -Raw -ErrorAction SilentlyContinue
+        if ($cfgText -and ($cfgText -match 'base_url|env_key|OPENAI_API_KEY')) {
+            Write-Warn '~/.codex/config.toml 中包含自定义 base_url 或 env_key，请确认是否与 Plus 账号登录冲突'
+            Add-FixHint '【核对 config.toml】检查 ~/.codex/config.toml 是否强制指定了第三方 API model_provider，使用 Plus 账号登录时请注释或移除该段配置。'
+        } else {
+            Write-Ok '~/.codex/config.toml 未发现明显的自定义 API 覆盖项'
+        }
+    }
+} else {
+    Write-Ok '~/.codex 目录尚未初始化（本地状态干净）'
+}
+
+# ==============================================================================
+# [3/3] OpenAI 核心端点 HTTPS 连通性检查
+# ==============================================================================
+Write-Section '3/3' 'OpenAI 核心端点 HTTPS 连通性检查'
+
+foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
+    $code = 0
+    try {
+        $req = [System.Net.HttpWebRequest]::Create($target)
+        $req.Method = 'HEAD'
+        $req.Timeout = 8000
+        $req.AllowAutoRedirect = $false
+        $req.UserAgent = 'codex-env-checker/1.1.0'
+        $resp = $req.GetResponse()
+        $code = [int]$resp.StatusCode
+        $resp.Close()
+    } catch [System.Net.WebException] {
+        if ($_.Exception.Response) {
+            $code = [int]$_.Exception.Response.StatusCode
+        }
+    } catch {}
+
+    if ($code -ge 200 -and $code -lt 500) {
+        if ($code -eq 403) {
+            Write-Warn ("{0} -> HTTP 403（已连通，但当前节点可能触发 WAF/地区限制）" -f $target)
+            Add-FixHint '【排查节点与验证环境】当前出口 IP 触发了 403，建议切换纯净海外节点，或使用配套的 codex-login-troubleshooter 做 6 项深度诊断。'
+        } else {
+            Write-Ok ("{0} -> HTTP {1}（端点可达）" -f $target, $code)
+        }
+    } else {
+        Write-Fail ("{0} -> 无法连通（HTTP {1:D3}，请检查代理或开启 TUN 模式）" -f $target, $code)
+        Add-FixHint '【修复终端代理】终端当前无法直连 OpenAI 端点，请开启代理客户端 TUN/增强模式或配置 HTTPS_PROXY。'
+    }
+}
+
+# ==============================================================================
+# 诊断汇总与交互菜单
+# ==============================================================================
+Write-Host ''
+Write-ColorLine '======================================================================' -Color Cyan
+Write-Host -NoNewline '检测汇总：'
+Write-ColorLine ("{0} 通过" -f $script:PassCount) -Color Green -NoNewline
+Write-Host -NoNewline ' | '
+Write-ColorLine ("{0} 警告" -f $script:WarnCount) -Color Yellow -NoNewline
+Write-Host -NoNewline ' | '
+Write-ColorLine ("{0} 失败" -f $script:FailCount) -Color Red
+Write-ColorLine '======================================================================' -Color Cyan
+
+if ($script:FixHints.Count -gt 0) {
+    Write-Host ''
+    Write-ColorLine '[针对性修复建议]' -Color Yellow
+    $idx = 1
+    foreach ($h in $script:FixHints) {
+        Write-Host ("  {0}. {1}" -f $idx, $h)
+        $idx++
+    }
+} else {
+    Write-ColorLine '[结论] 环境变量与基础连通均正常，可直接通过 ChatGPT Plus/Pro 账号登录或按需选用 API 模式。' -Color Green
+}
+
+if ($Redact) {
+    Write-ColorLine ("排查清单：{0}" -f $script:RepoUrl) -Color DarkGray
+}
+
+Show-InteractiveMenu
+exit $(if ($script:FailCount -gt 0) { 2 } else { 0 })

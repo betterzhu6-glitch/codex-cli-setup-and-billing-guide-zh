@@ -61,12 +61,23 @@ OpenAI 将 Codex 桌面端、CLI 授权视为独立安全检查点，即使网�
 
 ---
 
-## 5. 延伸阅读与配套工具
+## 5. 延伸阅读、配套工具与实时核对入口
 
-- **完整图文版 GPT 充值对比**：[GPT 怎么充值？ChatGPT Plus 开通与 OpenAI API 排查教程（AI 福利站）](https://gptwelfare.com/guides/gpt-recharge/)
-- **Codex 订阅 / 点数 / API 全景指南**：[Codex 怎么充值？2026 订阅、点数加购与 API 教程（AI 福利站）](https://gptwelfare.com/guides/codex-recharge/)
-- **商城选购说明与实时价格/库存**：[GPT 怎么充值？Plus 订阅、Codex 点数与 API 选购指南（GoodShopit）](https://goodshopit.online/blog/gpt-recharge-options)
-- **Codex 免费福利与接码实操**：[Codex 福利申请与短信接码避坑指南（AI 福利站）](https://gptwelfare.com/guides/codex-welfare-sms-guide/)
+### 免费图文教程与开源自检工具
+- **完整图文版 GPT 充值对比**：[GPT 怎么充值？ChatGPT Plus 开通与 OpenAI API 排查教程（AI 福利站）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-gpt-recharge)
+- **Codex 订阅 / 点数 / API 全景指南**：[Codex 怎么充值？2026 订阅、点数加购与 API 教程（AI 福利站）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-codex-recharge)
+- **Codex 免费福利与接码实操**：[Codex 福利申请与短信接码避坑指南（AI 福利站）](https://gptwelfare.com/guides/codex-welfare-sms-guide/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-codex-sms)
+- **商城选购说明与 SKU 差异**：[GPT 怎么充值？Plus 订阅、Codex 点数与 API 选购指南（GoodShopit）](https://goodshopit.online/blog/gpt-recharge-options?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-gpt-options)
 - **Codex 登录 6 项深度诊断工具**：[betterzhu6-glitch/codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
+
+### 实时价格与现货核对入口（按需参考，均以商品页实时显示为准）
+
+| 需求场景 | 对应核对入口 | 适用说明 |
+| :--- | :--- | :--- |
+| **ChatGPT Plus 本人账号直充** | [查看实时价格与库存（GoodShopit）](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-gpt-plus) | 免交账号密码，含网页端与 Codex 订阅配额 |
+| **Plus 配额触顶 · Codex 点数加购** | [250 点数加购](https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-credit250) ｜ [500 点数加购](https://goodshopit.online/products/goodshop-gpt-credit500-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-credit500) | 仅补充账号登录态下的 Codex 额度 |
+| **跳过客户端验证 · API 短期包** | [Codex API 10M Token 包](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-codex10m) | 适合短期冲刺或自定义 Base URL 脚本调用 |
+| **过 `add-phone` 手机短信验证** | [单次接码 · 渠道2](https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-sms-ch2) ｜ [30 天独享保号（2 条）](https://goodshopit.online/products/goodshop-openai-pingme-30d?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-sms-30d) | 首次过验选单次，换设备复验需求选 30 天保号 |
+| **浏览全部 GPT / Codex 规格** | [GPT 充值全部分类页](https://goodshopit.online/categories/gpt-recharge?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-shop-cat) | 统一核对实时售价、库存与兑换中心流程 |
 
 > **免责声明与时效说明**：本文所有操作步骤仅用于帮助用户理解官方及常见第三方工具的计费规则与排错方法；参考价格采集自 2026-12-19 公开商品页面，实时价格、库存及地区限制请以实际页面为准。
