@@ -1,6 +1,6 @@
 # GPT 怎么充值？2026 国内 ChatGPT Plus / Pro 与 OpenAI API 充值完整指南
 
-> 本文面向中文用户与开发者，拆解 **ChatGPT Plus / Pro 订阅**、**Codex 点数加购** 与 **OpenAI API 余额** 的计费差异、国内常见充值路径、支付风控（`Your card was declined`）排查以及首次登录 `add-phone` 验证准备。文中提及的第三方参考价为 **2026-12-19 核验数据**，实时价格、库存与售后规则请以各平台实时页面为准。
+> 本文面向中文用户与开发者，拆解 **ChatGPT Plus / Pro 订阅**、**Codex 点数加购** 与 **OpenAI API 余额** 的计费差异、国内常见充值路径、支付风控（`Your card was declined`）排查以及首次登录 `add-phone` 验证准备。文中提及的第三方参考价为 **2026-12-20 核验数据**，实时价格、库存与售后规则请以各平台实时页面为准。
 
 ---
 
@@ -8,11 +8,11 @@
 
 很多人充值后发现「余额没变」或「Codex CLI 仍报 `insufficient_quota`」，核心原因在于混淆了以下 **3 套互相独立的计费体系**：
 
-| 账单体系 | 常见使用入口 | 官方定价 / 核验参考价（2026-12-19） | 能否互通用 |
+| 账单体系 | 常见使用入口 | 官方定价 / 核验参考价（2026-12-20） | 能否互通用 |
 | :--- | :--- | :--- | :--- |
 | **ChatGPT 个人订阅（Plus / Pro）** | ChatGPT 网页 / App、Codex 桌面端、VS Code 插件、`codex login` 账号登录 | 官方 Plus \$20/月；第三方本人直充参考 **¥119/月起**、Pro 5x 参考 **¥702/月起** | 不能用于 OpenAI API Key 调用 |
 | **Codex 点数加购（Credits）** | 已订阅 Plus/Pro，但当前周期 Codex 额度提前触顶 | 250 点参考 **¥73**、500 点参考 **¥142** | 仅用于账号登录态的 Codex 补充配额 |
-| **API 预付费余额 / 额度包** | 自定义脚本、IDE 插件、填入 `OPENAI_API_KEY` + `OPENAI_BASE_URL` | 第三方 Codex API 10M Token 参考 **¥8.9**（官方 API 按实际 Token 计费） | 不会变成网页端 ChatGPT Plus 会员 |
+| **API 预付费余额 / 额度包** | 自定义脚本、IDE 插件、填入 `OPENAI_API_KEY` + `OPENAI_BASE_URL` | 第三方 Codex API 10M Credits（ZxAPI）参考 **¥11.9**、50M Token（MiraiAPI）参考 **¥21.9**（官方 API 按实际 Token 计费） | 不会变成网页端 ChatGPT Plus 会员 |
 
 > 如果你已开通 Plus 却在终端里报 `insufficient_quota`，先运行本仓库的零密钥自检脚本排查环境变量残留：
 > - macOS / Linux：`bash scripts/check-codex-env.sh`
@@ -27,7 +27,7 @@
 | **① 官方网页直绑外币卡** | 支持外币结算的实体信用卡/借记卡 + 账单地址匹配 + 稳定节点 | 直接由 OpenAI 官方扣费，续费可控 | 国内发行卡片常因 Stripe 地区/AVS 校验触发 `Your card was declined` |
 | **② App Store / Google Play 内购** | 对应外区 Apple ID / Google 账号 + 正规礼品卡或绑定支付方式 | 账单走应用商店，风控通常低于网页 Stripe | 需注意礼品卡来源合规性，避免来路不明的黑卡导致封号；价格含地区税费 |
 | **③ 自助代充 / 本人账号直充** | 本人 ChatGPT 账号、核对清楚兑换流程与交付凭据 | 无需外币卡，可先按月试用或按需加购点数 | **拒绝交出账号密码**；下单后需核对是否为「支付后到兑换中心核验」流程，留意售后范围 |
-| **④ 先用 API 按量包过渡** | 无需 ChatGPT 订阅，只需要写代码或调用模型接口 | 门槛低（参考 ¥8.9/10M Token），可避开网页绑卡与客户端验证 | 仅适用于支持自定义 API Key 的工具；注意核对中转包的有效期与可用模型 |
+| **④ 先用 API 按量包过渡** | 无需 ChatGPT 订阅，只需要写代码或调用模型接口 | 门槛低（参考 ¥11.9/10M Credits、¥21.9/50M Token），可避开网页绑卡与客户端验证 | 仅适用于支持自定义 API Key 的工具；注意核对中转包的有效期与可用模型 |
 
 ---
 
@@ -76,8 +76,8 @@ OpenAI 将 Codex 桌面端、CLI 授权视为独立安全检查点，即使网�
 | :--- | :--- | :--- |
 | **ChatGPT Plus 本人账号直充** | [查看实时价格与库存（GoodShopit）](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-gpt-plus) | 免交账号密码，含网页端与 Codex 订阅配额 |
 | **Plus 配额触顶 · Codex 点数加购** | [250 点数加购](https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-credit250) ｜ [500 点数加购](https://goodshopit.online/products/goodshop-gpt-credit500-direct?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-credit500) | 仅补充账号登录态下的 Codex 额度 |
-| **跳过客户端验证 · API 短期包** | [Codex API 10M Token 包](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-codex10m) | 适合短期冲刺或自定义 Base URL 脚本调用 |
+| **跳过客户端验证 · API 短期包** | [Codex API 10M 包（ZxAPI）](https://goodshopit.online/products/goodshop-prodseller-codex10m-zxapi?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-codex10m-zxapi) ｜ [50M 包（MiraiAPI）](https://goodshopit.online/products/goodshop-prodseller-codex50m?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-codex50m) | 适合短期冲刺或自定义 Base URL 脚本调用 |
 | **过 `add-phone` 手机短信验证** | [单次接码 · 渠道2](https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-sms-ch2) ｜ [30 天独享保号（2 条）](https://goodshopit.online/products/goodshop-openai-pingme-30d?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-sku-sms-30d) | 首次过验选单次，换设备复验需求选 30 天保号 |
 | **浏览全部 GPT / Codex 规格** | [GPT 充值全部分类页](https://goodshopit.online/categories/gpt-recharge?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-shop-cat) | 统一核对实时售价、库存与兑换中心流程 |
 
-> **免责声明与时效说明**：本文所有操作步骤仅用于帮助用户理解官方及常见第三方工具的计费规则与排错方法；参考价格采集自 2026-12-19 公开商品页面，实时价格、库存及地区限制请以实际页面为准。
+> **免责声明与时效说明**：本文所有操作步骤仅用于帮助用户理解官方及常见第三方工具的计费规则与排错方法；参考价格采集自 2026-12-20 公开商品页面，实时价格、库存及地区限制请以实际页面为准。
