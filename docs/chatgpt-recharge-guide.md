@@ -64,11 +64,12 @@ OpenAI 将 Codex 桌面端、CLI 授权视为独立安全检查点，即使网�
 ## 5. 延伸阅读、配套工具与实时核对入口
 
 ### 免费图文教程与开源自检工具
-- **完整图文版 GPT 充值对比**：[GPT 怎么充值？ChatGPT Plus 开通与 OpenAI API 排查教程（AI 福利站）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-gpt-recharge)
-- **Codex 订阅 / 点数 / API 全景指南**：[Codex 怎么充值？2026 订阅、点数加购与 API 教程（AI 福利站）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-codex-recharge)
+- **完整图文版 GPT 怎么充值**：[GPT 怎么充值（2026 国内 ChatGPT Plus 充值避坑与苹果礼品卡教程 · AI 福利站）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-gpt-recharge)
+- **完整图文版 Codex 怎么充值**：[Codex 怎么充值（2026 完整教程 · Plus 订阅、点数与 API 实测 · AI 福利站）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-codex-recharge)
 - **Codex 免费福利与接码实操**：[Codex 福利申请与短信接码避坑指南（AI 福利站）](https://gptwelfare.com/guides/codex-welfare-sms-guide/?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-codex-sms)
 - **商城选购说明与 SKU 差异**：[GPT 怎么充值？Plus 订阅、Codex 点数与 API 选购指南（GoodShopit）](https://goodshopit.online/blog/gpt-recharge-options?utm_source=github&utm_medium=doc&utm_campaign=codex-cli-guide&utm_content=doc-gpt-options)
-- **Codex 登录 6 项深度诊断工具**：[betterzhu6-glitch/codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)
+- **开源自检脚本**：[codex-login-troubleshooter（7 项深度诊断）](https://github.com/betterzhu6-glitch/codex-login-troubleshooter) ｜ [ai-cli-env-doctor（三大 AI CLI 三合一体检）](https://github.com/betterzhu6-glitch/ai-cli-env-doctor)
+- **社区专栏镜像**：[知乎专栏：2026 国内 GPT 怎么充值不踩坑与 4 条防封红线](https://zhuanlan.zhihu.com/p/2119950981580571862) ｜ [腾讯云：OpenAI 结算架构与拒付排查](https://cloud.tencent.com/developer/article/2821724) ｜ [CSDN：AI 编程 CLI 401/403/429 排错全指南](https://blog.csdn.net/qq_60901210/article/details/173005885)
 
 ### 实时价格与现货核对入口（按需参考，均以商品页实时显示为准）
 
