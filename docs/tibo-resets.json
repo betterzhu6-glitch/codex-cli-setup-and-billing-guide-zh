@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-26T12:57:54Z",
-  "checkedAt": "2026-12-26T12:57:02.654Z",
+  "updatedAt": "2026-12-26T13:00:06Z",
+  "checkedAt": "2026-12-26T12:59:02.654Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -107,7 +107,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 78,
     "days": 7,
-    "by": "2027-01-02T12:57:56.284Z"
+    "by": "2027-01-02T12:59:42.084Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -426,7 +426,7 @@
       "source": "搜狐网",
       "publishedAt": "2026-12-25T23:24:27Z",
       "date": "2026-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Hb01mRmdUQjdjdnJhRXZBQ3l2TGdUYjJXbDhTc0huVS1lcHdCek1ueDFmZ09NV3VjcEh6ODZIUnZPVTJHcWw5S2dJU3RGX0xiVmc?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVWw1OVl3cmtPMXNCWV9aa01Va0RwSS1FUnlEZTdwRUVWVkt2b1FoYktqdnlfeEVWZlpqQ0J4SDhZU2VfenRBZXNnd1JhYjVRWHFRanlFbm9IU1IxSnFjTWJPYmxyRzZwLTgzTW9xTHlWMWtQU1F5eEh1b2pzZ09QbGVjMmVWb2RY?oc=5"
     },
     {
       "title": "OpenAI Skydive登陆Windows：ChatGPT接管电脑，Codex额度重置背后的AI落地与GEO启示",
