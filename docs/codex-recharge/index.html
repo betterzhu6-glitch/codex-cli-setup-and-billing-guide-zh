@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 充值价格对比｜全 6 档点数每百点成本与预算计算器</title>
+  <meta name="description" content="每 60 秒自动刷新的 Codex 全规格实时比价工具：完整覆盖 250/500/1000/2500/5000/25000 全部 6 档点数、Plus/Pro/API/接码，自动计算每百点单价、按所需点数求最低购买组合（排除售罄档位、识别单价倒挂）、按预算推荐方案，数据过期自动取消绿色现货标。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex 充值价格对比｜全 6 档点数每百点成本与预算计算器" />
+  <meta property="og:description" content="覆盖全部 6 档 Codex 点数与 23 款实时规格，自动算每百点成本与最低组合购买方案，每 60 秒真实自动刷新。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Codex Credits 6 个点数规格（250 到 25000 点）怎么买每百点单价最划算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不能想当然认为单档越大一定越便宜。以当前公开标价为例：5,000 点（约 ¥26.98/百点）与 1,000 点（约 ¥27.50/百点）单位成本更低；若刚好需要 2,500 点，拆分购买 2×1,000 点 + 1×500 点（¥692）反而比单买 2,500 点（¥699）更省。本页算法会基于实时在售库存自动计算最低组合成本。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ChatGPT Plus / Pro 订阅、Codex 点数加购和 OpenAI API 余额互通吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "三套账单完全独立且无法互转。日常开发最稳是订阅 ChatGPT Plus（$20/月）后直接账号登录 Codex；已有 Plus/Pro 但当周期额度用完才适合加购 Codex 点数；轻度尝鲜或跑自动化脚本则可使用 API 预付费或短期 API 额度包。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么有时看不到绿色「现货」标识，而是显示「快照参考」？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "为避免展示过时库存误导下单，本工具每 60 秒自动拉取一次实时接口，只有成功获取且更新时间在 15 分钟以内的实时数据才会显示绿色现货标；一旦网络超时或数据超过 15 分钟，系统会自动取消绿标并提示以商品页实时结算显示为准。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">工具总览</a>
+        <a href="../tibo-reset/">🚨 Tibo 重置</a>
+        <a class="active" href="./">💰 点数与充值比价</a>
+        <a href="../quota-checker/">⏱️ 5h/周额度查询</a>
+        <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge ok">🔄 每 60 秒真实自动刷新</span>
+        <span class="badge hot">全 6 档 Codex 点数（250–25,000）</span>
+        <span class="badge warn">自动算最低组合 · 排除售罄</span>
+        <span class="badge">过期自动取消绿标</span>
+      </div>
+      <h1>Codex 充值价格对比 &amp; 全 6 档点数最低成本计算器</h1>
+      <p class="muted">完整对照商城全部 <strong>6 档 Codex 点数</strong>（250 / 500 / 1,000 / 2,500 / 5,000 / 25,000）以及 Plus / Go / Pro / API / 接码的实时标价与库存，自动计算每百点单价、按所需点数或预算给出最低成本组合，并与官方美元汇率直观对照（所有第三方价格与库存均以商品页实时结算为准）。</p>
+    </section>
+
+    <!-- Live Refresh Toolbar -->
+    <div class="live-toolbar">
+      <div class="live-status">
+        <span id="price-dot" class="dot"></span>
+        <span id="price-status-text">正在拉取实时售价与库存…</span>
+        <span id="price-countdown-pill" class="badge">下次自动刷新 60s</span>
+        <button type="button" id="btn-refresh-prices" class="btn sm">🔄 立即刷新</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label for="usd-rate" class="muted">参考汇率 1 USD =</label>
+        <input id="usd-rate" class="input-num" type="number" step="0.05" min="5" max="10" value="7.25" style="width:74px;" />
+        <span class="muted">CNY</span>
+      </div>
+    </div>
+
+    <!-- SECTION A: ALL 6 CREDITS TIERS UNIT COST TABLE -->
+    <section class="panel emerald" aria-label="全 6 档 Codex 点数每百点成本对比表">
+      <div class="panel-head">
+        <h2>一、全 6 档 Codex 点数实时单价对照（每 100 点成本）</h2>
+        <span class="muted">自动标注最低单位成本档，并提示「多单组合反而比单买更便宜」的价格倒挂档</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>点数规格</th>
+              <th>实时售价</th>
+              <th>每 100 点成本</th>
+              <th>vs 最优在售组合</th>
+              <th>库存状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="credits-table-body"></tbody>
+        </table>
+      </div>
+      <p id="price-history-note" class="muted" style="margin:6px 0 0;font-size:0.81rem;">提示：本页会在浏览器本地记录你上次访问时的各档快照价，下次打开如有涨降价会自动标出变动差额；最终价格与库存以商品页为准。</p>
+    </section>
+
+    <!-- SECTION B: INTERACTIVE NEEDED-CREDITS / BUDGET / WAIT-FOR-RESET OPTIMIZER -->
+    <section class="panel" aria-label="最低购买成本与预算推荐计算器">
+      <div class="panel-head">
+        <h2>二、按所需点数 / 预算算最优方案（也可选择等待免费恢复）</h2>
+        <span class="muted">计算器自动排除已售罄档位，不推荐无货规格</span>
+      </div>
+
+      <div class="filter-pills" id="opt-mode-tabs">
+        <button type="button" class="pill active" data-mode="need">🎯 按所需点数算最低购买成本</button>
+        <button type="button" class="pill" data-mode="budget">💵 按预算推荐最高性价比方案</button>
+        <button type="button" class="pill" data-mode="wait">⏱️ 不急用：先选等待免费额度恢复</button>
+      </div>
+
+      <!-- Mode 1: Target Credits DP Optimizer -->
+      <div id="mode-need">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+          <label for="input-credits" style="font-weight:700;font-size:0.9rem;">我需要补充的 Codex 点数：</label>
+          <input id="input-credits" class="input-num" type="number" min="250" max="50000" step="250" value="2500" style="width:120px;" />
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="pill quick-cr" data-cr="250">250</button>
+            <button type="button" class="pill quick-cr" data-cr="750">750</button>
+            <button type="button" class="pill quick-cr" data-cr="1000">1,000</button>
+            <button type="button" class="pill quick-cr" data-cr="2500">2,500</button>
+            <button type="button" class="pill quick-cr" data-cr="5000">5,000</button>
+            <button type="button" class="pill quick-cr" data-cr="25000">25,000</button>
+          </div>
+        </div>
+        <div id="need-result" class="card" style="margin:10px 0 0;background:#0d1117;"></div>
+      </div>
+
+      <!-- Mode 2: Budget Recommender -->
+      <div id="mode-budget" style="display:none;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+          <label for="input-budget" style="font-weight:700;font-size:0.9rem;">我的本次预算（人民币 ¥）：</label>
+          <input id="input-budget" class="input-num" type="number" min="10" max="10000" step="10" value="300" style="width:120px;" />
+          <div class="filter-pills" style="margin:0;">
+            <button type="button" class="pill quick-bg" data-bg="50">¥50</button>
+            <button type="button" class="pill quick-bg" data-bg="120">¥120</button>
+            <button type="button" class="pill quick-bg" data-bg="300">¥300</button>
+            <button type="button" class="pill quick-bg" data-bg="700">¥700</button>
+            <button type="button" class="pill quick-bg" data-bg="1400">¥1,400</button>
+          </div>
+        </div>
+        <div id="budget-result" class="card" style="margin:10px 0 0;background:#0d1117;"></div>
+      </div>
+
+      <!-- Mode 3: Wait for Free Reset -->
+      <div id="mode-wait" style="display:none;">
+        <div class="callout blue" style="margin-top:0;">
+          <strong>⏱️ 什么时候完全不需要花钱买点数？</strong>
+          <ul style="margin:8px 0 10px;padding-left:18px;">
+            <li><strong>5h 滚动窗口只剩不到 1–2 小时</strong>：先切去 <a href="../quota-checker/">本地额度查询页</a> 看精确倒计时，泡杯茶回来自动回满，省下 ¥73+。</li>
+            <li><strong>账号里有免费的储备重置卡（Banked Reset）</strong>：打开 <code>Settings → Usage &amp; billing</code> 或 CLI <code>/usage</code> 先核销免费卡。</li>
+            <li><strong>Tibo 刚刚预告了官方全局重置</strong>：去 <a href="../tibo-reset/">Tibo 重置专页</a> 核对是否有即将落地的官方重置窗口。</li>
+          </ul>
+          <div class="btns" style="margin-top:6px;">
+            <a class="btn accent sm" href="../quota-checker/">⏱️ 查我的 5h/周恢复倒计时</a>
+            <a class="btn star sm" href="../tibo-reset/">🚨 查 Tibo 官方重置预告</a>
+            <a class="btn sm" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-wait-guide">📖 看美区苹果礼品卡官方自助教程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: FULL 23-SKU CATALOG WITH OFFICIAL COMPARISON & OOS FILTER -->
+    <section class="panel" aria-label="全部 Codex 与 ChatGPT 实时规格列表">
+      <div class="panel-head">
+        <h2>三、全部 Codex / ChatGPT 规格实时列表（含官方汇率对照）</h2>
+        <span class="muted">勾选「自动排除售罄」仅显示当前在售方案</span>
+      </div>
+
+      <div class="filter-pills" id="sku-filters">
+        <button type="button" class="pill active" data-group="all" id="sku-pill-all">全部方案</button>
+        <button type="button" class="pill" data-group="credits">Codex 6 档点数</button>
+        <button type="button" class="pill" data-group="subscription">Plus / Go / Pro 订阅</button>
+        <button type="button" class="pill" data-group="api">API 短期冲刺包</button>
+        <button type="button" class="pill" data-group="sms">过 add-phone 接码</button>
+        <label style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:0.83rem;color:#c9d1d9;cursor:pointer;">
+          <input type="checkbox" id="chk-hide-oos" checked /> 自动排除售罄商品
+        </label>
+      </div>
+
+      <div id="sku-grid" class="grid-3"></div>
+      <p class="muted" style="margin:12px 0 0;font-size:0.81rem;">免责与合规说明：官方标价（Plus $20/月、美区 App Store 内购 $19.99/月、Pro $200/月、API $5 起）按上方参考汇率换算；第三方商品数据每 60 秒自动更新一次，超过 15 分钟或离线时将自动隐藏绿色现货标识。最终价格、库存与售后条款请以对应商品页实时结算显示为准。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">四、官方自助路线与避坑图文教程（AI 福利站）</h2>
+      <p class="muted" style="margin-top:0;">如果你有 iPhone/iPad/Mac 或支持 3DS 的境外实体卡，建议先对比官方自助方案再决定是否走第三方直充：</p>
+      <div class="btns" style="margin-top:8px;">
+        <a class="btn sm" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-footer-codex">Codex 怎么充值完整教程</a>
+        <a class="btn sm" href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-footer-apple">美区免税州苹果礼品卡内购教程</a>
+        <a class="btn sm" href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-footer-declined">Stripe 拒付冷却与 WildCard 迁移排查</a>
+        <a class="btn sm" href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-footer-compare">Plus / Pro / API 账单边界对照</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>数据来源：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=recharge-footer-shop">GoodShopit 公开商品页</a>（实时价格与库存以商品页为准）</span>
+      <span><a href="../">← 返回 Codex 中文工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+
+      var priceState = null;
+      var usdRate = 7.25;
+      var activeGroup = "all";
+      var hideOos = true;
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      function stockBadgeHtml(inStock, isFresh) {
+        if (!inStock) return '<span class="stock-pill out">🔴 暂售罄</span>';
+        if (isFresh) return '<span class="stock-pill in">🟢 现货</span>';
+        return '<span class="stock-pill stale">⚠️ 快照参考（以商品页为准）</span>';
+      }
+
+      function deltaBadgeHtml(slug, deltas) {
+        var d = deltas && deltas[slug];
+        if (!d) return "";
+        if (d.diff < 0) return '<span class="delta-pill down">↓ 降 ' + H.fmtYuan(Math.abs(d.diff)) + '</span>';
+        return '<span class="delta-pill up">↑ 涨 ' + H.fmtYuan(d.diff) + '</span>';
+      }
+
+      function renderToolbar(st) {
+        var dot = document.getElementById("price-dot");
+        var txt = document.getElementById("price-status-text");
+        var cdPill = document.getElementById("price-countdown-pill");
+        if (cdPill) cdPill.textContent = "下次自动刷新 " + st.nextRefreshIn + "s";
+        if (dot) dot.className = "dot " + (st.isFresh ? "live" : "stale");
+        if (txt) {
+          var inCnt = st.items.filter(function (x) { return x.inStock; }).length;
+          if (st.isFresh) {
+            txt.textContent = "实时同步正常（更新：" + H.fmtCstIso(st.updatedAt, true) + " · " + inCnt + "/" + st.items.length + " 款在售）";
+          } else if (st.mode === "stale") {
+            txt.textContent = "⚠️ 数据已超过 15 分钟（已自动取消绿色现货标 · 请刷新或直接核对商品页）";
+          } else {
+            txt.textContent = "⚠️ 当前为离线快照参考（已取消绿色现货标 · 实时库存与售价以商品页为准）";
+          }
+        }
+      }
+
+      function renderCreditsTable(st) {
+        var tbody = document.getElementById("credits-table-body");
+        if (!tbody) return;
+        var credits = st.items.filter(function (x) { return x.group === "credits" && x.credits; })
+          .sort(function (a, b) { return a.credits - b.credits; });
+
+        var inStockUnits = credits.filter(function (x) { return x.inStock && x.unitPer100; }).map(function (x) { return x.unitPer100; });
+        var minUnit = inStockUnits.length ? Math.min.apply(null, inStockUnits) : null;
+
+        tbody.innerHTML = credits.map(function (it) {
+          var unit = it.unitPer100 || Number(((it.price / it.credits) * 100).toFixed(2));
+          var solved = H.solveBestCredits(it.credits, st.items);
+          var isBest = it.inStock && minUnit !== null && Math.abs(unit - minUnit) < 0.005;
+          var isInverted = it.inStock && solved.ok && solved.savingsVsSingle >= 1;
+          var rowCls = !it.inStock ? "row-oos" : (isBest ? "row-best" : (isInverted ? "row-warn" : ""));
+
+          var cmpCell = "";
+          if (!it.inStock) {
+            cmpCell = '<span class="muted">已售罄 · 建议用下方计算器选替代组合</span>';
+          } else if (isInverted) {
+            var comboTxt = solved.combo.map(function (c) { return c.qty + "×" + c.item.credits + "点"; }).join(" + ");
+            cmpCell = '<span class="badge warn">⚠️ 拆单更省 ' + H.fmtYuan(solved.savingsVsSingle) + '</span><div class="muted" style="font-size:0.76rem;margin-top:3px;">推荐组合：' + comboTxt + ' = ' + H.fmtYuan(solved.totalPrice) + '</div>';
+          } else if (isBest) {
+            cmpCell = '<span class="badge ok">🏆 每百点成本最低</span>';
+          } else {
+            cmpCell = '<span class="muted">单档即当前最优</span>';
+          }
+
+          return '<tr class="' + rowCls + '">' +
+            '<td><strong>' + it.credits.toLocaleString("en-US") + ' 点</strong></td>' +
+            '<td><strong style="color:var(--green-text);">' + H.fmtYuan(it.price) + '</strong>' + deltaBadgeHtml(it.slug, st.deltas) + '</td>' +
+            '<td><code>¥' + unit.toFixed(2) + ' / 百点</code></td>' +
+            '<td>' + cmpCell + '</td>' +
+            '<td>' + stockBadgeHtml(it.inStock, st.isFresh) + '</td>' +
+            '<td><a class="btn sm ' + (it.inStock && !isInverted ? "primary" : "") + '" href="' + H.utmLink(it.url, "recharge-tbl-" + it.key) + '">核对商品页 →</a></td>' +
+          '</tr>';
+        }).join("");
+
+        var deltaKeys = Object.keys(st.deltas || {});
+        var noteEl = document.getElementById("price-history-note");
+        if (noteEl && deltaKeys.length > 0) {
+          noteEl.innerHTML = '<strong style="color:#f2cc60;">📈 检测到相比你上次访问有 ' + deltaKeys.length + ' 款价格发生变动</strong>（已在对应规格旁标出涨降差额；最终价格以商品页结算为准）。';
+        }
+      }
+
+      function renderNeedCalc(st) {
+        var box = document.getElementById("need-result");
+        var inp = document.getElementById("input-credits");
+        if (!box || !inp) return;
+        var target = Number(inp.value) || 2500;
+        var res = H.solveBestCredits(target, st.items);
+        if (!res.ok) {
+          box.innerHTML = '<div class="muted">' + H.escHtml(res.reason) + '</div>';
+          return;
+        }
+        var comboLines = res.combo.map(function (c) {
+          return '<li><strong>' + c.qty + ' × ' + c.item.credits.toLocaleString("en-US") + ' 点</strong>（单价 ' + H.fmtYuan(c.item.price) + '，小计 ' + H.fmtYuan(c.subtotal) + '）— <a href="' + H.utmLink(c.item.url, "recharge-dp-" + c.item.key) + '">直达核对商品页 →</a></li>';
+        }).join("");
+
+        var saveBanner = res.savingsVsSingle >= 1
+          ? '<div class="callout amber" style="margin:10px 0 0;"><strong>💡 避开单价倒挂：</strong>单买 ' + res.exactSingle.credits.toLocaleString("en-US") + ' 点需 ' + H.fmtYuan(res.exactSingle.price) + '，按上方在售组合仅需 <strong>' + H.fmtYuan(res.totalPrice) + '</strong>，直接省下 <strong>' + H.fmtYuan(res.savingsVsSingle) + '</strong>！</div>'
+          : '';
+        var overHint = res.totalCredits > res.target
+          ? '<div class="muted" style="font-size:0.8rem;margin-top:4px;">注：按在售规格向上取整覆盖 ' + res.target + ' 点，实际到账 ' + res.totalCredits.toLocaleString("en-US") + ' 点。</div>'
+          : '';
+
+        box.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">' +
+            '<div><span class="badge ok">最低成本在售组合</span> <strong style="font-size:1.15rem;color:#fff;margin-left:6px;">' + res.totalCredits.toLocaleString("en-US") + ' 点总计 ' + H.fmtYuan(res.totalPrice) + '</strong></div>' +
+            '<code>折合 ¥' + res.unitPer100.toFixed(2) + ' / 百点</code>' +
+          '</div>' +
+          overHint +
+          '<ul style="margin:10px 0 0;padding-left:18px;font-size:0.88rem;">' + comboLines + '</ul>' +
+          saveBanner;
+      }
+
+      function renderBudgetCalc(st) {
+        var box = document.getElementById("budget-result");
+        var inp = document.getElementById("input-budget");
+        if (!box || !inp) return;
+        var budget = Number(inp.value) || 300;
+        var res = H.recommendByBudget(budget, st.items);
+
+        var crHtml = res.bestCredits > 0
+          ? '<div class="kpi"><div class="k-label">预算内可买最多 Codex 点数（仅限在售）</div><div class="k-val" style="color:var(--green-text);">' + res.bestCredits.toLocaleString("en-US") + ' 点（实付 ' + H.fmtYuan(res.creditsCost) + '）</div><div class="k-sub">' +
+              res.creditsCombo.map(function (c) { return c.qty + '×' + c.item.credits + '点'; }).join(' + ') + ' · 结余 ' + H.fmtYuan(res.creditsLeftover) +
+            '</div><div class="btns" style="margin-top:8px;">' +
+              res.creditsCombo.map(function (c) { return '<a class="btn sm primary" href="' + H.utmLink(c.item.url, "recharge-bg-" + c.item.key) + '">核对 ' + c.item.credits + ' 点 →</a>'; }).join("") +
+            '</div></div>'
+          : '<div class="kpi"><div class="k-label">Codex 点数加购</div><div class="k-val">预算低于当前最低在售点数档</div><div class="k-sub">可查看右侧短期 API 体验包，或先等待免费额度重置</div></div>';
+
+        var otherList = res.affordableSubs.concat(res.affordableApi).slice(0, 4);
+        var otherHtml = otherList.length
+          ? '<div class="kpi"><div class="k-label">预算内其他在售订阅 / API 方案</div><ul style="margin:6px 0 0;padding-left:16px;font-size:0.84rem;">' +
+              otherList.map(function (x) {
+                return '<li><a href="' + H.utmLink(x.url, "recharge-bg-" + x.key) + '">' + H.escHtml(x.name) + '</a> — <strong>' + H.fmtYuan(x.price) + '</strong></li>';
+              }).join("") +
+            '</ul></div>'
+          : '<div class="kpi"><div class="k-label">其他方案</div><div class="k-sub">当前预算内暂无可匹配的在售订阅或 API 规格</div></div>';
+
+        box.innerHTML = '<div class="grid-2">' + crHtml + otherHtml + '</div>';
+      }
+
+      function renderSkuGrid(st) {
+        var grid = document.getElementById("sku-grid");
+        if (!grid) return;
+        var pillAll = document.getElementById("sku-pill-all");
+        if (pillAll) pillAll.textContent = "全部方案 (" + st.items.length + ")";
+
+        var filtered = st.items.filter(function (it) {
+          if (hideOos && !it.inStock) return false;
+          return activeGroup === "all" || it.group === activeGroup;
+        });
+
+        grid.innerHTML = filtered.length ? filtered.map(function (it) {
+          var metaLine = "";
+          if (it.credits && it.unitPer100) {
+            metaLine = '<div class="muted" style="font-size:0.77rem;">单价：<code>¥' + Number(it.unitPer100).toFixed(2) + '/百点</code></div>';
+          } else if (it.officialUsd) {
+            var offCny = Math.round(it.officialUsd * usdRate);
+            var diff = offCny - Number(it.price || 0);
+            metaLine = '<div class="muted" style="font-size:0.77rem;">官网 $' + it.officialUsd + ' ≈ ¥' + offCny + (diff > 5 ? (' · 约差 ¥' + Math.round(diff)) : '') + '</div>';
+          } else {
+            metaLine = '<div class="muted" style="font-size:0.77rem;">' + (st.isFresh ? "实时同步价" : "快照参考价") + '</div>';
+          }
+          return '<div class="sku-card' + (it.inStock ? "" : " oos") + '">' +
+            '<div>' +
+              '<div class="sku-top"><div class="sku-name">' + H.escHtml(it.name) + '</div>' + stockBadgeHtml(it.inStock, st.isFresh) + '</div>' +
+              '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:wrap;">' +
+                '<div><span class="sku-price">' + H.fmtYuan(it.price) + '</span>' + deltaBadgeHtml(it.slug, st.deltas) + '</div>' +
+                metaLine +
+              '</div>' +
+              '<p class="muted" style="margin:6px 0 0;font-size:0.8rem;">' + H.escHtml(it.note) + '</p>' +
+            '</div>' +
+            '<a class="btn sm ' + (it.inStock ? "primary" : "") + '" href="' + H.utmLink(it.url, "recharge-grid-" + it.key) + '">' + (it.inStock ? "前往核对实时价与库存 →" : "查看补货状态 →") + '</a>' +
+          '</div>';
+        }).join("") : '<div class="muted" style="padding:12px;">当前筛选下暂无在售规格，可取消勾选「自动排除售罄商品」查看全部。</div>';
+      }
+
+      function renderEverything(st, tickOnly) {
+        priceState = st;
+        renderToolbar(st);
+        if (tickOnly) return;
+        renderCreditsTable(st);
+        renderNeedCalc(st);
+        renderBudgetCalc(st);
+        renderSkuGrid(st);
+      }
+
+      var ctrl = H.createPriceController(renderEverything);
+      ctrl.start();
+
+      // Wire controls
+      var btnRef = document.getElementById("btn-refresh-prices");
+      if (btnRef) btnRef.addEventListener("click", function () { ctrl.fetchNow(true); });
+
+      var rateInp = document.getElementById("usd-rate");
+      if (rateInp) {
+        rateInp.addEventListener("input", function () {
+          var v = parseFloat(rateInp.value);
+          if (!isNaN(v) && v >= 5 && v <= 10) {
+            usdRate = v;
+            if (priceState) renderSkuGrid(priceState);
+          }
+        });
+      }
+
+      var modeTabs = document.getElementById("opt-mode-tabs");
+      if (modeTabs) {
+        modeTabs.querySelectorAll(".pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            modeTabs.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            var m = btn.getAttribute("data-mode");
+            document.getElementById("mode-need").style.display = m === "need" ? "block" : "none";
+            document.getElementById("mode-budget").style.display = m === "budget" ? "block" : "none";
+            document.getElementById("mode-wait").style.display = m === "wait" ? "block" : "none";
+          });
+        });
+      }
+
+      var crInp = document.getElementById("input-credits");
+      if (crInp) crInp.addEventListener("input", function () { if (priceState) renderNeedCalc(priceState); });
+      document.querySelectorAll(".quick-cr").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (crInp) crInp.value = b.getAttribute("data-cr");
+          if (priceState) renderNeedCalc(priceState);
+        });
+      });
+
+      var bgInp = document.getElementById("input-budget");
+      if (bgInp) bgInp.addEventListener("input", function () { if (priceState) renderBudgetCalc(priceState); });
+      document.querySelectorAll(".quick-bg").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (bgInp) bgInp.value = b.getAttribute("data-bg");
+          if (priceState) renderBudgetCalc(priceState);
+        });
+      });
+
+      var fEl = document.getElementById("sku-filters");
+      if (fEl) {
+        fEl.querySelectorAll(".pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            fEl.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            activeGroup = btn.getAttribute("data-group") || "all";
+            if (priceState) renderSkuGrid(priceState);
+          });
+        });
+      }
+      var chkOos = document.getElementById("chk-hide-oos");
+      if (chkOos) {
+        chkOos.addEventListener("change", function () {
+          hideOos = Boolean(chkOos.checked);
+          if (priceState) renderSkuGrid(priceState);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

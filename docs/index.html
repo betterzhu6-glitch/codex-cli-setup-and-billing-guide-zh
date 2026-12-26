@@ -3,2250 +3,242 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 codex怎么充值（Codex充值实时查询）+ Tibo 官方重置活动提前预告汇总 &amp; 5h/周额度重置工具</title>
-  <meta name="description" content="2026 国内 codex怎么充值（Codex充值 / Codex 怎么充值）与 Tibo（@thsottiaux）官方重置活动实时汇总工作台：置顶跟踪 Tibo 全局重置与提前预告、OpenAI 服务波动信号、储备重置卡（Banked Reset）兑换规则、Codex 实时充值比价与现货库存、本地零上传 5h/周额度重置倒计时及 96 种套餐交互计算器。" />
-  <meta name="keywords" content="tibo重置,Tibo重置,Codex官方重置,Codex重置查询,codex怎么充值,Codex充值,Codex 怎么充值,Codex实时充值查询,Codex储备重置卡,Banked Reset,Codex 5小时重置,ChatGPT充值,WildCard停服怎么充值ChatGPT,OPENAI_API_KEY insufficient_quota" />
+  <title>Codex 额度与费用查询工具（2026 中文免费工具站）</title>
+  <meta name="description" content="开源免费的中文 OpenAI Codex 开发者工具站：集中提供 Tibo（@thsottiaux）官方重置公告与倒计时、全 6 档 Codex 点数每百点成本与预算比价器（60 秒实时刷新）、纯本地零上传 5h/周额度重置倒计时，以及跨平台 CLI 计费冲突自检脚本。" />
   <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta name="google-site-verification" content="hOCCtfC61TO5VPSQPg907RSy1fXe-EvYHiRVVZYmyj8" />
   <meta name="msvalidate.01" content="BBFC5F64AD0F10B9F4C3778DE338BCAA" />
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="2026 Tibo 官方重置活动汇总 + Codex 实时充值比价查询 &amp; 5h/周额度重置工具" />
-  <meta property="og:description" content="汇总 Tibo（@thsottiaux）Codex 官方全局重置与提前预告、储备重置卡规则、OpenAI 实时状态，并集成实时充值现货比价与本地 5h/周额度倒计时。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex 额度与费用查询工具（2026 中文免费工具站）" />
+  <meta property="og:description" content="Tibo 官方重置实时追踪 + 全 6 档 Codex 点数最低组合比价 + 纯本地零上传 5h/7d 额度倒计时。" />
   <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="./assets/hub.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "2026 国内 codex怎么充值（Codex充值）与查询 Codex 5 小时/周额度重置时间",
+    "@type": "WebSite",
+    "name": "Codex 中文免费工具站",
+    "url": "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/",
     "inLanguage": "zh-CN",
-    "totalTime": "PT10M",
-    "step": [
-      { "@type": "HowToStep", "position": 1, "name": "先自查本地 Codex 5h/周额度重置时间与变量冲突", "text": "运行 check-codex-env v1.3.0 脚本或在本页本地拖入 ~/.codex/sessions JSONL 文件，先确认是 5h/周窗口触发限额还是残留 OPENAI_API_KEY 引起的 insufficient_quota 伪限额。" },
-      { "@type": "HowToStep", "position": 2, "name": "按实时比价与支付条件选择充值方案", "text": "对比官方美元汇率换算、美区 Apple ID 免税州苹果礼品卡内购、微信/支付宝免密码本人账号直充、Codex Credits 点数加购及短期 API 额度包的实时售价与库存。" },
-      { "@type": "HowToStep", "position": 3, "name": "处理 WildCard 迁移、拒付冷却与 add-phone 手机验证", "text": "原虚拟卡用户先取消旧自动续费；网页绑卡连拒 2 次立刻停手冷却 24 小时；首次登录卡 add-phone 时保持网络一致并使用非 VoIP 短信通道，通过后立刻开启本地 TOTP 2FA。" }
-    ]
+    "description": "面向中文开发者的 OpenAI Codex 免费开源工具集合：Tibo 重置实时追踪、全 6 档点数每百点成本计算、纯本地 5h/7d 额度重置倒计时与环境变量排障。"
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "2026 国内 codex怎么充值（Codex 怎么充值）最划算？没有海外信用卡怎么办？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "日常主力开发最稳的方案是开通 ChatGPT Plus 后在 Codex 桌面端/CLI 直接账号登录。有 iPhone/iPad/Mac 时可注册独立美区 Apple ID（选俄勒冈或特拉华免税州）仅在 App Store 兑换正规 $20/$25 美区苹果礼品卡内购；无苹果设备且只有微信/支付宝时，可核对实时现货与售价的免密码本人账号直充或短期 API 体验包，切勿交出账号密码或购买多人共享号。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "什么是 Tibo 重置（Tibo Reset）？官方全局重置和储备重置卡（Banked Reset）有什么区别？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Tibo（@thsottiaux）是 OpenAI Codex 负责人，常在节假日、重大模型发版或服务故障补偿时宣布 Codex 全局额度重置（Automatic/Global Reset），立即将符合条件的 Plus/Pro/Business 账号 5h 与周限额拉满，不可攒着以后用。另一种是官方或推荐活动发放的储备重置卡（Banked Reset），可在桌面端 Settings > Usage & billing、网页端 Usage settings 或 Codex CLI 输入 /usage 手动兑换（通常要求对应额度低于 80%，推荐赠卡一般 30 天内过期）。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "怎么查询 Codex 5 小时窗口与每周额度的实时重置时间？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "在 Codex CLI 中输入 /status 可查看当前 5 小时滚动窗口与 7 天周配额使用率；也可以运行本仓库 v1.3.0 自检脚本自动读取本地 ~/.codex/sessions 会话日志中的 rate_limits 元数据，或在本页额度重置工具中本地拖入最新 .jsonl 文件（纯浏览器本地解析不上传），实时显示精确到秒的重置倒计时。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "已经开通 ChatGPT Plus，为什么 Codex CLI 仍报 insufficient_quota？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "通常因为终端环境变量或 ~/.codex/config.toml 中残留了旧的 OPENAI_API_KEY，导致 CLI 绕过 Plus 订阅走了余额为 0 的 API 账单。执行 unset OPENAI_API_KEY（Windows PowerShell 执行 Remove-Item Env:OPENAI_API_KEY）后重新 codex login 即可恢复。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Plus 周期内 Codex 额度用完了怎么补充？和 OpenAI API 余额互通吗？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "不互通。已有 Plus/Pro 订阅在周期内触发限额时，可按需加购 Codex Credits 点数（如 250 点或 500 点，仅用于账号登录态补充）；若仅跑脚本或短期大流量冲刺，则可使用独立 API 余额或兼容 API 额度包，两者无法互转。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "WildCard 等虚拟信用卡停服后，2026 国内怎么继续给 ChatGPT Plus / Codex充值？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "无需再去折腾高风控的新虚拟卡。首先在 ChatGPT 设置中取消即将扣费失败的旧虚拟卡自动续费；有 iPhone/iPad/Mac 时直接改走美区 Apple ID（俄勒冈/特拉华免税州）+ 正规美区苹果礼品卡内购 Plus；没有苹果设备时，可在当前周期到期后改走免密码本人账号直充（支持微信/支付宝，实时价格与库存以商品页为准）或短期 API 额度包。"
-        }
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --card-2: #1c2128;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --green: #238636;
-      --green-border: #2ea043;
-      --green-text: #56d364;
-      --amber: #d29922;
-      --red: #f85149;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.72;
-    }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
-    .hero {
-      background: linear-gradient(135deg, #161b22 0%, #0f1f33 60%, #151b2d 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 28px;
-      margin-bottom: 22px;
-    }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #1c2128;
-      color: #c9d1d9;
-    }
-    .badge.hot { border-color: #1f6feb; color: #79c0ff; background: rgba(31, 111, 235, 0.14); }
-    .badge.ok { border-color: #2ea043; color: var(--green-text); background: rgba(46, 160, 67, 0.14); }
-    .badge.warn { border-color: rgba(210, 153, 34, 0.6); color: #f2cc60; background: rgba(210, 153, 34, 0.14); }
-    h1 { margin: 0 0 10px; font-size: 1.78rem; line-height: 1.35; }
-    h2 { margin-top: 32px; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    h3 { margin-top: 16px; font-size: 1.04rem; color: var(--accent); }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 9px 15px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid var(--border);
-      color: var(--text);
-      background: #21262d;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .btn:hover { border-color: #8b949e; background: #292f37; transform: translateY(-1px); }
-    .btn.sm { padding: 6px 11px; font-size: 0.82rem; }
-    .btn.primary { background: var(--green); border-color: var(--green-border); color: #fff; }
-    .btn.primary:hover { background: #2ea043; }
-    .btn.accent { background: #1f6feb; border-color: #388bfd; color: #fff; }
-    .btn.accent:hover { background: #388bfd; }
-    .btn.star { background: rgba(210, 153, 34, 0.15); border-color: rgba(210, 153, 34, 0.6); color: #f2cc60; }
-    .btn.star:hover { background: rgba(210, 153, 34, 0.25); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin: 18px 0;
-    }
-
-    /* Workbench Sections */
-    .panel {
-      background: linear-gradient(180deg, #161b22 0%, #11161e 100%);
-      border: 1px solid #2b4c7e;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin: 22px 0;
-    }
-    .panel.emerald { border-color: #266041; }
-    .panel.amber { border-color: rgba(210, 153, 34, 0.55); }
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .panel-head h2 { margin: 0; border: none; padding: 0; font-size: 1.28rem; }
-
-    /* Tibo Auto-Pinned Sticky Global Top Bar */
-    @keyframes tiboPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.86); }
-    }
-    .top-pin-bar {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 95;
-      width: 100%;
-      border-bottom: 1px solid rgba(248, 81, 73, 0.55);
-      background: linear-gradient(90deg, rgba(61, 18, 22, 0.96) 0%, rgba(28, 25, 42, 0.96) 55%, rgba(18, 42, 34, 0.96) 100%);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
-    }
-    .top-pin-bar.active { display: block; }
-    .top-pin-bar.tone-live {
-      border-bottom-color: rgba(46, 160, 67, 0.65);
-      background: linear-gradient(90deg, rgba(16, 46, 28, 0.96) 0%, rgba(16, 33, 48, 0.96) 100%);
-    }
-    .top-pin-bar.tone-warn {
-      border-bottom-color: rgba(210, 153, 34, 0.65);
-      background: linear-gradient(90deg, rgba(56, 39, 12, 0.96) 0%, rgba(24, 28, 40, 0.96) 100%);
-    }
-    .top-pin-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-    .top-pin-main {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1 1 420px;
-    }
-    .pulse-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ff7b72;
-      box-shadow: 0 0 10px rgba(255, 123, 114, 0.85);
-      animation: tiboPulse 1.5s infinite ease-in-out;
-      flex: 0 0 auto;
-    }
-    .tone-live .pulse-dot { background: #56d364; box-shadow: 0 0 10px rgba(86, 211, 100, 0.85); }
-    .tone-warn .pulse-dot { background: #f2cc60; box-shadow: 0 0 10px rgba(242, 204, 96, 0.85); }
-    .top-pin-badge {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(248, 81, 73, 0.22);
-      border: 1px solid rgba(255, 123, 114, 0.55);
-      color: #ffd8d5;
-      white-space: nowrap;
-    }
-    .tone-live .top-pin-badge { background: rgba(46, 160, 67, 0.25); border-color: rgba(86, 211, 100, 0.55); color: #aff5b4; }
-    .tone-warn .top-pin-badge { background: rgba(210, 153, 34, 0.25); border-color: rgba(242, 204, 96, 0.55); color: #fce38a; }
-    .top-pin-title { font-weight: 700; color: #fff; }
-    .top-pin-cd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 800;
-      font-size: 0.86rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #fff;
-      white-space: nowrap;
-    }
-    .top-pin-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .top-pin-close {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #c9d1d9;
-      border-radius: 6px;
-      padding: 4px 8px;
-      cursor: pointer;
-      font-size: 0.78rem;
-    }
-    .top-pin-close:hover { color: #fff; border-color: #fff; }
-
-    /* Tibo Official Reset Tracker */
-    .tibo-banner {
-      background: linear-gradient(135deg, rgba(210, 153, 34, 0.14), rgba(31, 111, 235, 0.12));
-      border: 1px solid rgba(210, 153, 34, 0.55);
-      border-radius: 12px;
-      padding: 15px 18px;
-      margin-bottom: 14px;
-    }
-    .tibo-banner.tone-urgent {
-      background: linear-gradient(135deg, rgba(248, 81, 73, 0.2), rgba(210, 153, 34, 0.14));
-      border-color: rgba(255, 123, 114, 0.7);
-    }
-    .tibo-banner.tone-live, .tibo-banner.announced {
-      background: linear-gradient(135deg, rgba(46, 160, 67, 0.22), rgba(31, 111, 235, 0.14));
-      border-color: var(--green-border);
-    }
-    .tibo-banner.tone-warn {
-      background: linear-gradient(135deg, rgba(210, 153, 34, 0.22), rgba(31, 111, 235, 0.12));
-      border-color: rgba(242, 204, 96, 0.75);
-    }
-    .tibo-banner-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .tibo-banner h3 { margin: 0 0 6px; font-size: 1.08rem; color: #fff; }
-    .tibo-quote {
-      margin: 10px 0 0;
-      padding: 9px 12px;
-      border-left: 3px solid var(--accent);
-      background: rgba(13, 17, 23, 0.65);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.84rem;
-      color: #d2dae4;
-    }
-    .tibo-quote a { margin-left: 8px; font-weight: 600; white-space: nowrap; }
-    .tibo-signal-sub {
-      margin-top: 10px;
-      padding: 10px 13px;
-      border-radius: 9px;
-      border: 1px solid rgba(242, 204, 96, 0.45);
-      background: rgba(210, 153, 34, 0.12);
-      font-size: 0.84rem;
-    }
-    .tibo-signal-sub ul { margin: 6px 0 0; padding-left: 16px; }
-    .tibo-signal-sub li { margin-bottom: 4px; }
-    .tibo-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-    .tibo-kpi {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .tibo-kpi .k-label { font-size: 0.78rem; color: var(--muted); }
-    .tibo-kpi .k-val { font-size: 1.08rem; font-weight: 800; color: #f0f6fc; margin: 4px 0 2px; }
-    .tibo-kpi .k-sub { font-size: 0.78rem; color: var(--muted); }
-    .tibo-timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .tibo-item {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 15px;
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 12px;
-      align-items: start;
-    }
-    .tibo-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 0.85rem; color: #79c0ff; }
-    .tibo-tag {
-      display: inline-block;
-      margin-top: 5px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #161b22;
-      color: #c9d1d9;
-    }
-    .tibo-tag.global { border-color: rgba(46, 160, 67, 0.5); color: var(--green-text); background: rgba(46, 160, 67, 0.14); }
-    .tibo-tag.banked { border-color: rgba(88, 166, 255, 0.5); color: #79c0ff; background: rgba(88, 166, 255, 0.14); }
-    .tibo-tag.unannounced { border-color: rgba(163, 113, 247, 0.55); color: #d2a8ff; background: rgba(163, 113, 247, 0.15); }
-    .tibo-tag.multiplier { border-color: rgba(210, 153, 34, 0.55); color: #f2cc60; background: rgba(210, 153, 34, 0.15); }
-    .tibo-orig {
-      margin-top: 6px;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #161b22;
-      border: 1px solid #262c36;
-      font-size: 0.79rem;
-      color: #9ba5b0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      word-break: break-word;
-    }
-    .tibo-news-box {
-      margin-top: 14px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 0.86rem;
-    }
-    .tibo-news-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-    .tibo-news-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed #21262d; }
-    .tibo-news-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .tibo-attr {
-      margin-top: 10px;
-      font-size: 0.79rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tibo-rules {
-      margin-top: 14px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 0.87rem;
-    }
-    .tibo-rules ul { margin: 8px 0 0; padding-left: 18px; }
-    .tibo-rules li { margin-bottom: 4px; }
-
-    /* Live Price Bar & Grid */
-    .live-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: #0d1117;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-    }
-    .live-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #8b949e; }
-    .dot.live { background: var(--green-text); box-shadow: 0 0 8px rgba(86, 211, 100, 0.7); }
-    .dot.fallback { background: #f2cc60; }
-    .rate-box { display: inline-flex; align-items: center; gap: 6px; }
-    .rate-input {
-      width: 68px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #161b22;
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #161b22;
-      color: #c9d1d9;
-      cursor: pointer;
-      font-size: 0.83rem;
-      font-weight: 600;
-    }
-    .pill.active { border-color: var(--accent); background: rgba(88, 166, 255, 0.16); color: #fff; }
-    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .sku-card {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .sku-card.oos { opacity: 0.72; border-style: dashed; }
-    .sku-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .sku-name { font-weight: 700; font-size: 0.92rem; color: #f0f6fc; line-height: 1.4; }
-    .stock-pill {
-      white-space: nowrap;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .stock-pill.in { background: rgba(46, 160, 67, 0.18); color: var(--green-text); border: 1px solid rgba(46, 160, 67, 0.45); }
-    .stock-pill.out { background: rgba(248, 81, 73, 0.15); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.4); }
-    .sku-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .sku-price { font-size: 1.32rem; font-weight: 800; color: var(--green-text); }
-    .sku-ref { font-size: 0.78rem; color: var(--muted); }
-    .sku-save { font-size: 0.76rem; color: #f2cc60; font-weight: 600; }
-    .sku-note { font-size: 0.81rem; color: var(--muted); margin: 0; }
-
-    /* Reset Tracker */
-    .reset-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    .reset-card {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-    }
-    .reset-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .reset-title { font-weight: 700; font-size: 0.95rem; }
-    .reset-pct { font-weight: 800; font-size: 1.05rem; }
-    .meter {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: #21262d;
-      overflow: hidden;
-      margin: 8px 0 10px;
-    }
-    .meter > span { display: block; height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-    .countdown { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.48rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
-    .reset-meta { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    .drop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    .drop-zone {
-      background: #0d1117;
-      border: 1.5px dashed #3b5578;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: rgba(88, 166, 255, 0.08); }
-    .parse-box {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .parse-input {
-      width: 100%;
-      min-height: 68px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #161b22;
-      color: var(--text);
-      padding: 8px 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
-      resize: vertical;
-    }
-    .reset-bridge {
-      margin-top: 14px;
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: 1px solid rgba(46, 160, 67, 0.45);
-      background: rgba(46, 160, 67, 0.08);
-      font-size: 0.88rem;
-    }
-
-    /* Interactive Calculator */
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .calc-group { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .calc-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; color: #c9d1d9; display: block; }
-    .opt-list { display: flex; flex-direction: column; gap: 8px; }
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #161b22;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 0.87rem;
-      line-height: 1.45;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .opt-btn:hover { border-color: var(--accent); }
-    .opt-btn.active {
-      border-color: var(--accent);
-      background: rgba(88, 166, 255, 0.14);
-      box-shadow: inset 0 0 0 1px rgba(88, 166, 255, 0.35);
-    }
-    .opt-btn small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
-    .result-box {
-      margin-top: 16px;
-      background: #0d1117;
-      border: 1px solid var(--green-border);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-    .result-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .result-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 6px;
-      background: rgba(46, 160, 67, 0.18);
-      color: var(--green-text);
-      margin-bottom: 6px;
-    }
-    .result-title { margin: 0; font-size: 1.18rem; color: #fff; }
-    .result-price {
-      text-align: right;
-      background: #161b22;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      min-width: 185px;
-    }
-    .result-price strong { display: block; font-size: 1.2rem; color: var(--green-text); }
-    .result-price span { font-size: 0.78rem; color: var(--muted); }
-    .result-reasons { margin: 12px 0; padding-left: 18px; font-size: 0.91rem; }
-    .result-reasons li { margin-bottom: 5px; }
-    .alert-addon {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(210, 153, 34, 0.5);
-      background: rgba(210, 153, 34, 0.1);
-      font-size: 0.88rem;
-    }
-    .alert-addon strong { color: #f2cc60; }
-    .compare-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-    .mini-tier { background: #161b22; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.81rem; }
-    .mini-tier.hl { border-color: var(--accent); background: rgba(88, 166, 255, 0.1); }
-    .mini-tier b { display: block; color: #e6edf3; margin-bottom: 3px; }
-    .mini-tier .p { color: var(--green-text); font-weight: 700; }
-
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border-radius: 8px; overflow: hidden; }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 0.89rem; }
-    th { background: var(--card-2); }
-    .code-wrap { position: relative; }
-    pre {
-      background: #0b0f14;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
-      overflow-x: auto;
-      font-size: 0.88rem;
-      margin: 12px 0;
-    }
-    .copy-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #21262d;
-      color: #c9d1d9;
-      cursor: pointer;
-    }
-    .copy-btn:hover { border-color: var(--accent); color: #fff; }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #79c0ff; }
-    pre code { color: #e6edf3; }
-    a { color: var(--accent); }
-    .star-banner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(135deg, rgba(210, 153, 34, 0.12), rgba(31, 111, 235, 0.12));
-      border: 1px solid rgba(210, 153, 34, 0.45);
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin: 26px 0 12px;
-    }
-    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
-
-    @media (max-width: 820px) {
-      .price-grid, .tibo-kpis { grid-template-columns: 1fr 1fr; }
-      .reset-cards, .drop-grid, .calc-grid { grid-template-columns: 1fr; }
-      .compare-bars { grid-template-columns: 1fr 1fr; }
-      .result-price { text-align: left; width: 100%; }
-    }
-    @media (max-width: 540px) {
-      .price-grid, .tibo-kpis { grid-template-columns: 1fr; }
-      .tibo-item { grid-template-columns: 1fr; gap: 6px; }
-      h1 { font-size: 1.44rem; }
-    }
-  </style>
 </head>
 <body>
-  <!-- GLOBAL AUTO-PINNED TIBO RESET ALERT BAR (automatically appears when scheduled/unannounced/watch/<24h reset is active) -->
   <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
     <div class="top-pin-inner">
       <div class="top-pin-main">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span id="tibo-top-badge" class="top-pin-badge">官方提前预告</span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
         <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
         <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
       </div>
       <div class="top-pin-actions">
         <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
-        <a class="btn sm" href="#tibo-reset">详情汇总 ↓</a>
-        <button type="button" id="tibo-top-dismiss" class="top-pin-close" title="本次访问暂时收起顶部置顶条">收起 ✕</button>
+        <a class="btn sm" href="./tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
       </div>
     </div>
   </div>
 
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="./">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a class="active" href="./">工具总览</a>
+        <a href="./tibo-reset/">🚨 Tibo 重置</a>
+        <a href="./codex-recharge/">💰 点数与充值比价</a>
+        <a href="./quota-checker/">⏱️ 5h/周额度查询</a>
+        <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+      </div>
+    </div>
+  </nav>
+
   <main class="wrap">
     <section class="hero">
       <div class="badges">
-        <span class="badge warn">🚨 Tibo 重置自动采集 &amp; 置顶预告</span>
-        <span class="badge ok">📡 实时价格 &amp; 现货同步</span>
-        <span class="badge hot">⏱️ 个人 5h/周额度倒计时</span>
-        <span class="badge">MIT 开源 v1.5.0</span>
+        <span class="badge hot">免费纯静态工具站 · v2.0</span>
+        <span class="badge ok">60 秒实时价格刷新</span>
+        <span class="badge warn">Tibo 重置自动追踪</span>
+        <span class="badge">严格本地零上传</span>
       </div>
-      <h1>2026 codex怎么充值（Codex充值实时查询）+ Tibo 官方重置自动追踪汇总</h1>
-      <p class="muted">面向中文开发者的 <strong>Tibo（<code>@thsottiaux</code>）Codex 官方重置自动采集与置顶预告看板 + 实时充值比价工作台</strong>：GitHub Actions 每 30 分钟自动巡检 + 前端打开实时直连同步，一旦出现官方提前预告、强信号或未官宣重置自动在顶部弹出倒计时置顶条，并集成 60 秒现货比价与本地零上传 <code>~/.codex/sessions</code> 5h/周倒计时。</p>
+      <h1>Codex 额度与费用查询工具（2026 中文免费工具站）</h1>
+      <p class="muted">专注解决 OpenAI Codex 开发者每天遇到的 4 个具体问题：<strong>官方今天会不会重置额度</strong>、<strong>当前 5h/周配额还要等多久恢复</strong>、<strong>全 6 档 Codex 点数与订阅怎么买最省钱</strong>，以及 <strong>终端 <code>insufficient_quota</code> 计费冲突自检</strong>。</p>
       <div class="btns">
-        <a class="btn star" href="#tibo-reset">🚨 Tibo 自动采集 &amp; 预告汇总</a>
-        <a class="btn primary" href="#live-prices">📡 实时充值比价 &amp; 现货查询</a>
-        <a class="btn accent" href="#reset-tracker">⏱️ 个人 5h/周额度倒计时</a>
-        <a class="btn" href="#calculator">🧮 96 种套餐交互计算器</a>
-        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ GitHub 仓库 &amp; 脚本</a>
+        <a class="btn star" href="./tibo-reset/">🚨 查 Tibo 重置公告与倒计时</a>
+        <a class="btn primary" href="./codex-recharge/">💰 全 6 档点数比价与预算计算</a>
+        <a class="btn accent" href="./quota-checker/">⏱️ 本地查 5h/周额度重置时间</a>
+        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases" target="_blank" rel="noopener noreferrer">🔧 下载 CLI 自检脚本 (v1.4.0)</a>
       </div>
     </section>
 
-    <!-- MODULE 0: TIBO OFFICIAL CODEX RESET & UPCOMING PROMO HUB -->
-    <section id="tibo-reset" class="panel amber" aria-label="Tibo 官方 Codex 重置活动与提前预告自动采集汇总">
-      <div class="panel-head">
-        <h2>🚨 Tibo（<code>@thsottiaux</code>）Codex 官方重置自动采集 &amp; 预告汇总</h2>
-        <span class="muted">双层自动采集（GitHub Actions 每 30 分钟同步 + 页面打开实时直连校对）· 发现预告自动置顶提示</span>
+    <!-- Live Pulse Overview Strip -->
+    <section class="grid-3" aria-label="实时状态速览">
+      <div class="kpi">
+        <div class="k-label">Tibo（@thsottiaux）官方重置状态</div>
+        <div id="hub-tibo-val" class="k-val">同步中…</div>
+        <div id="hub-tibo-sub" class="k-sub">区分官方确认 / 社区实测 / 预测</div>
       </div>
-
-      <div class="live-toolbar">
-        <div class="live-status">
-          <span id="tibo-sync-dot" class="dot"></span>
-          <span id="tibo-sync-text">正在自动同步 Tibo 官方重置与提前预告…</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="refresh-tibo-btn" class="btn sm">🔄 实时刷新 Tibo 公告</button>
-          <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/actions/workflows/sync-tibo-resets.yml" target="_blank" rel="noopener noreferrer">⚙️ 自动采集日志</a>
-        </div>
+      <div class="kpi">
+        <div class="k-label">全 6 档点数每百点最低单价（每 60s 刷新）</div>
+        <div id="hub-price-val" class="k-val">拉取实时报价…</div>
+        <div id="hub-price-sub" class="k-sub">自动排除售罄档位 · 过期取消绿标</div>
       </div>
-
-      <div id="tibo-upcoming-banner" class="tibo-banner"></div>
-
-      <div class="tibo-kpis">
-        <div class="tibo-kpi">
-          <div class="k-label">距最近一次 Tibo 全局重置</div>
-          <div id="tibo-kpi-since" class="k-val">计算中…</div>
-          <div id="tibo-kpi-since-sub" class="k-sub">累计记录 84 次官方/社区实证重置</div>
-        </div>
-        <div class="tibo-kpi">
-          <div class="k-label">OpenAI 官方服务状态（实时探测）</div>
-          <div id="tibo-kpi-oai" class="k-val">探测中…</div>
-          <div id="tibo-kpi-oai-sub" class="k-sub">直连 status.openai.com · 故障后补偿重置概率升高</div>
-        </div>
-        <div class="tibo-kpi">
-          <div class="k-label">历史节奏 &amp; 未来 7 天预测</div>
-          <div id="tibo-kpi-cadence" class="k-val">约 5.6 天（累计 84 次）</div>
-          <div id="tibo-kpi-window" class="k-sub">未来 7 天再次重置预测概率约 78%</div>
-        </div>
-      </div>
-
-      <div class="filter-pills" id="tibo-filters">
-        <button type="button" class="pill active" data-tibo="all" id="tibo-pill-all">全部官方记录</button>
-        <button type="button" class="pill" data-tibo="global">全局重置</button>
-        <button type="button" class="pill" data-tibo="banked">储备重置卡</button>
-        <button type="button" class="pill" data-tibo="unannounced">未官宣重置</button>
-        <button type="button" class="pill" data-tibo="multiplier">倍率 / 规则</button>
-      </div>
-
-      <div id="tibo-timeline" class="tibo-timeline"></div>
-
-      <div id="tibo-news-wrap" class="tibo-news-box" style="display:none;">
-        <strong>📰 中文科技资讯自动抓取（Tibo / Codex 重置最新报道）：</strong>
-        <ul id="tibo-news-list" class="tibo-news-list"></ul>
-      </div>
-
-      <div class="tibo-rules">
-        <strong>🎫 储备重置卡（Banked / Reserve Reset）官方查领与 3 条红线（先查有没有免费卡再买点数）：</strong>
-        <ul>
-          <li><strong>怎么查 &amp; 怎么兑换</strong>：桌面端打开 <code>Settings → Usage &amp; billing</code>、网页端打开 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">Usage settings</a>，或在 Codex CLI 输入 <code>/usage</code> 选择 <code>Redeem reset</code>（移动端 App 通常不支持兑换）。</li>
-          <li><strong>兑换门槛 &amp; 自动触发</strong>：手动核销通常要求对应限额剩余 <strong>&lt; 80%</strong>（或在过期前最后 48 小时内 &lt; 100%）；桌面端可开启 <code>Allow your assistant to use resets</code>，在 5h 或周额度跌至 <strong>≤ 10%</strong> 时自动消耗。</li>
-          <li><strong>有效期与周期提醒</strong>：推荐活动等发放的储备重置卡通常 <strong>30 天内过期</strong>；全局重置会立即生效且无法攒着；使用完整重置会<strong>顺延你原本的每周固定刷新周期</strong>。</li>
-        </ul>
-        <div class="btns" style="margin-top:12px;">
-          <a class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">🐦 查 Tibo（@thsottiaux）X 一手动态</a>
-          <a class="btn sm" href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">📊 打开 ChatGPT Usage 查储备卡</a>
-          <a class="btn sm" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">🩺 OpenAI 官方状态页</a>
-          <a class="btn sm star" id="tibo-submit-btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new" target="_blank" rel="noopener noreferrer">📢 维护者/社区 Issue 置顶爆料</a>
-        </div>
-      </div>
-
-      <div id="tibo-shop-bridge" class="reset-bridge"></div>
-
-      <div class="tibo-attr">
-        <span>自动采集归属：Data from <a href="https://gpt-resets.com/" target="_blank" rel="noopener noreferrer">GPT Resets</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · OpenAI Status API · Google News ZH</span>
-        <span>无需手动改 JSON：GitHub Actions 定时同步 + 仓库 Owner 发 <code>[Tibo重置预告]</code> Issue 可秒级手动置顶</span>
+      <div class="kpi">
+        <div class="k-label">个人本地 5h / 7d 额度倒计时</div>
+        <div id="hub-quota-val" class="k-val">待导入本地日志</div>
+        <div id="hub-quota-sub" class="k-sub">支持拖入 ~/.codex/sessions/*.jsonl（零上传）</div>
       </div>
     </section>
 
-    <!-- MODULE 1: LIVE CODEX RECHARGE PRICE & STOCK LOOKUP -->
-    <section id="live-prices" class="panel emerald" aria-label="Codex 实时充值比价与现货库存查询">
-      <div class="panel-head">
-        <h2>📡 Codex / ChatGPT 实时充值比价 &amp; 现货库存查询</h2>
-        <span class="muted">自动拉取实时售价与在售状态，并与官方美元汇率直观对照（以结算页实时显示为准）</span>
-      </div>
-
-      <div class="live-toolbar">
-        <div class="live-status">
-          <span id="live-dot" class="dot"></span>
-          <span id="live-status-text">正在同步实时价格与库存…</span>
-          <button type="button" id="refresh-live-btn" class="btn sm">🔄 刷新实时价</button>
+    <h2>一、核心工具入口（一页一用，建议收藏备用）</h2>
+    <section class="grid-2" aria-label="核心免费工具">
+      <article class="tool-card">
+        <div>
+          <span class="badge warn">自动采集 · 过期自动撤下</span>
+          <h3>🚨 Tibo 官方重置公告与倒计时</h3>
+          <p>严格区分「✅ 官方确认」「👁 社区实测」「📊 统计模型预测」，追踪 Tibo（<code>@thsottiaux</code>）全局重置、提前预告倒计时、OpenAI 状态页波动与储备重置卡（Banked Reset）3 条兑换规则。</p>
         </div>
-        <div class="rate-box">
-          <label for="usd-rate" class="muted">参考汇率 1 USD =</label>
-          <input id="usd-rate" class="rate-input" type="number" step="0.05" min="5" max="10" value="7.25" />
-          <span class="muted">CNY</span>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn star sm" href="./tibo-reset/">进入 Tibo 重置专页 →</a>
         </div>
-      </div>
+      </article>
 
-      <div class="filter-pills" id="price-filters">
-        <button type="button" class="pill active" data-group="all">全部方案 (9)</button>
-        <button type="button" class="pill" data-group="subscription">Plus / Pro 订阅直充</button>
-        <button type="button" class="pill" data-group="credits">Codex 点数加购</button>
-        <button type="button" class="pill" data-group="api">API 短期冲刺包</button>
-        <button type="button" class="pill" data-group="sms">过 add-phone 接码</button>
-      </div>
-
-      <div id="live-price-grid" class="price-grid"></div>
-      <p class="muted" style="margin:12px 0 0;font-size:0.82rem;">说明：官方标价（Plus $20/月、美区苹果内购 $19.99/月、Pro $200/月、API $5 起）按上方汇率换算仅供参考；第三方现货价格与库存每 60 秒自动刷新，最终售价、库存及售后规则请以对应商品页结算显示为准。</p>
-    </section>
-
-    <!-- MODULE 2: CODEX 5H / WEEKLY QUOTA RESET TRACKER -->
-    <section id="reset-tracker" class="panel" aria-label="Codex 5 小时与周额度实时重置查询">
-      <div class="panel-head">
-        <h2>⏱️ Codex 5 小时 / 7 天周额度实时重置倒计时</h2>
-        <span class="muted">纯浏览器本地计算，绝不上传任何密钥或对话日志 · 支持直接读取本地 <code>~/.codex/sessions</code></span>
-      </div>
-
-      <div class="reset-cards">
-        <div class="reset-card">
-          <div class="reset-card-head">
-            <span class="reset-title">5 小时滚动窗口（300 分钟）</span>
-            <span id="r5-pct" class="reset-pct muted">待导入 / 设定</span>
-          </div>
-          <div class="meter"><span id="r5-bar" style="width:0%;background:#56d364;"></span></div>
-          <div id="r5-countdown" class="countdown">--:--:--</div>
-          <div id="r5-meta" class="reset-meta">在 Codex CLI 运行 <code>/status</code>、运行本仓库 <code>v1.3.0</code> 脚本，或下方一键启动 5h 倒计时</div>
+      <article class="tool-card">
+        <div>
+          <span class="badge ok">60 秒自动刷新 · 全 6 档点数</span>
+          <h3>💰 Codex 全规格比价 &amp; 最低组合计算器</h3>
+          <p>覆盖 250 / 500 / 1,000 / 2,500 / 5,000 / 25,000 全部 6 档点数与 Plus / Pro / API / 接码，自动计算每百点单价、按所需点数算出最省钱购买组合（自动避开单价倒挂与售罄档位），也支持预算推荐与选择等待免费恢复。</p>
         </div>
-
-        <div class="reset-card">
-          <div class="reset-card-head">
-            <span class="reset-title">7 天周配额窗口（10080 分钟）</span>
-            <span id="r7-pct" class="reset-pct muted">待导入 / 设定</span>
-          </div>
-          <div class="meter"><span id="r7-bar" style="width:0%;background:#58a6ff;"></span></div>
-          <div id="r7-countdown" class="countdown">-- 天 --:--:--</div>
-          <div id="r7-meta" class="reset-meta">拖入本地最新 <code>~/.codex/sessions/.../*.jsonl</code> 后自动提取精确重置时间戳与 Credits 余额</div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn primary sm" href="./codex-recharge/">进入全规格比价工具 →</a>
         </div>
-      </div>
+      </article>
 
-      <div class="btns" style="margin-top:0;margin-bottom:10px;">
-        <button type="button" class="btn accent sm" id="btn-start-5h">▶ 刚发出第 1 条消息（启动 5h 倒计时）</button>
-        <button type="button" class="btn sm" id="btn-start-7d">📅 从此刻启动 7 天周窗口计时</button>
-        <button type="button" class="btn sm" id="btn-clear-reset">清空倒计时</button>
-        <span id="credits-badge" class="badge" style="display:none;"></span>
-      </div>
-
-      <div class="drop-grid">
-        <label class="drop-zone" id="jsonl-dropzone" for="jsonl-file">
-          <input id="jsonl-file" type="file" accept=".jsonl,.json,.txt,.log" style="display:none;" />
-          <strong>📂 本地拖入或选择 Codex 会话 <code>.jsonl</code> 文件</strong>
-          <div class="muted" style="font-size:0.81rem;margin-top:4px;">路径通常位于 <code>~/.codex/sessions/年/月/日/*.jsonl</code>（仅提取 <code>rate_limits</code> 字段，零上传）</div>
-        </label>
-
-        <div class="parse-box">
-          <label for="status-paste" class="muted" style="display:block;margin-bottom:6px;font-size:0.83rem;"><strong>📋 或粘贴 <code>codex /status</code> / 限额报错文本（支持 <code>resets in 2h 30m</code> / <code>22:30</code> / JSON）：</strong></label>
-          <textarea id="status-paste" class="parse-input" placeholder="例如：5h limit: 86% used (resets in 2h 15m) 或直接粘贴含 rate_limits 的日志行…"></textarea>
-          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button type="button" class="btn primary sm" id="btn-parse-text">解析并启动实时倒计时</button>
-            <span id="parse-msg" class="muted" style="font-size:0.8rem;"></span>
-          </div>
+      <article class="tool-card">
+        <div>
+          <span class="badge hot">严格零上传 · #Hash 本地传参</span>
+          <h3>⏱️ 个人 5h / 7 天周额度实时查询</h3>
+          <p>纯浏览器内存解析本地 <code>~/.codex/sessions/*.jsonl</code> 或粘贴 <code>codex /status</code>，精确倒计时 5 小时滚动窗口与 7 天周配额；配合自检脚本 <code>v1.4.0</code> 通过不发往服务器的 URL <code>#hash</code> 一键带入并在加载后自动擦除地址栏。</p>
         </div>
-      </div>
-
-      <div id="reset-bridge" class="reset-bridge"></div>
-    </section>
-
-    <!-- MODULE 3: 96-COMBO INTERACTIVE CALCULATOR -->
-    <section id="calculator" class="panel" aria-label="2026 Codex 费用与套餐交互计算器">
-      <div class="panel-head">
-        <h2>🧮 2026 Codex 费用与套餐交互计算器（96 种组合）</h2>
-        <span class="muted">已联动上方实时价格与库存，勾选你的实际条件自动生成最稳路线</span>
-      </div>
-
-      <div class="calc-grid">
-        <div class="calc-group">
-          <span class="calc-label">1. 你的 Codex 使用频率与强度</span>
-          <div class="opt-list" data-field="usage">
-            <button type="button" class="opt-btn active" data-val="daily">
-              日常主力开发 + 网页聊天（推荐多数开发者）
-              <small>每天写代码 2–6 小时，需要 Codex 客户端 + ChatGPT Plus 网页端</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="light">
-              轻度尝鲜 / 偶尔跑脚本或修 Bug
-              <small>不想包月，只想低成本体验或按 Token 跑自动化脚本</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="topup">
-              已有 Plus / Pro，但当前周期 Codex 额度触顶
-              <small>不想升级到 Pro，只需要在本月内补充 Codex 额度</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="pro">
-              重度全职 AI 编程 / 长上下文多任务 Agent
-              <small>Plus 限额频繁不够用，追求更高并发与大配额</small>
-            </button>
-          </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn accent sm" href="./quota-checker/">进入额度查询工具 →</a>
         </div>
+      </article>
 
-        <div class="calc-group">
-          <span class="calc-label">2. 你当前的支付条件</span>
-          <div class="opt-list" data-field="pay">
-            <button type="button" class="opt-btn active" data-val="cn">
-              仅微信 / 支付宝（无海外卡、无美区 Apple ID）
-              <small>希望流程省事，且绝不交出账号密码</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="apple">
-              有 iPhone / iPad / Mac（可走美区苹果礼品卡）
-              <small>愿意注册独立美区 Apple ID + 免税州内购官方订阅</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="wildcard">
-              原 WildCard / 虚拟卡停服或被 Stripe 拒付
-              <small>旧虚拟卡无法续费，想平滑保住原账号并继续用 Codex 与 Plus</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="card">
-              持有境外实体 Visa / Mastercard（支持 3DS）
-              <small>希望直接在 chatgpt.com 或 platform.openai.com 绑卡扣费</small>
-            </button>
-          </div>
+      <article class="tool-card">
+        <div>
+          <span class="badge">MIT 开源 · Win / macOS / Linux</span>
+          <h3>🔧 Codex CLI 计费冲突零密钥自检脚本</h3>
+          <p>已开 ChatGPT Plus 却在终端报 <code>insufficient_quota</code>？一键排查残留 <code>OPENAI_API_KEY</code>、<code>config.toml</code> 覆盖、OpenAI 端点连通性与本地 <code>rate_limits</code>，全程不打印明文 Key。</p>
         </div>
-
-        <div class="calc-group">
-          <span class="calc-label">3. 首次登录是否卡在 <code>add-phone</code> 手机验证？</span>
-          <div class="opt-list" data-field="sms">
-            <button type="button" class="opt-btn active" data-val="no">
-              未卡验证 / 账号已绑定海外手机号
-              <small>可直接进入订阅或充值步骤</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="once">
-              卡在 <code>auth.openai.com/add-phone</code>（首次单次过验证）
-              <small>仅需 1 次非 VoIP 海外短信验证码，通过后立刻开本地 TOTP 2FA</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="multi">
-              预计 30 天内会换电脑 / 多次复验
-              <small>需要 30 天内同一号段可重复收码（如 2 条短信）</small>
-            </button>
-          </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">查看开源仓库与脚本 →</a>
+          <a class="btn sm" href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/" target="_blank" rel="noopener noreferrer">add-phone 登录 7 项诊断</a>
         </div>
-
-        <div class="calc-group">
-          <span class="calc-label">4. 已开 Plus 但在终端报 <code>insufficient_quota</code>？</span>
-          <div class="opt-list" data-field="quota">
-            <button type="button" class="opt-btn active" data-val="no">
-              没有报错 / 还没开始使用 CLI
-              <small>按正常充值路径配置即可</small>
-            </button>
-            <button type="button" class="opt-btn" data-val="yes">
-              已开 Plus 却报 <code>insufficient_quota</code> / <code>429</code>
-              <small>先别重复花钱充值！多半是本地残留了旧的 OPENAI_API_KEY</small>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div id="calc-result" class="result-box" aria-live="polite"></div>
+      </article>
     </section>
 
     <section class="card">
-      <h2>一、60 秒速查：2026 国内 codex怎么充值 与三套账单边界</h2>
-      <ul>
-        <li><strong>有 iPhone / iPad / Mac（无海外信用卡首选官方自助）</strong>：注册独立美区 Apple ID（账单州填俄勒冈州 Oregon / 特拉华州 Delaware 免销售税），<strong>仅在 App Store 切换账号</strong>兑换正规 $20/$25 美区苹果礼品卡，在正版 OpenAI ChatGPT App 内购 Plus（$19.99/月，含 Codex 基础配额），详见 <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-apple-gift">苹果礼品卡免税州内购全步骤</a>。</li>
-        <li><strong>原 WildCard 停服 / 实体外币卡拒付</strong>：先到 <code>chatgpt.com</code> 设置关闭旧虚拟卡自动续费；实体卡连拒 2 次 <code>Your card was declined</code> 立即停手冷却 24 小时，排查见 <a href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-card-declined">Stripe 拒付排查指南</a>。</li>
-        <li><strong>无海外卡、仅微信/支付宝</strong>：上方实时查询面板已同步免密码本人账号直充、Codex 点数加购、API 短期包与接码的实时售价与库存（均以结算页为准），切勿交出账号密码或购买多人共享号。</li>
-        <li><strong>三套账单绝对不互通</strong>：ChatGPT Plus/Pro 订阅、Codex Credits 点数加购与 OpenAI API 余额彼此独立，详见 <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-plus-vs-api">Plus / Pro / API 区别与费用对比</a>。</li>
-      </ul>
+      <h2 style="margin-top:0;">二、分工导航：看教程、用工具、查商品各司其职</h2>
+      <div class="grid-3">
+        <div class="kpi">
+          <div class="k-label">1. 免费工具（本站）</div>
+          <div class="k-val" style="font-size:0.96rem;">实时查询 &amp; 算成本</div>
+          <div class="k-sub">查 Tibo 重置、算 6 档点数每百点单价、测本地 5h/7d 恢复倒计时。</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">2. 完整图文教程（AI 福利站）</div>
+          <div class="k-val" style="font-size:0.96rem;"><a href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=hub-role-codex">Codex 怎么充值完整教程 →</a></div>
+          <div class="k-sub">含美区免税州苹果礼品卡、Stripe 拒付排查、<a href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=hub-role-gpt">GPT 充值避坑</a>与 <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=hub-role-compare">Plus/Pro/API 区别</a>。</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">3. 实时商品与售后（GoodShopit）</div>
+          <div class="k-val" style="font-size:0.96rem;"><a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=hub-role-shop">核对全部在售规格与条款 →</a></div>
+          <div class="k-sub">查看最新售价、库存状态、适用条件与质保说明（均以商品页结算为准）。</div>
+        </div>
+      </div>
     </section>
 
-    <h2>二、一键零密钥自检 + 本地 5h/周额度重置时间查询（v1.3.0）</h2>
-    <p>终端运行脚本可一次性排查 <code>OPENAI_API_KEY</code> 冲突、<code>config.toml</code> 覆盖、OpenAI 连通性，并直接输出本地 <code>~/.codex/sessions</code> 中记录的 <strong>5h / 7d 实时重置时间与剩余倒计时</strong>（全程不打印明文 Key 与对话内容）：</p>
-    <div class="code-wrap">
-      <button type="button" class="copy-btn" id="copy-cmd-btn">复制命令</button>
-      <pre><code id="cmd-block"># macOS / Linux / WSL2（支持 --redact 脱敏录屏）
-bash scripts/check-codex-env.sh --redact
-
-# Windows PowerShell（支持右键「使用 PowerShell 运行」，结束自动停留并带 1~8 快捷菜单）
-powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</code></pre>
-    </div>
-
-    <div class="star-banner">
-      <div>
-        <strong>觉得这个实时比价 + 5h/周重置倒计时工具帮你省了时间？</strong>
-        <div class="muted">给 GitHub 仓库点一颗 ⭐ Star 收藏，下次查重置时间、续费比价或排查 <code>insufficient_quota</code> 随时打开即用。</div>
+    <section class="card">
+      <h2 style="margin-top:0;">三、规划中的下一阶段工具（P1）</h2>
+      <p class="muted" style="margin-top:0;">本站将作为长期维护的中文 Codex 开源工具站持续扩充，下一批将按需上线：<code>/credits-calculator/</code>（高阶周期消耗模型）、<code>/plus-vs-pro/</code>（Plus / Pro 5x / 20x / 50x 配额成本对照）、<code>/api-cost/</code>（Token 用量与 API 成本估算）及 <code>/troubleshooting/</code>（403 / 429 / insufficient_quota 交互式排障树）。</p>
+      <div class="btns" style="margin-top:8px;">
+        <a class="btn star sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ 点 Star 跟踪后续工具更新</a>
+        <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new" target="_blank" rel="noopener noreferrer">提交需求 / 反馈 Bug</a>
       </div>
-      <div class="btns" style="margin-top:0;">
-        <a class="btn star" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ 去 GitHub 点 Star 收藏</a>
-        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases">下载独立自检脚本 (v1.3.0)</a>
-      </div>
-    </div>
-
-    <h2>三、免费图文深度专题、开源工具与按需现货核对入口</h2>
-    <ul>
-      <li><strong>AI 福利站免费专题集群</strong>：<a href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-codex">Codex 怎么充值（2026 完整实测教程）</a> ｜ <a href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-gpt">GPT 怎么充值（国内避坑全流程）</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-apple">美区苹果礼品卡免税州指南</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-declined">Stripe 拒付排查</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-compare">Plus vs Pro vs API 对比</a> ｜ <a href="https://gptwelfare.com/guides/codex-welfare-sms-guide/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-sms">Codex 福利与短信接码避坑</a></li>
-      <li><strong>同系列开源排错工具</strong>：<a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">codex-login-troubleshooter（add-phone 过验证 7 项深度自检）</a> ｜ <a href="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/">ai-cli-env-doctor（三大 AI CLI 三合一体检）</a> ｜ <a href="https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide">gemini-pro-jp-student-guide（80★ Gemini 指南）</a></li>
-      <li><strong>社区实操专栏</strong>：<a href="https://cloud.tencent.com/developer/article/2821724">腾讯云：2026 国内 GPT 怎么充值与结算架构排查</a> ｜ <a href="https://zhuanlan.zhihu.com/p/2119950981580571862">知乎：美区苹果礼品卡 5 步 + 4 条防封红线</a> ｜ <a href="https://juejin.cn/post/7723080415805112339">掘金：Codex CLI 429/1455 排查实测</a> ｜ <a href="https://blog.csdn.net/qq_60901210/article/details/173005885">CSDN：AI 编程 CLI 排错全指南</a></li>
-      <li><strong>按需现货核对（实时售价与库存以商品页为准）</strong>：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-cat">GPT &amp; Codex 全部现货分类</a> ｜ <a href="https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-plus">ChatGPT Plus 本人直充</a> ｜ <a href="https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-c250">Codex 250 点加购</a> ｜ <a href="https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-api10m">Codex API 10M 包</a> ｜ <a href="https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-sms">Codex 单次接码</a> ｜ <a href="https://goodshopit.online/products/goodshop-openai-pingme-30d?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-sms30d">30 天接码保号</a></li>
-    </ul>
+    </section>
 
     <footer>
-      MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v1.5.0 · Auto-synced via GitHub Actions · Data from <a href="https://gpt-resets.com/" target="_blank" rel="noopener noreferrer">GPT Resets</a> (CC BY 4.0)
+      <span>MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v2.0.0</span>
+      <span>Tibo reset data: Data from <a href="https://gpt-resets.com/" target="_blank" rel="noopener noreferrer">GPT Resets</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</span>
     </footer>
   </main>
 
+  <script src="./assets/hub-core.js"></script>
   <script>
     (function () {
-      var UTM = "utm_source=github&utm_medium=gh_pages&utm_campaign=codex-cli-guide";
-      var FEED_URL = "https://goodshopit.online/codex-prices.json";
-      var TIBO_FEED_URL = "./tibo-resets.json";
-      var GPT_RESETS_LIVE_API = "https://gpt-resets.com/api/v1/status";
-      var OPENAI_STATUS_URL = "https://status.openai.com/api/v2/status.json";
-      var RESET_STORAGE_KEY = "codex_reset_tracker_v1";
-      var DEFAULT_R5_META = "在 Codex CLI 运行 /status、运行本仓库自检脚本，或下方一键启动 5h 倒计时";
-      var DEFAULT_R7_META = "拖入本地最新 ~/.codex/sessions/.../*.jsonl 后自动提取精确重置时间戳与 Credits 余额";
-      var topPinDismissed = false;
+      var H = window.CodexHub;
+      if (!H) return;
 
-      var FALLBACK_TIBO = {
-        schemaVersion: 2,
-        updatedAt: "2026-12-26T12:08:00Z",
-        checkedAt: "2026-12-26T12:06:00Z",
-        officialSources: {
-          tiboX: "https://x.com/thsottiaux",
-          gptResets: "https://gpt-resets.com/",
-          submitIssue: "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20"
-        },
-        upcoming: {
-          status: "scheduled",
-          pinned: true,
-          pinTone: "urgent",
-          badge: "🚨 官方提前预告 · 自动置顶倒计时",
-          pinHeadline: "Tibo 官方提前预告：全局额度重置最迟 12-27 08:00（北京时间）落地",
-          title: "Tibo（@thsottiaux）官方预告下一轮 Codex 全局额度重置：最迟 2026-12-27 08:00（北京时间）落地",
-          detail: "已自动采集到 @thsottiaux 官宣时间窗口（最迟 2026-12-27 08:00（北京时间））。建议在重置落地前先放心用完当前 5h/周剩余配额，落地后刷新 Codex /usage 或重启客户端即可核验恢复。",
-          quote: "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
-          author: "@thsottiaux",
-          announcedAt: "2026-12-25T22:49:48Z",
-          startsAt: "2026-12-27T00:00:00Z",
-          startsAtCst: "2026-12-27 08:00（北京时间）",
-          sourceUrl: "https://x.com/thsottiaux/status/2136595292728484104",
-          secondarySignal: {
-            level: "strong",
-            levelLabel: "强烈信号",
-            text: "@zhoushuijie @kimmonismus Watch me",
-            tweetUrl: "https://x.com/thsottiaux/status/2136714611739308541",
-            author: "@thsottiaux",
-            expiresAt: "2026-12-29T20:00:00Z",
-            expiresAtCst: "12-30 04:00（北京时间）",
-            hints: [
-              { text: "@kimmonismus How about I reset every single day for a few days. Also, merry Christmas Chubby.", url: "https://x.com/thsottiaux/status/2136713824992731588", author: "@thsottiaux", observedAtCst: "12-26 14:40（北京时间）" }
-            ]
-          },
-          nextWatchWindow: "最迟 12-27 08:00（北京时间）"
-        },
-        forecast: { probabilityPct: 78, days: 7 },
-        stats: {
-          totalRecorded: 84,
-          lastGlobalResetDate: "2026-12-25T22:49:48Z",
-          avgIntervalDays: "约 5.6 天（累计 84 次）"
-        },
-        events: [
-          { date: "2026-12-26", announcedAtCst: "2026-12-26 06:49（北京时间）", type: "global", typeLabel: "全局重置", title: "12月26日 圣诞假期 Codex 全局重置落地（并预告二次重置）", scope: "全部符合条件付费用户（Plus / Pro / Business）", summary: "Tibo（@thsottiaux）确认首轮圣诞全局重置已基本生效，并提前预告次日美西下午 4 点（北京时间次日早 8 点）前推送第二轮重置。", originalText: "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.", sourceLabel: "@thsottiaux", sourceUrl: "https://x.com/thsottiaux/status/2136595292728484104", permalink: "https://gpt-resets.com/resets/2026-12-25" },
-          { date: "2026-12-20", announcedAtCst: "2026-12-20 06:00（北京时间）", type: "global", typeLabel: "全局重置", title: "12月20日 周末 Codex 全局额度重置（回满 100%）", scope: "全部符合条件付费用户（Plus / Pro / Business）", summary: "Tibo（@thsottiaux）宣布面向付费用户推送全局额度重置，5 小时与周限额同步刷新。", originalText: "Back to 100%. What will you do this weekend?", sourceLabel: "@thsottiaux", sourceUrl: "https://x.com/thsottiaux/status/2134413765903069224", permalink: "https://gpt-resets.com/resets/2026-12-19" },
-          { date: "2026-12-15", announcedAtCst: "2026-12-15 05:01（北京时间）", type: "unannounced", typeLabel: "未官宣重置", title: "12月15日 社区实测未官宣 Codex 额度重置", scope: "部分账号（社区观测触发）", summary: "多位用户监测到周额度自动归零刷新，官方未提前单独发帖公告。", originalText: "Our weekly usage went to 0% at 21:01 UTC and many others saw it too.", sourceLabel: "社区观测 · GPT Resets", sourceUrl: "https://gpt-resets.com/resets/2026-12-14", permalink: "https://gpt-resets.com/resets/2026-12-14" },
-          { date: "2026-12-12", announcedAtCst: "2026-12-12 12:09（北京时间）", type: "global", typeLabel: "全局重置", title: "12月12日 GPT-6.3 Astra 发布日 Codex 全局额度重置", scope: "全部符合条件付费用户（Plus / Pro / Business）", summary: "配合 GPT-6.3 Astra 正式发版触发全量额度重置。", originalText: "Happy GPT-6.3 Astra day. Reset landed.", sourceLabel: "@thsottiaux", sourceUrl: "https://x.com/thsottiaux/status/2131602423676641488", permalink: "https://gpt-resets.com/resets/2026-12-12" }
-        ],
-        news: []
-      };
-      var tiboData = FALLBACK_TIBO;
-      var activeTiboType = "all";
-
-      var FALLBACK_ITEMS = [
-        { slug: "goodshop-gpt-plus-direct", key: "plus", group: "subscription", name: "ChatGPT Plus 本人账号直充｜月付订阅", price: 119, officialUsd: 20, inStock: true, note: "日常主力开发 + 网页聊天，免交密码", url: "https://goodshopit.online/products/goodshop-gpt-plus-direct" },
-        { slug: "goodshop-gpt-credit250-direct", key: "credit250", group: "credits", name: "Codex 点数 250｜本人账号加购", price: 73, officialUsd: null, inStock: true, note: "Plus/Pro 周期额度触顶补充", url: "https://goodshopit.online/products/goodshop-gpt-credit250-direct" },
-        { slug: "goodshop-gpt-credit500-direct", key: "credit500", group: "credits", name: "Codex 点数 500｜本人账号加购", price: 142, officialUsd: null, inStock: true, note: "重度项目冲刺周期补量", url: "https://goodshopit.online/products/goodshop-gpt-credit500-direct" },
-        { slug: "goodshop-gpt-pro-5x-direct", key: "pro5x", group: "subscription", name: "ChatGPT Pro 5x｜本人账号月付直充", price: 702, officialUsd: 200, inStock: true, note: "重度全天候多任务 Agent", url: "https://goodshopit.online/products/goodshop-gpt-pro-5x-direct" },
-        { slug: "goodshop-prodseller-codex10m", key: "api10m_mirai", group: "api", name: "Codex API（MiraiAPI）｜1000 万 Token · 1 天", price: 8.9, officialUsd: null, inStock: true, note: "轻度尝鲜 / 跑脚本 / 跳过客户端验证", url: "https://goodshopit.online/products/goodshop-prodseller-codex10m" },
-        { slug: "goodshop-prodseller-codex10m-zxapi", key: "api10m_zx", group: "api", name: "Codex API（ZxAPI）｜1000 万 Credits · 1 天", price: 11.9, officialUsd: null, inStock: true, note: "双通道备选 10M 体验包", url: "https://goodshopit.online/products/goodshop-prodseller-codex10m-zxapi" },
-        { slug: "goodshop-prodseller-codex50m", key: "api50m", group: "api", name: "Codex API（MiraiAPI）｜5000 万 Token · 2 天", price: 21.9, officialUsd: null, inStock: true, note: "两天大流量脚本冲刺", url: "https://goodshopit.online/products/goodshop-prodseller-codex50m" },
-        { slug: "codex-phone-once-channel-2", key: "sms_once", group: "sms", name: "Codex 手机验证｜单次接码 · 稳定主推", price: 3, officialUsd: null, inStock: true, note: "首次登录过 auth.openai.com/add-phone", url: "https://goodshopit.online/products/codex-phone-once-channel-2" },
-        { slug: "goodshop-openai-pingme-30d", key: "sms_30d", group: "sms", name: "Codex/OpenAI 30 天接码｜共 2 条短信", price: 9.9, officialUsd: null, inStock: true, note: "30 天换机或二次复验保号", url: "https://goodshopit.online/products/goodshop-openai-pingme-30d" }
-      ];
-
-      var liveItems = FALLBACK_ITEMS.slice();
-      var liveByKey = {};
-      var liveMode = "fallback";
-      var liveUpdatedAt = "2026-12-26";
-      var activeGroup = "all";
-      var usdRate = 7.25;
-      var calcState = { usage: "daily", pay: "cn", sms: "no", quota: "no" };
-      var resetState = { p5: null, r5: null, p7: null, r7: null, credits: null, source: "" };
-
-      function rebuildMap() {
-        liveByKey = {};
-        for (var i = 0; i < liveItems.length; i++) {
-          liveByKey[liveItems[i].key] = liveItems[i];
-        }
-      }
-      rebuildMap();
-
-      function link(base, content) {
-        return base + (base.indexOf("?") === -1 ? "?" : "&") + UTM + "&utm_content=" + content;
-      }
-
-      function fmtYuan(n) {
-        if (n === null || n === undefined || isNaN(n)) return "见商品页";
-        var v = Number(n);
-        return "¥" + (Math.round(v * 100) % 100 === 0 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, ""));
-      }
-
-      function skuPrice(key, defVal) {
-        var it = liveByKey[key];
-        return it && it.price !== null && it.price !== undefined ? it.price : defVal;
-      }
-
-      function skuStockTag(key) {
-        var it = liveByKey[key];
-        if (!it) return "";
-        return it.inStock ? "现货" : "暂售罄";
-      }
-
-      function escHtml(s) {
-        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      /* ===== 1. LIVE PRICE BOARD ===== */
-      function renderLiveBoard() {
-        var grid = document.getElementById("live-price-grid");
-        if (!grid) return;
-        var filtered = liveItems.filter(function (it) {
-          return activeGroup === "all" || it.group === activeGroup;
-        });
-        grid.innerHTML = filtered.map(function (it) {
-          var offHtml = "";
-          if (it.officialUsd) {
-            var offCny = Math.round(it.officialUsd * usdRate);
-            var diff = offCny - Number(it.price || 0);
-            offHtml = '<div class="sku-ref">官网 $' + it.officialUsd + ' ≈ ¥' + offCny + '</div>' +
-              (diff > 5 ? '<div class="sku-save">约省 ¥' + Math.round(diff) + '</div>' : "");
+      // 1. Tibo global top pin + KPI summary
+      H.initGlobalTibo({
+        rootPrefix: "./",
+        onData: function (doc) {
+          var vEl = document.getElementById("hub-tibo-val");
+          var sEl = document.getElementById("hub-tibo-sub");
+          var up = doc && doc.upcoming;
+          if (!vEl || !up) return;
+          if (up.pinned) {
+            vEl.textContent = (up.sourceTier === "official" ? "✅ " : "👁 ") + (up.status === "scheduled" ? "有官方提前预告" : (up.status === "watch" ? "社区强信号" : "24h 内刚触发重置"));
+            vEl.style.color = up.pinTone === "urgent" ? "#ff7b72" : (up.pinTone === "warn" ? "#f2cc60" : "#56d364");
+            if (sEl) sEl.textContent = up.pinHeadline || up.title;
           } else {
-            offHtml = '<div class="sku-ref">' + (liveMode === "live" ? "实时同步" : "参考快照") + '</div>';
-          }
-          var pill = it.inStock
-            ? '<span class="stock-pill in">🟢 现货</span>'
-            : '<span class="stock-pill out">🔴 暂售罄</span>';
-          return '<div class="sku-card' + (it.inStock ? "" : " oos") + '">' +
-            '<div>' +
-              '<div class="sku-top"><div class="sku-name">' + escHtml(it.name) + '</div>' + pill + '</div>' +
-              '<div class="sku-price-row" style="margin-top:8px;"><span class="sku-price">' + fmtYuan(it.price) + '</span><div>' + offHtml + '</div></div>' +
-              '<p class="sku-note" style="margin-top:6px;">' + escHtml(it.note) + '</p>' +
-            '</div>' +
-            '<a class="btn sm ' + (it.inStock ? "primary" : "") + '" href="' + link(it.url, "live-" + it.key) + '">' + (it.inStock ? "前往核对实时现货 →" : "查看补货状态 →") + '</a>' +
-          '</div>';
-        }).join("");
-      }
-
-      function updateStatusBar(mode, msg) {
-        var dot = document.getElementById("live-dot");
-        var txt = document.getElementById("live-status-text");
-        if (dot) dot.className = "dot " + (mode === "live" ? "live" : "fallback");
-        if (txt) txt.textContent = msg;
-      }
-
-      function fetchLivePrices(forceBypass) {
-        if (typeof fetch !== "function") {
-          updateStatusBar("fallback", "本地参考快照（核验日期 2026-12-26）");
-          return;
-        }
-        updateStatusBar("loading", "正在拉取实时售价与库存…");
-        var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4500) : null;
-        var url = FEED_URL + (forceBypass ? "?t=" + Date.now() : "");
-        fetch(url, ctrl ? { signal: ctrl.signal } : {})
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
-          })
-          .then(function (data) {
-            if (timer) clearTimeout(timer);
-            if (data && Array.isArray(data.items) && data.items.length > 0) {
-              liveItems = data.items;
-              liveMode = "live";
-              liveUpdatedAt = data.updatedAt || "";
-              rebuildMap();
-              var inCnt = liveItems.filter(function (x) { return x.inStock; }).length;
-              var tm = liveUpdatedAt ? new Date(liveUpdatedAt).toLocaleTimeString("zh-CN", { hour12: false }) : "刚刚";
-              updateStatusBar("live", "实时同步成功（" + tm + " · " + inCnt + "/" + liveItems.length + " 款在售）");
-              renderLiveBoard();
-              renderTiboBridge();
-              renderResetBridge();
-              renderCalc();
-            } else {
-              throw new Error("empty");
-            }
-          })
-          .catch(function () {
-            if (timer) clearTimeout(timer);
-            liveMode = "fallback";
-            updateStatusBar("fallback", "已切换本地参考快照（核验日期 2026-12-26 · 点击各卡片核对实时价）");
-            renderLiveBoard();
-            renderTiboBridge();
-            renderResetBridge();
-            renderCalc();
-          });
-      }
-
-      /* ===== 0. TIBO OFFICIAL RESET AUTO-COLLECTOR & AUTO-PIN HUB ===== */
-      function fmtCstIso(isoStr, shortFmt) {
-        if (!isoStr) return "";
-        var ms = new Date(isoStr).getTime();
-        if (isNaN(ms)) return "";
-        var d = new Date(ms + 8 * 3600000);
-        var y = d.getUTCFullYear();
-        var mo = pad2(d.getUTCMonth() + 1);
-        var da = pad2(d.getUTCDate());
-        var h = pad2(d.getUTCHours());
-        var mi = pad2(d.getUTCMinutes());
-        return (shortFmt ? (mo + "-" + da + " " + h + ":" + mi) : (y + "-" + mo + "-" + da + " " + h + ":" + mi)) + "（北京时间）";
-      }
-
-      function fmtCountdownHMS(targetIso) {
-        if (!targetIso) return null;
-        var diff = Math.floor((new Date(targetIso).getTime() - Date.now()) / 1000);
-        if (isNaN(diff)) return null;
-        if (diff <= 0) return { done: true, text: "已到预计窗口 · 核验中" };
-        var d = Math.floor(diff / 86400);
-        var h = Math.floor((diff % 86400) / 3600);
-        var m = Math.floor((diff % 3600) / 60);
-        var s = diff % 60;
-        var hms = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
-        return { done: false, text: (d > 0 ? (d + "天 " + hms) : hms) };
-      }
-
-      function buildLiveSecondaryWatch(aw) {
-        if (!aw) return null;
-        if (aw.expires_at && new Date(aw.expires_at).getTime() < Date.now()) return null;
-        var lv = String(aw.level || "elevated").toLowerCase();
-        var hints = Array.isArray(aw.episode_hints) ? aw.episode_hints.slice(-3).map(function (h) {
-          return {
-            text: String(h.text || "").slice(0, 200),
-            url: h.tweet_url || "https://x.com/thsottiaux",
-            author: "@" + (h.author || "thsottiaux"),
-            observedAtCst: fmtCstIso(h.observed_at, true)
-          };
-        }) : [];
-        return {
-          level: lv,
-          levelLabel: lv === "strong" ? "强烈信号" : "升温预警",
-          text: String(aw.text || "").slice(0, 220),
-          tweetUrl: aw.tweet_url || "https://x.com/thsottiaux",
-          author: "@" + (aw.author || "thsottiaux"),
-          expiresAt: aw.expires_at || null,
-          expiresAtCst: fmtCstIso(aw.expires_at, true),
-          hints: hints
-        };
-      }
-
-      function mergeLiveGptResetsStatus(base, liveResp) {
-        if (!liveResp || !liveResp.data) return base;
-        var d = liveResp.data;
-        var next = JSON.parse(JSON.stringify(base || FALLBACK_TIBO));
-        next.checkedAt = d.checked_at || (liveResp.meta && liveResp.meta.generated_at) || new Date().toISOString();
-
-        if (d.stats) {
-          next.stats = next.stats || {};
-          if (d.stats.total) next.stats.totalRecorded = d.stats.total;
-          if (d.stats.last_reset_at) next.stats.lastGlobalResetDate = d.stats.last_reset_at;
-          if (d.stats.avg_interval_days) {
-            next.stats.avgIntervalDays = "约 " + d.stats.avg_interval_days + " 天（累计 " + (d.stats.total || 84) + " 次）";
+            vEl.textContent = "常规观察期";
+            vEl.style.color = "#e6edf3";
+            if (sEl) sEl.textContent = "当前无未到期官方预告 · 点击进入重置专页查看历史";
           }
         }
-        if (d.forecast && d.forecast.claim !== undefined && d.forecast.claim !== null) {
-          next.forecast = {
-            probabilityPct: Math.round(Number(d.forecast.claim) * 100),
-            days: d.forecast.days || 7,
-            by: d.forecast.by || null
-          };
-        }
-
-        // Preserve owner manual pin override if active
-        if (next.manualOverride && next.upcoming && next.upcoming.status === "manual") {
-          next.upcoming.secondarySignal = buildLiveSecondaryWatch(d.active_watch);
-          return next;
-        }
-
-        var secWatch = buildLiveSecondaryWatch(d.active_watch);
-        var sched = d.scheduled_reset;
-        var unann = d.unannounced_reset;
-        var latest = d.latest_reset || {};
-        var nowMs = Date.now();
-        var nextWindow = (next.upcoming && next.upcoming.nextWatchWindow) || "2027-01-01 元旦假期 / 重大发版";
-
-        if (sched && (sched.status === "pending" || sched.status === "awaiting_confirmation" || (sched.scheduled_for && new Date(sched.scheduled_for).getTime() > nowMs - 4 * 3600000))) {
-          var cstFull = fmtCstIso(sched.scheduled_for, false) || "即将落地";
-          var cstShort = fmtCstIso(sched.scheduled_for, true) || "即将落地";
-          var rtypeCn = String(sched.reset_type || "").toLowerCase() === "banked" ? "储备重置卡" : "全局额度重置";
-          var author = "@" + (sched.author || "thsottiaux");
-          var awaiting = sched.scheduled_for && new Date(sched.scheduled_for).getTime() <= nowMs;
-          next.upcoming = {
-            status: "scheduled",
-            pinned: true,
-            pinTone: "urgent",
-            badge: awaiting ? "🚨 官方预告窗口已到 · 等待落地确认" : "🚨 官方提前预告 · 自动置顶倒计时",
-            pinHeadline: awaiting ? ("Tibo 预告" + rtypeCn + "已进入落地窗口（预计 " + cstShort + "）") : ("Tibo 官方提前预告：" + rtypeCn + "最迟 " + cstShort + "落地"),
-            title: "Tibo（" + author + "）官方预告下一轮 Codex " + rtypeCn + "：最迟 " + cstFull + "落地",
-            detail: "已实时直连采集到 " + author + " 官宣时间窗口（最迟 " + cstFull + "）。建议重置前先放心用完当前 5h/周剩余配额，落地后刷新 Codex /usage 或重启客户端核验恢复。",
-            quote: String(sched.text || "").slice(0, 260),
-            author: author,
-            announcedAt: sched.observed_at || null,
-            startsAt: sched.scheduled_for || null,
-            startsAtCst: cstFull,
-            sourceUrl: sched.tweet_url || "https://x.com/thsottiaux",
-            secondarySignal: secWatch,
-            nextWatchWindow: "最迟 " + cstShort
-          };
-        } else if (unann) {
-          var uShort = fmtCstIso(unann.announced_at || unann.observed_at, true) || "刚刚";
-          next.upcoming = {
-            status: "unannounced",
-            pinned: true,
-            pinTone: "live",
-            badge: "🟢 检测到未官宣全局重置正在生效",
-            pinHeadline: "社区实时监测到 Codex 额度出现未官宣重置（" + uShort + "）",
-            title: "监测到未官宣 Codex 额度重置信号（" + uShort + "）",
-            detail: String(unann.text || "多位用户反馈周额度自动归零恢复，请立刻在 Codex 输入 /usage 核对。").slice(0, 260),
-            quote: String(unann.text || "").slice(0, 240) || null,
-            author: "社区实测监测",
-            announcedAt: unann.announced_at || null,
-            startsAt: null,
-            sourceUrl: unann.permalink || "https://gpt-resets.com/",
-            secondarySignal: secWatch,
-            nextWatchWindow: nextWindow
-          };
-        } else if (secWatch) {
-          next.upcoming = {
-            status: "watch",
-            pinned: true,
-            pinTone: "warn",
-            badge: "⚡ 高概率预警（" + secWatch.levelLabel + "）· Tibo 释放重置信号",
-            pinHeadline: "Tibo 释放" + secWatch.levelLabel + "：近期可能再度触发 Codex 重置",
-            title: "检测到 " + secWatch.author + " 释放重置" + secWatch.levelLabel + "（持续关注中）",
-            detail: "实时监测到官方核心账号公开发言暗示后续重置动作，虽然尚未给出精确到小时的落地时间，但触发概率显著偏高。",
-            quote: secWatch.text,
-            author: secWatch.author,
-            announcedAt: d.active_watch && d.active_watch.observed_at || null,
-            startsAt: null,
-            expiresAt: secWatch.expiresAt,
-            sourceUrl: secWatch.tweetUrl,
-            secondarySignal: secWatch,
-            nextWatchWindow: "观察期至 " + (secWatch.expiresAtCst || "未来 72 小时")
-          };
-        } else if (latest.announced_at && (nowMs - new Date(latest.announced_at).getTime()) <= 24 * 3600000) {
-          var lShort = fmtCstIso(latest.announced_at, true);
-          var lFull = fmtCstIso(latest.announced_at, false);
-          var lAuth = "@" + ((latest.source && latest.source.author) || "thsottiaux");
-          next.upcoming = {
-            status: "just_reset",
-            pinned: true,
-            pinTone: "live",
-            badge: "🎉 24 小时内刚刚触发官方重置",
-            pinHeadline: "Tibo 已于 " + lShort + "触发 Codex 全局重置，速查账号回满",
-            title: "Tibo（" + lAuth + "）已于 " + lFull + "触发 Codex 全局重置",
-            detail: "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复 100%。",
-            quote: String(latest.text || "").slice(0, 240) || null,
-            author: lAuth,
-            announcedAt: latest.announced_at,
-            startsAt: null,
-            sourceUrl: (latest.source && latest.source.url) || "https://x.com/thsottiaux",
-            secondarySignal: null,
-            nextWatchWindow: nextWindow
-          };
-        } else {
-          var probStr = next.forecast && next.forecast.probabilityPct !== null && next.forecast.probabilityPct !== undefined
-            ? "（未来 7 天模型预测概率约 " + next.forecast.probabilityPct + "%）" : "";
-          next.upcoming = {
-            status: "watching",
-            pinned: false,
-            pinTone: "calm",
-            badge: "👀 自动监测中 · 暂无待落地提前预告",
-            pinHeadline: "当前处于常规观察期" + probStr,
-            title: "最近一次 Tibo 官方重置落地于 " + String(latest.announced_at || "近期").slice(0, 10) + "；系统自动巡检新预告中",
-            detail: "当前暂无尚未落地的官方定时预告" + probStr + "。一旦 Tibo 放出提前预告、强信号或未官宣重置，页面顶部将自动弹出置顶倒计时条。",
-            quote: String(latest.text || "").slice(0, 220) || null,
-            author: "@thsottiaux",
-            announcedAt: latest.announced_at || null,
-            startsAt: null,
-            sourceUrl: (latest.source && latest.source.url) || "https://x.com/thsottiaux",
-            secondarySignal: null,
-            nextWatchWindow: "2027-01-01 元旦假期 / 下一次重要模型发版"
-          };
-        }
-        return next;
-      }
-
-      function updateTiboSyncBar(mode, msg) {
-        var dot = document.getElementById("tibo-sync-dot");
-        var txt = document.getElementById("tibo-sync-text");
-        if (dot) dot.className = "dot " + (mode === "live" ? "live" : "fallback");
-        if (txt) txt.textContent = msg;
-      }
-
-      function renderTiboCountdownTick() {
-        var up = (tiboData && tiboData.upcoming) || FALLBACK_TIBO.upcoming;
-        var cd = up.startsAt ? fmtCountdownHMS(up.startsAt) : null;
-        var topCd = document.getElementById("tibo-top-countdown");
-        if (topCd) {
-          if (cd) {
-            topCd.style.display = "inline-block";
-            topCd.textContent = cd.done ? cd.text : ("距最迟落地 " + cd.text);
-          } else {
-            topCd.style.display = "none";
-          }
-        }
-        var banCd = document.getElementById("tibo-banner-countdown");
-        if (banCd && cd) {
-          banCd.textContent = cd.done ? cd.text : ("⏱️ 距最迟落地还剩 " + cd.text);
-        }
-      }
-
-      function renderTopPinBar() {
-        var bar = document.getElementById("tibo-top-pin");
-        if (!bar) return;
-        var up = (tiboData && tiboData.upcoming) || FALLBACK_TIBO.upcoming;
-        var shouldPin = Boolean(up.pinned) && !topPinDismissed;
-        if (!shouldPin) {
-          bar.className = "top-pin-bar";
-          return;
-        }
-        var tone = up.pinTone || (up.status === "scheduled" || up.status === "manual" ? "urgent" : (up.status === "watch" ? "warn" : "live"));
-        bar.className = "top-pin-bar active tone-" + tone;
-
-        var bEl = document.getElementById("tibo-top-badge");
-        var tEl = document.getElementById("tibo-top-title");
-        var sEl = document.getElementById("tibo-top-src");
-        if (bEl) {
-          bEl.textContent = up.status === "scheduled" ? "🚨 官方提前预告 · 置顶"
-            : up.status === "manual" ? "📌 维护者置顶预告"
-            : up.status === "watch" ? "⚡ Tibo 强信号预警"
-            : up.status === "unannounced" ? "🟢 未官宣重置检测"
-            : "🎉 24h 内官方已重置";
-        }
-        if (tEl) tEl.textContent = up.pinHeadline || up.title || "";
-        if (sEl) sEl.href = up.sourceUrl || "https://x.com/thsottiaux";
-        renderTiboCountdownTick();
-      }
-
-      function renderTiboHub() {
-        var up = (tiboData && tiboData.upcoming) || FALLBACK_TIBO.upcoming;
-        var st = (tiboData && tiboData.stats) || FALLBACK_TIBO.stats;
-        var fc = (tiboData && tiboData.forecast) || {};
-        var evs = (tiboData && Array.isArray(tiboData.events) && tiboData.events.length) ? tiboData.events : FALLBACK_TIBO.events;
-
-        renderTopPinBar();
-
-        var banner = document.getElementById("tibo-upcoming-banner");
-        if (banner) {
-          var tone = up.pinTone || (up.pinned ? "urgent" : "calm");
-          banner.className = "tibo-banner" + (tone && tone !== "calm" ? (" tone-" + tone) : "");
-          var badgeCls = (tone === "live") ? "ok" : (tone === "urgent" ? "warn" : "warn");
-          var cdBadge = up.startsAt ? ' <span id="tibo-banner-countdown" class="badge ok">⏱️ 倒计时同步中…</span>' : "";
-          var quoteHtml = up.quote
-            ? '<div class="tibo-quote"><strong>' + escHtml(up.author || "@thsottiaux") + ' 原文：</strong>“' + escHtml(up.quote) + '”' +
-              '<a href="' + escHtml(up.sourceUrl || "https://x.com/thsottiaux") + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a></div>'
-            : "";
-
-          var secHtml = "";
-          if (up.secondarySignal && up.status !== "watch") {
-            var ss = up.secondarySignal;
-            var hintsHtml = Array.isArray(ss.hints) && ss.hints.length
-              ? '<ul>' + ss.hints.map(function (h) {
-                  return '<li><span class="muted">[' + escHtml(h.observedAtCst || "近期") + ']</span> <code>' + escHtml(h.author || "@thsottiaux") + '</code>：“' + escHtml(h.text) + '” <a href="' + escHtml(h.url) + '" target="_blank" rel="noopener noreferrer">原帖 ↗</a></li>';
-                }).join("") + '</ul>'
-              : "";
-            secHtml = '<div class="tibo-signal-sub">' +
-              '<strong>🔥 同步监测到叠加' + escHtml(ss.levelLabel || "强烈信号") + '（有效期至 ' + escHtml(ss.expiresAtCst || "近期") + '）：</strong>' +
-              '除已定档预告外，Tibo 刚刚再次公开发声暗示后续可能连续追加重置：' + hintsHtml +
-            '</div>';
-          }
-
-          var syncStamp = fmtCstIso(tiboData.checkedAt || tiboData.updatedAt, true) || String(tiboData.updatedAt || "").slice(0, 16);
-          banner.innerHTML =
-            '<div class="tibo-banner-top">' +
-              '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
-                '<span class="badge ' + badgeCls + '">' + escHtml(up.badge || "官方动态") + '</span>' +
-                cdBadge +
-              '</div>' +
-              '<span class="muted" style="font-size:0.78rem;">最新巡检：' + escHtml(syncStamp) + '</span>' +
-            '</div>' +
-            '<h3>' + escHtml(up.title) + '</h3>' +
-            '<p class="muted" style="margin:0;font-size:0.88rem;">' + escHtml(up.detail) + '</p>' +
-            quoteHtml +
-            secHtml;
-          renderTiboCountdownTick();
-        }
-
-        var sinceEl = document.getElementById("tibo-kpi-since");
-        var sinceSub = document.getElementById("tibo-kpi-since-sub");
-        if (sinceEl && st.lastGlobalResetDate) {
-          var elapsedHrs = Math.max(0, Math.floor((Date.now() - new Date(st.lastGlobalResetDate).getTime()) / 3600000));
-          var elDays = Math.floor(elapsedHrs / 24);
-          var remH = elapsedHrs % 24;
-          sinceEl.textContent = elDays > 0 ? ("已过 " + elDays + " 天 " + remH + " 小时") : ("已过 " + remH + " 小时");
-          if (sinceSub) {
-            var tot = st.totalRecorded ? (" · 累计记录 " + st.totalRecorded + " 次") : "";
-            sinceSub.textContent = "上次落地：" + fmtCstIso(st.lastGlobalResetDate, true) + tot;
-          }
-        }
-        var cadEl = document.getElementById("tibo-kpi-cadence");
-        var winEl = document.getElementById("tibo-kpi-window");
-        if (cadEl && st.avgIntervalDays) cadEl.textContent = st.avgIntervalDays;
-        if (winEl) {
-          if (fc && fc.probabilityPct !== null && fc.probabilityPct !== undefined) {
-            winEl.textContent = "未来 " + (fc.days || 7) + " 天再次重置预测概率约 " + fc.probabilityPct + "%";
-          } else if (up.nextWatchWindow) {
-            winEl.textContent = "重点关注：" + up.nextWatchWindow;
-          }
-        }
-
-        var subBtn = document.getElementById("tibo-submit-btn");
-        if (subBtn && tiboData.officialSources && tiboData.officialSources.submitIssue) {
-          subBtn.href = tiboData.officialSources.submitIssue;
-        }
-
-        var pillAll = document.getElementById("tibo-pill-all");
-        if (pillAll) pillAll.textContent = "全部官方记录 (" + evs.length + ")";
-
-        var listEl = document.getElementById("tibo-timeline");
-        if (listEl) {
-          var filtered = evs.filter(function (e) {
-            return activeTiboType === "all" || e.type === activeTiboType;
-          });
-          listEl.innerHTML = filtered.length ? filtered.map(function (e) {
-            var origHtml = e.originalText ? '<div class="tibo-orig">“' + escHtml(e.originalText) + '”</div>' : "";
-            var permHtml = (e.permalink && e.permalink !== e.sourceUrl)
-              ? ' ｜ <a href="' + escHtml(e.permalink) + '" target="_blank" rel="noopener noreferrer">GPT Resets 档案</a>'
-              : "";
-            return '<div class="tibo-item">' +
-              '<div><div class="tibo-date">' + escHtml(e.date) + '</div><span class="tibo-tag ' + escHtml(e.type || "global") + '">' + escHtml(e.typeLabel || "官方记录") + '</span></div>' +
-              '<div>' +
-                '<div style="font-weight:700;color:#f0f6fc;font-size:0.93rem;">' + escHtml(e.title) + '</div>' +
-                '<div class="muted" style="font-size:0.8rem;margin:2px 0 4px;">' + (e.announcedAtCst ? escHtml(e.announcedAtCst) + ' ｜ ' : '') + '覆盖：' + escHtml(e.scope) + ' ｜ 信源：<a href="' + escHtml(e.sourceUrl || "https://x.com/thsottiaux") + '" target="_blank" rel="noopener noreferrer">' + escHtml(e.sourceLabel || "官方") + '</a>' + permHtml + '</div>' +
-                '<div style="font-size:0.86rem;color:#c9d1d9;">' + escHtml(e.summary) + '</div>' +
-                origHtml +
-              '</div>' +
-            '</div>';
-          }).join("") : '<div class="muted" style="padding:10px 4px;">当前筛选分类下暂无记录，可切换「全部官方记录」查看。</div>';
-        }
-
-        // Render Chinese tech media news feed if available
-        var newsWrap = document.getElementById("tibo-news-wrap");
-        var newsList = document.getElementById("tibo-news-list");
-        if (newsWrap && newsList) {
-          var news = Array.isArray(tiboData.news) ? tiboData.news : [];
-          if (news.length) {
-            newsWrap.style.display = "block";
-            newsList.innerHTML = news.map(function (n) {
-              return '<li>' +
-                '<a href="' + escHtml(n.url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(n.title) + '</a>' +
-                '<span class="muted" style="font-size:0.78rem;white-space:nowrap;">' + escHtml(n.source || "资讯") + (n.date ? " · " + escHtml(n.date) : "") + '</span>' +
-              '</li>';
-            }).join("");
-          } else {
-            newsWrap.style.display = "none";
-          }
-        }
-      }
-
-      function renderTiboBridge() {
-        var el = document.getElementById("tibo-shop-bridge");
-        if (!el) return;
-        var p250 = fmtYuan(skuPrice("credit250", 73));
-        var p500 = fmtYuan(skuPrice("credit500", 142));
-        var pApi = fmtYuan(skuPrice("api10m_mirai", 8.9));
-        var pPlus = fmtYuan(skuPrice("plus", 119));
-        el.innerHTML =
-          '<strong>⚡ 今天还没等到全局重置、账号里也没有储备卡，但项目赶工等不及？</strong>' +
-          '<div class="btns" style="margin-top:10px;">' +
-            '<a class="btn primary sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit250-direct", "tibo-bridge-c250") + '">Codex 250 点加购（' + p250 + ' · ' + skuStockTag("credit250") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit500-direct", "tibo-bridge-c500") + '">Codex 500 点加购（' + p500 + ' · ' + skuStockTag("credit500") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-prodseller-codex10m", "tibo-bridge-api10m") + '">Codex API 10M 冲刺包（' + pApi + ' · ' + skuStockTag("api10m_mirai") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "tibo-bridge-plus") + '">ChatGPT Plus 直充（' + pPlus + '/月起）</a>' +
-          '</div>';
-      }
-
-      function fetchTiboFeed(forceLive) {
-        if (typeof fetch !== "function") {
-          updateTiboSyncBar("fallback", "本地参考快照（已内嵌最新预告）");
-          return;
-        }
-        updateTiboSyncBar("loading", "正在双通道同步最新 Tibo 重置状态（仓库缓存 + 实时源）…");
-        var repoUrl = TIBO_FEED_URL + "?t=" + (forceLive ? Date.now() : Math.floor(Date.now() / 60000));
-        var liveUrl = GPT_RESETS_LIVE_API + (forceLive ? "?t=" + Date.now() : "");
-
-        var pRepo = fetch(repoUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-        var pLive = fetch(liveUrl).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-
-        Promise.all([pRepo, pLive]).then(function (res) {
-          var repoDoc = res[0];
-          var liveResp = res[1];
-          var base = (repoDoc && repoDoc.upcoming && Array.isArray(repoDoc.events)) ? repoDoc : tiboData;
-          if (liveResp && liveResp.data) {
-            tiboData = mergeLiveGptResetsStatus(base, liveResp);
-            var tm = new Date().toLocaleTimeString("zh-CN", { hour12: false });
-            updateTiboSyncBar("live", "实时直连同步成功（" + tm + " · 0 延迟校对 · " + (tiboData.upcoming.pinned ? "已自动置顶提醒" : "常规观察期") + "）");
-          } else if (repoDoc && repoDoc.upcoming) {
-            tiboData = repoDoc;
-            updateTiboSyncBar("live", "已加载 GitHub Actions 自动同步快照（" + fmtCstIso(repoDoc.updatedAt, true) + "）");
-          } else {
-            updateTiboSyncBar("fallback", "当前使用本地内置快照（点击上方按钮可重试实时刷新）");
-          }
-          renderTiboHub();
-        });
-      }
-
-      function fetchOpenAIStatus() {
-        var oaiEl = document.getElementById("tibo-kpi-oai");
-        var oaiSub = document.getElementById("tibo-kpi-oai-sub");
-        if (!oaiEl || typeof fetch !== "function") return;
-        fetch(OPENAI_STATUS_URL)
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || !d.status) throw new Error("bad");
-            var ind = d.status.indicator || "none";
-            if (ind === "none") {
-              oaiEl.textContent = "🟢 全部正常";
-              oaiEl.style.color = "#56d364";
-              if (oaiSub) oaiSub.textContent = "status.openai.com 实测无故障 · 常规观察节奏";
-            } else {
-              oaiEl.textContent = "🟠 检测到服务波动 (" + ind + ")";
-              oaiEl.style.color = "#f2cc60";
-              if (oaiSub) oaiSub.textContent = (d.status.description || "存在异常") + " · 历史故障恢复后补偿重置概率升高";
-            }
-          })
-          .catch(function () {
-            oaiEl.textContent = "点击直查状态页";
-            if (oaiSub) oaiSub.textContent = "当前网络无法直连 status.openai.com";
-          });
-      }
-
-      /* ===== 2. CODEX 5H / 7D QUOTA RESET TRACKER ===== */
-      function pad2(n) { return n < 10 ? "0" + n : String(n); }
-
-      function fmtLocalTime(sec) {
-        if (!sec) return "";
-        var d = new Date(sec * 1000);
-        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " +
-          pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
-      }
-
-      function meterColor(pct) {
-        if (pct === null || pct === undefined) return "#58a6ff";
-        if (pct >= 85) return "#f85149";
-        if (pct >= 60) return "#d29922";
-        return "#56d364";
-      }
-
-      function saveResetState() {
-        try {
-          if (typeof localStorage !== "undefined") {
-            localStorage.setItem(RESET_STORAGE_KEY, JSON.stringify(resetState));
-          }
-        } catch (e) {}
-      }
-
-      function loadResetState() {
-        try {
-          if (typeof localStorage !== "undefined") {
-            var raw = localStorage.getItem(RESET_STORAGE_KEY);
-            if (raw) {
-              var parsed = JSON.parse(raw);
-              if (parsed && typeof parsed === "object") {
-                resetState = parsed;
-              }
-            }
-          }
-        } catch (e) {}
-        // URL query params from check-codex-env v1.3.0 override stored state
-        if (typeof location !== "undefined" && location.search) {
-          var qs = new URLSearchParams(location.search);
-          var r5 = Number(qs.get("r5"));
-          var r7 = Number(qs.get("r7"));
-          var p5 = qs.has("p5") ? Number(qs.get("p5")) : null;
-          var p7 = qs.has("p7") ? Number(qs.get("p7")) : null;
-          var cr = qs.get("cr");
-          if (r5 > 1000000000 || r7 > 1000000000) {
-            resetState = {
-              p5: isNaN(p5) ? null : p5,
-              r5: r5 > 1000000000 ? r5 : null,
-              p7: isNaN(p7) ? null : p7,
-              r7: r7 > 1000000000 ? r7 : null,
-              credits: cr || null,
-              source: "CLI 自检脚本导入"
-            };
-            saveResetState();
-          }
-        }
-      }
-
-      function renderResetTick() {
-        var nowSec = Math.floor(Date.now() / 1000);
-        var r5Cd = document.getElementById("r5-countdown");
-        var r5Meta = document.getElementById("r5-meta");
-        var r5Pct = document.getElementById("r5-pct");
-        var r5Bar = document.getElementById("r5-bar");
-
-        if (r5Cd) {
-          if (resetState.r5) {
-            var rem5 = resetState.r5 - nowSec;
-            if (rem5 <= 0) {
-              r5Cd.textContent = "✅ 已重置 / 空闲";
-              r5Cd.style.color = "#56d364";
-            } else {
-              var h = Math.floor(rem5 / 3600);
-              var m = Math.floor((rem5 % 3600) / 60);
-              var s = rem5 % 60;
-              r5Cd.textContent = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
-              r5Cd.style.color = "#fff";
-            }
-            r5Meta.textContent = "预计重置：" + fmtLocalTime(resetState.r5) + (resetState.source ? "（来源：" + resetState.source + "）" : "");
-          } else {
-            r5Cd.textContent = "--:--:--";
-            r5Cd.style.color = "#fff";
-            if (r5Meta) r5Meta.textContent = DEFAULT_R5_META;
-          }
-          if (resetState.p5 !== null && resetState.p5 !== undefined) {
-            var v5 = Math.max(0, Math.min(100, Number(resetState.p5)));
-            r5Pct.textContent = "已用 " + v5.toFixed(0) + "%";
-            r5Pct.style.color = meterColor(v5);
-            r5Bar.style.width = v5 + "%";
-            r5Bar.style.background = meterColor(v5);
-          } else {
-            r5Pct.textContent = resetState.r5 ? "倒计时运行中" : "待导入 / 设定";
-            r5Pct.style.color = "#8b949e";
-            r5Bar.style.width = resetState.r5 ? "35%" : "0%";
-            r5Bar.style.background = "#58a6ff";
-          }
-        }
-
-        var r7Cd = document.getElementById("r7-countdown");
-        var r7Meta = document.getElementById("r7-meta");
-        var r7Pct = document.getElementById("r7-pct");
-        var r7Bar = document.getElementById("r7-bar");
-        if (r7Cd) {
-          if (resetState.r7) {
-            var rem7 = resetState.r7 - nowSec;
-            if (rem7 <= 0) {
-              r7Cd.textContent = "✅ 周配额已重置";
-              r7Cd.style.color = "#56d364";
-            } else {
-              var days = Math.floor(rem7 / 86400);
-              var h7 = Math.floor((rem7 % 86400) / 3600);
-              var m7 = Math.floor((rem7 % 3600) / 60);
-              var s7 = rem7 % 60;
-              r7Cd.textContent = days + " 天 " + pad2(h7) + ":" + pad2(m7) + ":" + pad2(s7);
-              r7Cd.style.color = "#fff";
-            }
-            r7Meta.textContent = "周重置时间：" + fmtLocalTime(resetState.r7);
-          } else {
-            r7Cd.textContent = "-- 天 --:--:--";
-            r7Cd.style.color = "#fff";
-            if (r7Meta) r7Meta.textContent = DEFAULT_R7_META;
-          }
-          if (resetState.p7 !== null && resetState.p7 !== undefined) {
-            var v7 = Math.max(0, Math.min(100, Number(resetState.p7)));
-            r7Pct.textContent = "已用 " + v7.toFixed(0) + "%";
-            r7Pct.style.color = meterColor(v7);
-            r7Bar.style.width = v7 + "%";
-            r7Bar.style.background = meterColor(v7);
-          } else {
-            r7Pct.textContent = resetState.r7 ? "倒计时运行中" : "待导入 / 设定";
-            r7Pct.style.color = "#8b949e";
-            r7Bar.style.width = resetState.r7 ? "20%" : "0%";
-            r7Bar.style.background = "#58a6ff";
-          }
-        }
-
-        var cBadge = document.getElementById("credits-badge");
-        if (cBadge) {
-          if (resetState.credits !== null && resetState.credits !== undefined && resetState.credits !== "") {
-            cBadge.style.display = "inline-flex";
-            cBadge.textContent = "Codex Credits 余额：" + resetState.credits;
-          } else {
-            cBadge.style.display = "none";
-          }
-        }
-      }
-
-      function parseRateLimitText(rawText, sourceLabel) {
-        if (!rawText || !rawText.trim()) return false;
-        var found = false;
-        var next = { p5: resetState.p5, r5: resetState.r5, p7: resetState.p7, r7: resetState.r7, credits: resetState.credits, source: sourceLabel || "文本解析" };
-
-        // 1. Scan JSON lines containing rate_limits (exact ~/.codex/sessions/*.jsonl format)
-        var lines = rawText.split(/\r?\n/);
-        for (var i = lines.length - 1; i >= 0; i--) {
-          var ln = lines[i];
-          if (ln.indexOf("rate_limits") === -1 && ln.indexOf("resets_at") === -1) continue;
-          try {
-            var obj = JSON.parse(ln);
-            var rl = (obj && obj.payload && obj.payload.rate_limits) || (obj && obj.rate_limits) || (obj && (obj.primary || obj.secondary) ? obj : null);
-            if (rl && (rl.primary || rl.secondary)) {
-              if (rl.primary) {
-                if (typeof rl.primary.used_percent === "number") next.p5 = rl.primary.used_percent;
-                if (typeof rl.primary.resets_at === "number") next.r5 = rl.primary.resets_at;
-              }
-              if (rl.secondary) {
-                if (typeof rl.secondary.used_percent === "number") next.p7 = rl.secondary.used_percent;
-                if (typeof rl.secondary.resets_at === "number") next.r7 = rl.secondary.resets_at;
-              }
-              if (rl.credits && rl.credits.balance !== undefined && rl.credits.balance !== null) {
-                next.credits = String(rl.credits.balance);
-              }
-              found = true;
-              break;
-            }
-          } catch (e) {}
-        }
-
-        // 2. Fallback natural text parser ("5h limit: 82% used (resets in 2h 30m)", "还剩 2小时15分", "22:30")
-        if (!found) {
-          var nowSec = Math.floor(Date.now() / 1000);
-          var mDur = rawText.match(/(?:resets?\s+in|try\s+again\s+in|remaining|还剩|剩余|后重置)[^\d]{0,12}(\d+)\s*(?:h|hr|hrs|hours?|小时)(?:\s*(\d+)\s*(?:m|min|mins|minutes?|分钟|分))?/i) ||
-                     rawText.match(/(?:resets?\s+in|try\s+again\s+in|remaining|还剩|剩余)[^\d]{0,12}(\d+)\s*(?:m|min|mins|minutes?|分钟|分)/i);
-          if (!mDur) {
-            var cleaned = rawText.replace(/\b5\s*h(?:our)?s?\s*(?:limit|window|rolling|窗口|限额)?/gi, " ");
-            mDur = cleaned.match(/(\d+)\s*(?:h|hr|hrs|hours?|小时)(?:\s*(\d+)\s*(?:m|min|mins|minutes?|分钟|分))?/i) ||
-                   cleaned.match(/(\d+)\s*(?:m|min|mins|minutes?|分钟)/i);
-          }
-          if (mDur) {
-            var addSec = 0;
-            if (/h|小时/i.test(mDur[0])) {
-              addSec = Number(mDur[1]) * 3600 + Number(mDur[2] || 0) * 60;
-            } else {
-              addSec = Number(mDur[1]) * 60;
-            }
-            if (addSec > 0) {
-              next.r5 = nowSec + addSec;
-              found = true;
-            }
-          }
-          var mClock = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
-          if (!found && mClock) {
-            var target = new Date();
-            target.setHours(Number(mClock[1]), Number(mClock[2]), 0, 0);
-            if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
-            next.r5 = Math.floor(target.getTime() / 1000);
-            found = true;
-          }
-          var mP5 = rawText.match(/(?:5h|5\s*小时|primary)[^\d]{0,20}(\d{1,3}(?:\.\d+)?)\s*%/i) || rawText.match(/(\d{1,3})\s*%\s*(?:used|已用)/i);
-          if (mP5) { next.p5 = Number(mP5[1]); found = true; }
-          var mP7 = rawText.match(/(?:7d|week|weekly|周)[^\d]{0,20}(\d{1,3}(?:\.\d+)?)\s*%/i);
-          if (mP7) { next.p7 = Number(mP7[1]); found = true; }
-        }
-
-        if (found) {
-          resetState = next;
-          saveResetState();
-          renderResetTick();
-        }
-        return found;
-      }
-
-      function renderResetBridge() {
-        var el = document.getElementById("reset-bridge");
-        if (!el) return;
-        var p250 = fmtYuan(skuPrice("credit250", 73));
-        var p500 = fmtYuan(skuPrice("credit500", 142));
-        var pApi = fmtYuan(skuPrice("api10m_mirai", 8.9));
-        var pPlus = fmtYuan(skuPrice("plus", 119));
-        el.innerHTML =
-          '<strong>💡 等不及 5 小时重置或周配额已触顶？3 个立刻恢复编码的方案：</strong>' +
-          '<div class="btns" style="margin-top:10px;">' +
-            '<a class="btn primary sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit250-direct", "reset-bridge-c250") + '">加购 Codex 250 点（' + p250 + ' · ' + skuStockTag("credit250") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit500-direct", "reset-bridge-c500") + '">加购 Codex 500 点（' + p500 + ' · ' + skuStockTag("credit500") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-prodseller-codex10m", "reset-bridge-api10m") + '">Codex API 10M 冲刺包（' + pApi + ' · ' + skuStockTag("api10m_mirai") + '）</a>' +
-            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "reset-bridge-plus") + '">ChatGPT Plus 本人直充（' + pPlus + '/月起）</a>' +
-          '</div>';
-      }
-
-      /* ===== 3. 96-COMBO INTERACTIVE CALCULATOR (LIVE-PRICE LINKED) ===== */
-      function computePlan() {
-        var pPlus = fmtYuan(skuPrice("plus", 119));
-        var p250 = fmtYuan(skuPrice("credit250", 73));
-        var p500 = fmtYuan(skuPrice("credit500", 142));
-        var pPro = fmtYuan(skuPrice("pro5x", 702));
-        var pApi10 = fmtYuan(skuPrice("api10m_mirai", 8.9));
-        var pApiZx = fmtYuan(skuPrice("api10m_zx", 11.9));
-        var pApi50 = fmtYuan(skuPrice("api50m", 21.9));
-        var offPlusCny = Math.round(20 * usdRate);
-        var offProCny = Math.round(200 * usdRate);
-        var offApi5Cny = Math.round(5 * usdRate);
-
-        var plan = {
-          tag: "推荐方案",
-          title: "",
-          price: "",
-          priceNote: (liveMode === "live" ? "已联动实时价 · " : "参考快照 · ") + "最终以结算页为准",
-          tierKey: "plus",
-          reasons: [],
-          ctas: []
-        };
-
-        if (calcState.usage === "light") {
-          plan.tierKey = "api";
-          if (calcState.pay === "card") {
-            plan.tag = "低门槛按量方案";
-            plan.title = "OpenAI 官方 API 预付费（$5 起按 Token 计费）";
-            plan.price = "$5 起（约 ¥" + offApi5Cny + "）";
-            plan.reasons = [
-              "适合偶尔跑脚本或短期测试，不浪费 $20/月订阅费，且无需走 Codex 客户端手机验证。",
-              "首充务必在 Billing 页面关闭 Auto-recharge 并设置月度硬上限，防止脚本循环烧光余额。",
-              "注意：API 余额不会变成网页端 ChatGPT Plus 会员，两者完全独立。"
-            ];
-            plan.ctas = [
-              { label: "查看 Codex API 与订阅边界教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-light-card-guide"), cls: "primary" },
-              { label: "Plus / Pro / API 费用对比", url: link("https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/", "calc-light-card-compare"), cls: "" }
-            ];
-          } else {
-            plan.tag = "低门槛免绑卡方案";
-            plan.title = "短期 Codex API 体验包（10M Token / 10M Credits）";
-            plan.price = pApi10 + " ～ " + pApi50;
-            plan.reasons = [
-              "无需海外信用卡、无需美区 Apple ID，也可直接绕开客户端 add-phone 验证快速跑通代码任务。",
-              "按需选 10M 体验包（MiraiAPI " + pApi10 + " / ZxAPI " + pApiZx + "）或 50M 冲刺包（" + pApi50 + "）。",
-              "如果后续变成每天高频写代码 + 网页聊天，再切回 ChatGPT Plus 订阅性价比更高。"
-            ];
-            plan.ctas = [
-              { label: "核对 Codex API 10M 实时现货（" + pApi10 + "）", url: link("https://goodshopit.online/products/goodshop-prodseller-codex10m", "calc-light-api10m"), cls: "primary" },
-              { label: "核对 50M 冲刺包现货（" + pApi50 + "）", url: link("https://goodshopit.online/products/goodshop-prodseller-codex50m", "calc-light-api50m"), cls: "" },
-              { label: "看 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-light-guide"), cls: "" }
-            ];
-          }
-        } else if (calcState.usage === "topup") {
-          plan.tierKey = "credits";
-          plan.tag = "周期触顶补货方案";
-          plan.title = "Codex Credits 点数加购（250 点 / 500 点）";
-          plan.price = p250 + " / " + p500;
-          plan.reasons = [
-            "专为已有 ChatGPT Plus/Pro 但当月 Codex 限额提前触顶的场景设计，无需直接跳升到 $200/月 Pro。",
-            "250 点（" + p250 + "）适合单次项目冲刺；重度收尾可选 500 点（" + p500 + "）。",
-            "提醒：Codex 点数仅用于账号登录态补充，不可转入 platform.openai.com 的 API 余额。"
-          ];
-          plan.ctas = [
-            { label: "核对 Codex 250 点现货（" + p250 + "）", url: link("https://goodshopit.online/products/goodshop-gpt-credit250-direct", "calc-topup-c250"), cls: "primary" },
-            { label: "核对 Codex 500 点现货（" + p500 + "）", url: link("https://goodshopit.online/products/goodshop-gpt-credit500-direct", "calc-topup-c500"), cls: "" },
-            { label: "看点数与 Plus/Pro 区别说明", url: link("https://goodshopit.online/blog/plans-and-codex-credits", "calc-topup-blog"), cls: "" }
-          ];
-        } else if (calcState.usage === "pro") {
-          plan.tierKey = "pro";
-          if (calcState.pay === "card") {
-            plan.tag = "重度主力官方方案";
-            plan.title = "官方 ChatGPT Pro 订阅（$200/月）";
-            plan.price = "$200/月（约 ¥" + offProCny + "）";
-            plan.reasons = [
-              "适合重度多任务 Agent 与长上下文全天候开发，官网直绑外币卡续费最透明。",
-              "若 Stripe 提示 Your card was declined，连拒 2 次务必停手冷却 24 小时，切勿频繁换卡硬试。",
-              "如预算敏感，也可以先用 Plus + 按需加购 Codex 点数过渡。"
-            ];
-            plan.ctas = [
-              { label: "看 Plus vs Pro vs API 实测对比", url: link("https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/", "calc-pro-card-compare"), cls: "primary" },
-              { label: "Stripe 拒付排查清单", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-pro-card-declined"), cls: "" }
-            ];
-          } else {
-            plan.tag = "重度主力免外币卡方案";
-            plan.title = "ChatGPT Pro 5x 本人账号直充（免交密码）";
-            plan.price = pPro + "/月起";
-            plan.reasons = [
-              "相比官方网页 $200/月（约 ¥" + offProCny + "），可先核对免密码本人账号月付直充（当前 " + pPro + "/月起）。",
-              "全程充值到你本人账号，绝不交出账号密码，也避开多人共享号带来的风控与历史记录泄露。",
-              "如果每月仅 1–2 周特别重度，更省钱的组合是「Plus 本人直充 + Codex 250/500 点数按需加购」。"
-            ];
-            plan.ctas = [
-              { label: "核对 Pro 5x 本人直充现货（" + pPro + "）", url: link("https://goodshopit.online/products/goodshop-gpt-pro-5x-direct", "calc-pro-direct"), cls: "primary" },
-              { label: "对比全部 GPT/Codex 规格", url: link("https://goodshopit.online/categories/gpt-recharge", "calc-pro-cat"), cls: "" },
-              { label: "查看 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-pro-guide"), cls: "" }
-            ];
-          }
-        } else {
-          plan.tierKey = "plus";
-          if (calcState.pay === "apple") {
-            plan.tag = "无外币卡最稳官方自助";
-            plan.title = "美区 Apple ID（免税州）+ 苹果礼品卡内购 ChatGPT Plus";
-            plan.price = "$19.99/月（约 ¥" + offPlusCny + "）";
-            plan.reasons = [
-              "账单走 Apple App Store，风控显著低于网页端 Stripe，开通后直接用账号登录 Codex 客户端与 CLI。",
-              "务必在独立美区 Apple ID 中填写俄勒冈（Oregon）或特拉华（Delaware）免税州地址，并仅在 App Store 切换登录。",
-              "如果嫌注册美区 ID 与购卡繁琐，也可以直接对比下方免密码本人账号直充（当前 " + pPlus + "/月起）。"
-            ];
-            plan.ctas = [
-              { label: "看美区苹果礼品卡 5 步图文教程", url: link("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "calc-daily-apple-guide"), cls: "primary" },
-              { label: "对比免密码 Plus 本人直充（" + pPlus + "）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-apple-alt"), cls: "" },
-              { label: "Codex 充值与登录避坑教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-daily-apple-codex"), cls: "" }
-            ];
-          } else if (calcState.pay === "wildcard") {
-            plan.tag = "WildCard 停服平滑迁移";
-            plan.title = "停用旧虚拟卡 → 改走苹果礼品卡内购或免密码 Plus 本人直充";
-            plan.price = pPlus + "/月起 · 或 $19.99";
-            plan.reasons = [
-              "第一步：先在 chatgpt.com 设置 → Billing 中取消已失效虚拟卡的自动续费，避免连续扣款失败触发账号风控。",
-              "第二步：有苹果设备可改走独立美区 Apple ID（免税州）+ 正规美区苹果礼品卡内购；无苹果设备无需再开高风控新虚拟卡，等原周期到期后直接核对免密码本人账号直充（当前 " + pPlus + "/月起）。",
-              "提醒：不要连续 3 次用同一批失效卡段硬试绑卡，也绝不把原账号密码交给陌生代充。"
-            ];
-            plan.ctas = [
-              { label: "核对免密码 Plus 本人直充（" + pPlus + "）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-wildcard-plus"), cls: "primary" },
-              { label: "看美区苹果礼品卡内购 5 步教程", url: link("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "calc-wildcard-apple"), cls: "accent" },
-              { label: "Stripe 拒付冷却与避坑指南", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-wildcard-declined"), cls: "" }
-            ];
-          } else if (calcState.pay === "card") {
-            plan.tag = "日常主力官方直绑";
-            plan.title = "ChatGPT Plus 官网直绑外币卡（$20/月）";
-            plan.price = "$20/月（约 ¥" + offPlusCny + "）";
-            plan.reasons = [
-              "包含网页/App 与 Codex 桌面端/CLI 配额，日常写代码 + 聊天性价比最高。",
-              "确保账单邮编与发卡行预留一致，且下单与 3DS 验证走同一稳定海外节点。",
-              "若 Stripe 连续拒付 2 次请立即停手冷却 24 小时，改走苹果内购或免密码本人直充。"
-            ];
-            plan.ctas = [
-              { label: "GPT 怎么充值与防拒付指南", url: link("https://gptwelfare.com/guides/gpt-recharge/", "calc-daily-card-guide"), cls: "primary" },
-              { label: "Your card was declined 排查", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-daily-card-declined"), cls: "" },
-              { label: "备选：核对免密码 Plus 直充（" + pPlus + "）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-card-alt"), cls: "" }
-            ];
-          } else {
-            plan.tag = "日常主力省心推荐";
-            plan.title = "ChatGPT Plus 本人账号直充（免交密码 · 含 Codex 配额）";
-            plan.price = pPlus + "/月起";
-            plan.reasons = [
-              "无需海外信用卡与美区 Apple ID，支持微信/支付宝，开通后直接用本人账号登录 Codex App / VS Code / CLI。",
-              "当前实时售价 " + pPlus + "/月起（对比官方 $20 ≈ ¥" + offPlusCny + "），全程免交账号密码，切勿贪便宜买无质保共享号。",
-              "下单支付后请按说明完成兑换核验，并回到 ChatGPT 设置 → Plan 确认已变为 Plus。"
-            ];
-            plan.ctas = [
-              { label: "核对 ChatGPT Plus 本人直充现货（" + pPlus + "）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-cn-plus"), cls: "primary" },
-              { label: "先看 2026 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-daily-cn-guide"), cls: "accent" },
-              { label: "浏览全部 GPT/Codex 充值分类", url: link("https://goodshopit.online/categories/gpt-recharge", "calc-daily-cn-cat"), cls: "" }
-            ];
-          }
-        }
-        return plan;
-      }
-
-      function renderCalc() {
-        var box = document.getElementById("calc-result");
-        if (!box) return;
-        var p = computePlan();
-        var reasonsHtml = p.reasons.map(function (r) { return "<li>" + r + "</li>"; }).join("");
-        var ctasHtml = p.ctas.map(function (c) {
-          return '<a class="btn ' + c.cls + '" href="' + c.url + '">' + c.label + '</a>';
-        }).join("");
-
-        var pSms1 = fmtYuan(skuPrice("sms_once", 3));
-        var pSms30 = fmtYuan(skuPrice("sms_30d", 9.9));
-        var addons = "";
-        if (calcState.quota === "yes") {
-          addons += '<div class="alert-addon">' +
-            '<strong>⚠ 先别重复充值！</strong> 已开 Plus 却报 <code>insufficient_quota</code> 90% 是终端残留了 <code>OPENAI_API_KEY</code>，请先运行 <code>unset OPENAI_API_KEY</code>（Windows：<code>Remove-Item Env:OPENAI_API_KEY</code>）或运行 <code>v1.3.0</code> 零密钥自检脚本排查。' +
-            ' <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases">下载自检脚本 →</a>' +
-          '</div>';
-        }
-        if (calcState.sms === "once") {
-          addons += '<div class="alert-addon">' +
-            '<strong>📱 附加建议（过 add-phone 验证）：</strong> 避开公开免费接码站与 VoIP 虚拟号，确保浏览器与终端出口 IP 一致；单次过验可核对 <a href="' + link("https://goodshopit.online/products/codex-phone-once-channel-2", "calc-addon-sms-once") + '">Codex 单次接码·渠道2（' + pSms1 + '）</a>，或先用 <a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">codex-login-troubleshooter（7 项自检）</a> 排障，通过后立即开启本地 TOTP 2FA。' +
-          '</div>';
-        } else if (calcState.sms === "multi") {
-          addons += '<div class="alert-addon">' +
-            '<strong>📱 附加建议（30 天换机/多次复验）：</strong> 单次号无法二次收码，建议核对 <a href="' + link("https://goodshopit.online/products/goodshop-openai-pingme-30d", "calc-addon-sms-30d") + '">OpenAI 30 天独享保号·共 2 条短信（' + pSms30 + '）</a>，配合 <a href="' + link("https://gptwelfare.com/guides/codex-welfare-sms-guide/", "calc-addon-sms-guide") + '">短信验证避坑教程</a> 降低风控重试。' +
-          '</div>';
-        }
-
-        var tiers = [
-          { k: "api", name: "API 短期体验包", val: fmtYuan(skuPrice("api10m_mirai", 8.9)) + " ～ " + fmtYuan(skuPrice("api50m", 21.9)), desc: "轻度尝鲜 / 跑脚本" },
-          { k: "plus", name: "ChatGPT Plus", val: fmtYuan(skuPrice("plus", 119)) + "/月起 · $20", desc: "日常开发 + 网页" },
-          { k: "credits", name: "Codex 点数加购", val: "250点 " + fmtYuan(skuPrice("credit250", 73)) + " · 500点 " + fmtYuan(skuPrice("credit500", 142)), desc: "Plus 周期触顶补货" },
-          { k: "pro", name: "ChatGPT Pro 5x", val: fmtYuan(skuPrice("pro5x", 702)) + "/月起 · $200", desc: "全天候重度 Agent" }
-        ];
-        var barsHtml = tiers.map(function (t) {
-          return '<div class="mini-tier' + (t.k === p.tierKey ? " hl" : "") + '"><b>' + t.name + '</b><div class="p">' + t.val + '</div><span class="muted">' + t.desc + '</span></div>';
-        }).join("");
-
-        box.innerHTML =
-          '<div class="result-top">' +
-            '<div><span class="result-tag">' + p.tag + '</span><h3 class="result-title">' + p.title + '</h3></div>' +
-            '<div class="result-price"><strong>' + p.price + '</strong><span>' + p.priceNote + '</span></div>' +
-          '</div>' +
-          '<ul class="result-reasons">' + reasonsHtml + '</ul>' +
-          addons +
-          '<div class="btns">' + ctasHtml + '</div>' +
-          '<div class="compare-bars">' + barsHtml + '</div>';
-      }
-
-      /* ===== WIRE UI EVENTS ===== */
-      var tiboRefreshBtn = document.getElementById("refresh-tibo-btn");
-      if (tiboRefreshBtn) {
-        tiboRefreshBtn.addEventListener("click", function () {
-          topPinDismissed = false;
-          fetchTiboFeed(true);
-          fetchOpenAIStatus();
-        });
-      }
-
-      var topPinClose = document.getElementById("tibo-top-dismiss");
-      if (topPinClose) {
-        topPinClose.addEventListener("click", function () {
-          topPinDismissed = true;
-          renderTopPinBar();
-        });
-      }
-
-      var tiboFilterEl = document.getElementById("tibo-filters");
-      if (tiboFilterEl) {
-        tiboFilterEl.querySelectorAll(".pill").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            tiboFilterEl.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            activeTiboType = btn.getAttribute("data-tibo") || "all";
-            renderTiboHub();
-          });
-        });
-      }
-
-      var filterEl = document.getElementById("price-filters");
-      if (filterEl) {
-        filterEl.querySelectorAll(".pill").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            filterEl.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            activeGroup = btn.getAttribute("data-group") || "all";
-            renderLiveBoard();
-          });
-        });
-      }
-
-      var rateInput = document.getElementById("usd-rate");
-      if (rateInput) {
-        rateInput.addEventListener("input", function () {
-          var v = parseFloat(rateInput.value);
-          if (!isNaN(v) && v >= 5 && v <= 10) {
-            usdRate = v;
-            renderLiveBoard();
-            renderCalc();
-          }
-        });
-      }
-
-      var refBtn = document.getElementById("refresh-live-btn");
-      if (refBtn) {
-        refBtn.addEventListener("click", function () { fetchLivePrices(true); });
-      }
-
-      var b5 = document.getElementById("btn-start-5h");
-      if (b5) {
-        b5.addEventListener("click", function () {
-          resetState.r5 = Math.floor(Date.now() / 1000) + 5 * 3600;
-          resetState.p5 = null;
-          resetState.source = "手动启动 5h 窗口";
-          saveResetState();
-          renderResetTick();
-        });
-      }
-      var b7 = document.getElementById("btn-start-7d");
-      if (b7) {
-        b7.addEventListener("click", function () {
-          resetState.r7 = Math.floor(Date.now() / 1000) + 7 * 86400;
-          resetState.p7 = null;
-          resetState.source = "手动启动 7d 窗口";
-          saveResetState();
-          renderResetTick();
-        });
-      }
-      var bClr = document.getElementById("btn-clear-reset");
-      if (bClr) {
-        bClr.addEventListener("click", function () {
-          resetState = { p5: null, r5: null, p7: null, r7: null, credits: null, source: "" };
-          saveResetState();
-          renderResetTick();
-        });
-      }
-
-      var parseBtn = document.getElementById("btn-parse-text");
-      if (parseBtn) {
-        parseBtn.addEventListener("click", function () {
-          var txt = (document.getElementById("status-paste") || {}).value || "";
-          var msg = document.getElementById("parse-msg");
-          if (parseRateLimitText(txt, "手动粘贴解析")) {
-            if (msg) msg.textContent = "✅ 已识别并启动倒计时";
-          } else {
-            if (msg) msg.textContent = "未识别到时间或 rate_limits，可输入如 resets in 2h 30m 或 22:30";
-          }
-        });
-      }
-
-      function handleJsonlFile(file) {
-        if (!file || typeof FileReader === "undefined") return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          var ok = parseRateLimitText(String(reader.result || ""), "本地文件 " + file.name);
-          var msg = document.getElementById("parse-msg");
-          if (msg) msg.textContent = ok ? "✅ 已本地解析 " + file.name + "（零上传）" : "未在该文件中找到 rate_limits 记录，请尝试更新的 .jsonl 会话文件";
-        };
-        reader.readAsText(file);
-      }
-
-      var fileInput = document.getElementById("jsonl-file");
-      if (fileInput) {
-        fileInput.addEventListener("change", function () {
-          if (fileInput.files && fileInput.files[0]) handleJsonlFile(fileInput.files[0]);
-        });
-      }
-      var dropZone = document.getElementById("jsonl-dropzone");
-      if (dropZone) {
-        dropZone.addEventListener("dragover", function (e) { e.preventDefault(); dropZone.classList.add("dragover"); });
-        dropZone.addEventListener("dragleave", function () { dropZone.classList.remove("dragover"); });
-        dropZone.addEventListener("drop", function (e) {
-          e.preventDefault();
-          dropZone.classList.remove("dragover");
-          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-            handleJsonlFile(e.dataTransfer.files[0]);
-          }
-        });
-      }
-
-      document.querySelectorAll(".opt-list").forEach(function (group) {
-        var field = group.getAttribute("data-field");
-        group.querySelectorAll(".opt-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            group.querySelectorAll(".opt-btn").forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-            calcState[field] = btn.getAttribute("data-val");
-            renderCalc();
-          });
-        });
       });
 
-      var copyBtn = document.getElementById("copy-cmd-btn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          var txt = document.getElementById("cmd-block").innerText;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () {
-              copyBtn.textContent = "已复制";
-              setTimeout(function () { copyBtn.textContent = "复制命令"; }, 1800);
-            });
-          }
-        });
-      }
+      // 2. Real 60s live price engine for KPI summary
+      var pCtrl = H.createPriceController(function (st) {
+        var vEl = document.getElementById("hub-price-val");
+        var sEl = document.getElementById("hub-price-sub");
+        if (!vEl) return;
+        var inCredits = st.items.filter(function (x) { return x.group === "credits" && x.inStock && x.unitPer100; })
+          .sort(function (a, b) { return a.unitPer100 - b.unitPer100; });
+        var plus = st.items.find(function (x) { return x.key === "plus"; });
+        if (inCredits.length) {
+          var best = inCredits[0];
+          vEl.textContent = "¥" + best.unitPer100.toFixed(2) + "/百点（" + best.credits + "点档）";
+          vEl.style.color = st.isFresh ? "#56d364" : "#f2cc60";
+        }
+        if (sEl) {
+          var plusStr = plus ? ("Plus " + H.fmtYuan(plus.price) + "/月起 · ") : "";
+          var stateStr = st.isFresh ? ("实时同步（" + st.nextRefreshIn + "s 后刷新）") : "离线/过期快照 · 以商品页为准";
+          sEl.textContent = plusStr + stateStr;
+        }
+      });
+      pCtrl.start();
 
-      loadResetState();
-      renderTiboHub();
-      renderTiboBridge();
-      renderLiveBoard();
-      renderResetTick();
-      renderResetBridge();
-      renderCalc();
-      fetchTiboFeed(false);
-      fetchOpenAIStatus();
-      fetchLivePrices(false);
-      if (typeof setInterval === "function") {
-        setInterval(function () {
-          renderResetTick();
-          renderTiboCountdownTick();
-        }, 1000);
-      }
+      // 3. Check if local quota timer is running in localStorage
+      try {
+        var raw = typeof localStorage !== "undefined" ? localStorage.getItem("codex_reset_tracker_v1") : null;
+        if (raw) {
+          var rs = JSON.parse(raw);
+          var nowSec = Math.floor(Date.now() / 1000);
+          var qv = document.getElementById("hub-quota-val");
+          var qs = document.getElementById("hub-quota-sub");
+          if (qv && rs && rs.r5 && rs.r5 > nowSec) {
+            var rem = rs.r5 - nowSec;
+            qv.textContent = "5h 窗口还剩 " + Math.floor(rem / 3600) + "h " + Math.floor((rem % 3600) / 60) + "m";
+            qv.style.color = "#79c0ff";
+            if (qs) qs.textContent = "点击「5h/周额度查询」查看精确秒级倒计时";
+          }
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

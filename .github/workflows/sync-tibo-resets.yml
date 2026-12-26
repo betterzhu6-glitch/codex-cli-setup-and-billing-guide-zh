@@ -38,12 +38,12 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python3 scripts/sync_tibo_resets.py
 
-      - name: Commit and push updated reset feed
+      - name: Commit and push updated reset feed and SSR snapshot
         if: steps.collect.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/tibo-resets.json
+          git add docs/tibo-resets.json docs/tibo-reset/index.html docs/sitemap.xml
           if git diff --cached --quiet; then
             echo "No staged changes."
             exit 0
@@ -68,6 +68,7 @@ jobs:
               "key": "c0de820261226a9f4b7e1d3c5a8f2e91",
               "keyLocation": "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/c0de820261226a9f4b7e1d3c5a8f2e91.txt",
               "urlList": [
+                "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/",
                 "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/"
               ]
             }' || true

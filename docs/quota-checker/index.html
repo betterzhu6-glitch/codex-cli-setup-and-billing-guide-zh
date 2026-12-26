@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 额度查询与 5h/周重置倒计时（纯本地零上传）</title>
+  <meta name="description" content="严格纯浏览器本地解析的 Codex 5 小时滚动窗口与 7 天周配额重置倒计时工具：支持拖入本地 ~/.codex/sessions/*.jsonl 或粘贴 /status 文本，脚本一键带入采用 RFC 3986 URL #hash 片段（绝不随 HTTP 请求发往任何服务器），加载后自动清除地址栏参数。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex 额度查询与 5h/周重置倒计时（纯本地零上传）" />
+  <meta property="og:description" content="浏览器内存解析 ~/.codex/sessions JSONL 与 #hash 本地倒计时参数，零上传、不记录任何密钥或 Credits 余额。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "本地 ~/.codex/sessions 会话文件在 Windows 和 macOS 分别位于哪里？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "在 Windows 下通常位于 C:\\Users\\你的用户名\\.codex\\sessions\\年\\月\\日\\*.jsonl；在 macOS / Linux / WSL2 下位于 ~/.codex/sessions/年/月/日/*.jsonl。选择修改时间最新的 .jsonl 文件拖入本页即可读取其中 rate_limits 字段。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "为什么说本页和 v1.4.0 自检脚本做到了严格「零上传」？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "拖入的文件仅通过浏览器 FileReader API 在本地内存解析；从自检脚本 v1.4.0 一键跳转时，只将 5h/7d 使用率与重置时间戳放在 URL #hash 片段中（按 RFC 3986 标准，# 后内容不会随 HTTP 请求发往 GitHub Pages 或任何服务器），默认绝不写入 Credits 余额，且本页读取后立即调用 history.replaceState 清空地址栏。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "刚开 Plus 却直接报 insufficient_quota，是额度用完了吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "多数不是。如果你刚开 ChatGPT Plus 却立刻报 insufficient_quota，通常是终端环境变量残留了旧的 OPENAI_API_KEY 或 ~/.codex/config.toml 指向了第三方 API，导致 CLI 绕过了 Plus 订阅。运行本仓库 v1.4.0 自检脚本即可定位并解除冲突。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">工具总览</a>
+        <a href="../tibo-reset/">🚨 Tibo 重置</a>
+        <a href="../codex-recharge/">💰 点数与充值比价</a>
+        <a class="active" href="./">⏱️ 5h/周额度查询</a>
+        <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge ok">🔒 严格纯本地零上传</span>
+        <span class="badge hot">URL #Hash 本地传参（不发往服务器）</span>
+        <span class="badge">加载后自动清空地址栏</span>
+      </div>
+      <h1>Codex 5 小时 / 7 天周额度实时重置倒计时</h1>
+      <p class="muted">先查清当前 <strong>5 小时滚动窗口</strong> 与 <strong>7 天周配额</strong> 还要等多久自动恢复，再决定是等免费重置还是按需补量。支持拖入本地 <code>~/.codex/sessions/*.jsonl</code>、粘贴 <code>codex /status</code> 文本或一键手动计时。</p>
+    </section>
+
+    <section class="panel" aria-label="Codex 额度重置实时倒计时">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card" style="margin:0;background:#0d1117;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>5 小时滚动窗口（300 分钟）</strong>
+            <span id="r5-pct" style="font-weight:800;" class="muted">待导入 / 设定</span>
+          </div>
+          <div class="meter"><span id="r5-bar" style="width:0%;background:#56d364;"></span></div>
+          <div id="r5-countdown" class="countdown">--:--:--</div>
+          <div id="r5-meta" class="muted" style="font-size:0.82rem;margin-top:4px;">在 Codex CLI 运行 <code>/status</code>、运行 <code>v1.4.0</code> 自检脚本，或下方一键启动 5h 倒计时</div>
+        </div>
+
+        <div class="card" style="margin:0;background:#0d1117;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>7 天周配额窗口（10080 分钟）</strong>
+            <span id="r7-pct" style="font-weight:800;" class="muted">待导入 / 设定</span>
+          </div>
+          <div class="meter"><span id="r7-bar" style="width:0%;background:#58a6ff;"></span></div>
+          <div id="r7-countdown" class="countdown">-- 天 --:--:--</div>
+          <div id="r7-meta" class="muted" style="font-size:0.82rem;margin-top:4px;">拖入本地最新 <code>~/.codex/sessions/.../*.jsonl</code> 后自动提取精确重置时间戳</div>
+        </div>
+      </div>
+
+      <div class="btns" style="margin-top:0;margin-bottom:12px;">
+        <button type="button" class="btn accent sm" id="btn-start-5h">▶ 刚发出第 1 条消息（启动 5h 倒计时）</button>
+        <button type="button" class="btn sm" id="btn-start-7d">📅 从此刻启动 7 天周窗口计时</button>
+        <button type="button" class="btn sm" id="btn-clear-reset">清空倒计时</button>
+        <span id="credits-badge" class="badge" style="display:none;"></span>
+      </div>
+
+      <div class="grid-2">
+        <label class="drop-zone" id="jsonl-dropzone" for="jsonl-file">
+          <input id="jsonl-file" type="file" accept=".jsonl,.json,.txt,.log" style="display:none;" />
+          <strong>📂 本地拖入或选择 Codex 会话 <code>.jsonl</code> 文件</strong>
+          <div class="muted" style="font-size:0.81rem;margin-top:5px;">路径通常位于 <code>~/.codex/sessions/年/月/日/*.jsonl</code>（仅在本地内存提取 <code>rate_limits</code>，绝不上传对话或密钥）</div>
+        </label>
+
+        <div class="card" style="margin:0;background:#0d1117;">
+          <label for="status-paste" class="muted" style="display:block;margin-bottom:6px;font-size:0.83rem;"><strong>📋 或粘贴 <code>codex /status</code> / 限额报错文本（如 <code>resets in 2h 30m</code> 或 <code>22:30</code>）：</strong></label>
+          <textarea id="status-paste" class="parse-input" placeholder="例如：5h limit: 86% used (resets in 2h 15m) 或直接粘贴含 rate_limits 的日志行…"></textarea>
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn primary sm" id="btn-parse-text">解析并启动实时倒计时</button>
+            <span id="parse-msg" class="muted" style="font-size:0.8rem;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="decision-bar" class="callout blue"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">🔒 隐私与数据流透明声明（可对照源码核验）</h2>
+      <ul>
+        <li><strong>零文件上传</strong>：拖入的 <code>.jsonl</code> 日志完全由浏览器 <code>FileReader</code> 在本机内存扫描 <code>rate_limits</code> 字段，不发起任何网络上传请求。</li>
+        <li><strong>脚本 <code>v1.4.0</code> 采用 URL Fragment（<code>#hash</code>）</strong>：按 RFC 3986 规范，网址中 <code>#</code> 之后的内容<strong>绝不会随 HTTP 请求发往 GitHub Pages 服务器或 Referer 头</strong>；同时脚本默认<strong>不将 Credits 点数余额写入网址</strong>（仅在你本机终端打印）。</li>
+        <li><strong>自动擦除地址栏</strong>：本页读取完 <code>#p5=...&amp;r5=...</code> 后会立即调用 <code>history.replaceState</code> 清空地址栏片段，避免倒计时参数残留在浏览器历史记录或截图中；仅在你本机 <code>localStorage</code> 保存倒计时时间戳（点击「清空倒计时」立即删除）。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">🔧 终端一键自查脚本（不打印明文 Key · v1.4.0）</h2>
+      <p class="muted" style="margin-top:0;">如果你已开通 Plus 却直接报 <code>insufficient_quota</code>，先运行脚本排查 <code>OPENAI_API_KEY</code> 残留冲突，同时自动读取本地最新 <code>rate_limits</code>：</p>
+      <pre><code># macOS / Linux / WSL2
+bash scripts/check-codex-env.sh --redact
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</code></pre>
+      <div class="btns" style="margin-top:6px;">
+        <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases" target="_blank" rel="noopener noreferrer">下载独立自检脚本 (v1.4.0)</a>
+        <a class="btn sm" href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/" target="_blank" rel="noopener noreferrer">排查 add-phone 登录验证（7 项自检）</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>100% Client-Side Computation · <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/blob/main/docs/quota-checker/index.html" target="_blank" rel="noopener noreferrer">查看本页源码核验零上传</a></span>
+      <span><a href="../">← 返回 Codex 中文工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var RESET_STORAGE_KEY = "codex_reset_tracker_v1";
+      var DEFAULT_R5_META = "在 Codex CLI 运行 /status、运行 v1.4.0 自检脚本，或下方一键启动 5h 倒计时";
+      var DEFAULT_R7_META = "拖入本地最新 ~/.codex/sessions/.../*.jsonl 后自动提取精确重置时间戳";
+      var resetState = { p5: null, r5: null, p7: null, r7: null, credits: null, source: "" };
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      function fmtLocalTime(sec) {
+        if (!sec) return "";
+        var d = new Date(sec * 1000);
+        return d.getFullYear() + "-" + H.pad2(d.getMonth() + 1) + "-" + H.pad2(d.getDate()) + " " +
+          H.pad2(d.getHours()) + ":" + H.pad2(d.getMinutes()) + ":" + H.pad2(d.getSeconds());
+      }
+      function meterColor(pct) {
+        if (pct === null || pct === undefined) return "#58a6ff";
+        if (pct >= 85) return "#f85149";
+        if (pct >= 60) return "#d29922";
+        return "#56d364";
+      }
+      function saveResetState() {
+        try {
+          if (typeof localStorage !== "undefined") {
+            if (!resetState.r5 && !resetState.r7 && resetState.p5 === null && resetState.p7 === null) {
+              localStorage.removeItem(RESET_STORAGE_KEY);
+            } else {
+              localStorage.setItem(RESET_STORAGE_KEY, JSON.stringify(resetState));
+            }
+          }
+        } catch (e) {}
+      }
+
+      function loadResetState() {
+        try {
+          if (typeof localStorage !== "undefined") {
+            var raw = localStorage.getItem(RESET_STORAGE_KEY);
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === "object") resetState = parsed;
+            }
+          }
+        } catch (e) {}
+
+        // Strictly parse URL #hash fragment ONLY (never transmit private quota data via HTTP ?query)
+        if (typeof location !== "undefined" && location.hash && location.hash.length > 1) {
+          var frag = location.hash.slice(1);
+          if (frag.indexOf("r5=") !== -1 || frag.indexOf("r7=") !== -1) {
+            var hs = new URLSearchParams(frag);
+            var r5 = Number(hs.get("r5"));
+            var r7 = Number(hs.get("r7"));
+            var p5 = hs.has("p5") ? Number(hs.get("p5")) : null;
+            var p7 = hs.has("p7") ? Number(hs.get("p7")) : null;
+            if (r5 > 1000000000 || r7 > 1000000000) {
+              resetState = {
+                p5: (p5 !== null && !isNaN(p5)) ? p5 : null,
+                r5: r5 > 1000000000 ? r5 : null,
+                p7: (p7 !== null && !isNaN(p7)) ? p7 : null,
+                r7: r7 > 1000000000 ? r7 : null,
+                credits: null,
+                source: "CLI 脚本本地 #Hash 导入"
+              };
+              saveResetState();
+              // Scrub URL fragment immediately so values don't linger in address bar / history
+              try {
+                if (typeof history !== "undefined" && history.replaceState) {
+                  history.replaceState(null, "", location.pathname);
+                }
+              } catch (e) {}
+            }
+          }
+        }
+      }
+
+      function renderDecisionBar(nowSec) {
+        var el = document.getElementById("decision-bar");
+        if (!el) return;
+        var rem5 = resetState.r5 ? (resetState.r5 - nowSec) : null;
+        var headline = "🧭 建议顺序：先看倒计时能否等待免费恢复 → 再查 Tibo 官方重置/储备卡 → 确实赶工才去比价补点数";
+        if (rem5 !== null && rem5 > 0 && rem5 <= 7200) {
+          headline = "☕ 5 小时窗口不到 2 小时就自动回满了！建议直接等待免费恢复，无需额外花钱加购点数。";
+        } else if (rem5 !== null && rem5 > 7200) {
+          headline = "⏱️ 距离 5h 窗口恢复还有超过 2 小时：可先核对有没有免费储备重置卡或 Tibo 预告，项目赶工再按需比价补量。";
+        }
+        el.innerHTML =
+          '<strong>' + headline + '</strong>' +
+          '<div class="btns" style="margin-top:9px;">' +
+            '<a class="btn star sm" href="../tibo-reset/">🚨 查 Tibo 官方重置与储备重置卡规则</a>' +
+            '<a class="btn primary sm" href="../codex-recharge/">💰 去全 6 档点数比价器算最低成本组合</a>' +
+            '<a class="btn sm" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=quota-page-guide">📖 看 Codex 充值与避坑教程</a>' +
+          '</div>';
+      }
+
+      function renderResetTick() {
+        var nowSec = Math.floor(Date.now() / 1000);
+        var r5Cd = document.getElementById("r5-countdown");
+        var r5Meta = document.getElementById("r5-meta");
+        var r5Pct = document.getElementById("r5-pct");
+        var r5Bar = document.getElementById("r5-bar");
+
+        if (r5Cd) {
+          if (resetState.r5) {
+            var rem5 = resetState.r5 - nowSec;
+            if (rem5 <= 0) {
+              r5Cd.textContent = "✅ 已重置 / 空闲";
+              r5Cd.style.color = "#56d364";
+            } else {
+              r5Cd.textContent = H.pad2(Math.floor(rem5 / 3600)) + ":" + H.pad2(Math.floor((rem5 % 3600) / 60)) + ":" + H.pad2(rem5 % 60);
+              r5Cd.style.color = "#fff";
+            }
+            if (r5Meta) r5Meta.textContent = "预计重置：" + fmtLocalTime(resetState.r5) + (resetState.source ? "（来源：" + resetState.source + "）" : "");
+          } else {
+            r5Cd.textContent = "--:--:--";
+            r5Cd.style.color = "#fff";
+            if (r5Meta) r5Meta.textContent = DEFAULT_R5_META;
+          }
+          if (resetState.p5 !== null && resetState.p5 !== undefined) {
+            var v5 = Math.max(0, Math.min(100, Number(resetState.p5)));
+            r5Pct.textContent = "已用 " + v5.toFixed(0) + "%";
+            r5Pct.style.color = meterColor(v5);
+            r5Bar.style.width = v5 + "%";
+            r5Bar.style.background = meterColor(v5);
+          } else {
+            r5Pct.textContent = resetState.r5 ? "倒计时运行中" : "待导入 / 设定";
+            r5Pct.style.color = "#8b949e";
+            r5Bar.style.width = resetState.r5 ? "35%" : "0%";
+            r5Bar.style.background = "#58a6ff";
+          }
+        }
+
+        var r7Cd = document.getElementById("r7-countdown");
+        var r7Meta = document.getElementById("r7-meta");
+        var r7Pct = document.getElementById("r7-pct");
+        var r7Bar = document.getElementById("r7-bar");
+        if (r7Cd) {
+          if (resetState.r7) {
+            var rem7 = resetState.r7 - nowSec;
+            if (rem7 <= 0) {
+              r7Cd.textContent = "✅ 周配额已重置";
+              r7Cd.style.color = "#56d364";
+            } else {
+              r7Cd.textContent = Math.floor(rem7 / 86400) + " 天 " + H.pad2(Math.floor((rem7 % 86400) / 3600)) + ":" + H.pad2(Math.floor((rem7 % 3600) / 60)) + ":" + H.pad2(rem7 % 60);
+              r7Cd.style.color = "#fff";
+            }
+            if (r7Meta) r7Meta.textContent = "周重置时间：" + fmtLocalTime(resetState.r7);
+          } else {
+            r7Cd.textContent = "-- 天 --:--:--";
+            r7Cd.style.color = "#fff";
+            if (r7Meta) r7Meta.textContent = DEFAULT_R7_META;
+          }
+          if (resetState.p7 !== null && resetState.p7 !== undefined) {
+            var v7 = Math.max(0, Math.min(100, Number(resetState.p7)));
+            r7Pct.textContent = "已用 " + v7.toFixed(0) + "%";
+            r7Pct.style.color = meterColor(v7);
+            r7Bar.style.width = v7 + "%";
+            r7Bar.style.background = meterColor(v7);
+          } else {
+            r7Pct.textContent = resetState.r7 ? "倒计时运行中" : "待导入 / 设定";
+            r7Pct.style.color = "#8b949e";
+            r7Bar.style.width = resetState.r7 ? "20%" : "0%";
+            r7Bar.style.background = "#58a6ff";
+          }
+        }
+
+        var cBadge = document.getElementById("credits-badge");
+        if (cBadge) {
+          if (resetState.credits !== null && resetState.credits !== undefined && resetState.credits !== "") {
+            cBadge.style.display = "inline-flex";
+            cBadge.textContent = "本地解析 Credits 余额：" + resetState.credits;
+          } else {
+            cBadge.style.display = "none";
+          }
+        }
+        renderDecisionBar(nowSec);
+      }
+
+      function parseRateLimitText(rawText, sourceLabel) {
+        if (!rawText || !rawText.trim()) return false;
+        var found = false;
+        var next = { p5: resetState.p5, r5: resetState.r5, p7: resetState.p7, r7: resetState.r7, credits: resetState.credits, source: sourceLabel || "文本解析" };
+
+        var lines = rawText.split(/\r?\n/);
+        for (var i = lines.length - 1; i >= 0; i--) {
+          var ln = lines[i];
+          if (ln.indexOf("rate_limits") === -1 && ln.indexOf("resets_at") === -1) continue;
+          try {
+            var obj = JSON.parse(ln);
+            var rl = (obj && obj.payload && obj.payload.rate_limits) || (obj && obj.rate_limits) || (obj && (obj.primary || obj.secondary) ? obj : null);
+            if (rl && (rl.primary || rl.secondary)) {
+              if (rl.primary) {
+                if (typeof rl.primary.used_percent === "number") next.p5 = rl.primary.used_percent;
+                if (typeof rl.primary.resets_at === "number") next.r5 = rl.primary.resets_at;
+              }
+              if (rl.secondary) {
+                if (typeof rl.secondary.used_percent === "number") next.p7 = rl.secondary.used_percent;
+                if (typeof rl.secondary.resets_at === "number") next.r7 = rl.secondary.resets_at;
+              }
+              if (rl.credits && rl.credits.balance !== undefined && rl.credits.balance !== null) {
+                next.credits = String(rl.credits.balance);
+              }
+              found = true;
+              break;
+            }
+          } catch (e) {}
+        }
+
+        if (!found) {
+          var nowSec = Math.floor(Date.now() / 1000);
+          var mDur = rawText.match(/(?:resets?\s+in|try\s+again\s+in|remaining|还剩|剩余|后重置)[^\d]{0,12}(\d+)\s*(?:h|hr|hrs|hours?|小时)(?:\s*(\d+)\s*(?:m|min|mins|minutes?|分钟|分))?/i) ||
+                     rawText.match(/(?:resets?\s+in|try\s+again\s+in|remaining|还剩|剩余)[^\d]{0,12}(\d+)\s*(?:m|min|mins|minutes?|分钟|分)/i);
+          if (!mDur) {
+            var cleaned = rawText.replace(/\b5\s*h(?:our)?s?\s*(?:limit|window|rolling|窗口|限额)?/gi, " ");
+            mDur = cleaned.match(/(\d+)\s*(?:h|hr|hrs|hours?|小时)(?:\s*(\d+)\s*(?:m|min|mins|minutes?|分钟|分))?/i) ||
+                   cleaned.match(/(\d+)\s*(?:m|min|mins|minutes?|分钟)/i);
+          }
+          if (mDur) {
+            var addSec = /h|小时/i.test(mDur[0]) ? (Number(mDur[1]) * 3600 + Number(mDur[2] || 0) * 60) : (Number(mDur[1]) * 60);
+            if (addSec > 0) { next.r5 = nowSec + addSec; found = true; }
+          }
+          var mClock = rawText.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+          if (!found && mClock) {
+            var target = new Date();
+            target.setHours(Number(mClock[1]), Number(mClock[2]), 0, 0);
+            if (target.getTime() <= Date.now()) target.setDate(target.getDate() + 1);
+            next.r5 = Math.floor(target.getTime() / 1000);
+            found = true;
+          }
+          var mP5 = rawText.match(/(?:5h|5\s*小时|primary)[^\d]{0,20}(\d{1,3}(?:\.\d+)?)\s*%/i) || rawText.match(/(\d{1,3})\s*%\s*(?:used|已用)/i);
+          if (mP5) { next.p5 = Number(mP5[1]); found = true; }
+          var mP7 = rawText.match(/(?:7d|week|weekly|周)[^\d]{0,20}(\d{1,3}(?:\.\d+)?)\s*%/i);
+          if (mP7) { next.p7 = Number(mP7[1]); found = true; }
+        }
+
+        if (found) {
+          resetState = next;
+          saveResetState();
+          renderResetTick();
+        }
+        return found;
+      }
+
+      var b5 = document.getElementById("btn-start-5h");
+      if (b5) b5.addEventListener("click", function () {
+        resetState.r5 = Math.floor(Date.now() / 1000) + 5 * 3600;
+        resetState.p5 = null;
+        resetState.source = "手动启动 5h 窗口";
+        saveResetState();
+        renderResetTick();
+      });
+      var b7 = document.getElementById("btn-start-7d");
+      if (b7) b7.addEventListener("click", function () {
+        resetState.r7 = Math.floor(Date.now() / 1000) + 7 * 86400;
+        resetState.p7 = null;
+        resetState.source = "手动启动 7d 窗口";
+        saveResetState();
+        renderResetTick();
+      });
+      var bClr = document.getElementById("btn-clear-reset");
+      if (bClr) bClr.addEventListener("click", function () {
+        resetState = { p5: null, r5: null, p7: null, r7: null, credits: null, source: "" };
+        saveResetState();
+        renderResetTick();
+      });
+      var parseBtn = document.getElementById("btn-parse-text");
+      if (parseBtn) parseBtn.addEventListener("click", function () {
+        var txt = (document.getElementById("status-paste") || {}).value || "";
+        var msg = document.getElementById("parse-msg");
+        var ok = parseRateLimitText(txt, "本地文本解析");
+        if (msg) msg.textContent = ok ? "✅ 已在本地解析并启动倒计时" : "未识别到时间或 rate_limits，可输入 resets in 2h 30m 或 22:30";
+      });
+
+      function handleJsonlFile(file) {
+        if (!file || typeof FileReader === "undefined") return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var ok = parseRateLimitText(String(reader.result || ""), "本地文件 " + file.name);
+          var msg = document.getElementById("parse-msg");
+          if (msg) msg.textContent = ok ? "✅ 已在本地内存解析 " + file.name + "（零上传）" : "未在该文件中找到 rate_limits 记录";
+        };
+        reader.readAsText(file);
+      }
+      var fIn = document.getElementById("jsonl-file");
+      if (fIn) fIn.addEventListener("change", function () { if (fIn.files && fIn.files[0]) handleJsonlFile(fIn.files[0]); });
+      var dz = document.getElementById("jsonl-dropzone");
+      if (dz) {
+        dz.addEventListener("dragover", function (e) { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", function () { dz.classList.remove("dragover"); });
+        dz.addEventListener("drop", function (e) {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleJsonlFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      loadResetState();
+      renderResetTick();
+      if (typeof setInterval === "function") setInterval(renderResetTick, 1000);
+    })();
+  </script>
+</body>
+</html>

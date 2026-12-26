@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · macOS/Linux/WSL2)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.4.0 · macOS/Linux/WSL2)
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
 #            安装状态与 OpenAI 端点连通性。
@@ -41,8 +41,8 @@ SHOP_CAT_URL="https://goodshopit.online/categories/gpt-recharge?${UTM_BASE}&utm_
 SMS_ONCE_URL="https://goodshopit.online/products/codex-phone-once-channel-2?${UTM_BASE}&utm_content=menu-sms-ch2"
 CODEX_API_URL="https://goodshopit.online/products/goodshop-prodseller-codex10m?${UTM_BASE}&utm_content=menu-codex-api10m"
 LOGIN_TOOL_REPO_URL="https://github.com/betterzhu6-glitch/codex-login-troubleshooter"
-CALC_BASE_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/"
-CALC_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices"
+CALC_BASE_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/"
+CALC_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/"
 REPO_URL="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh"
 
 if [[ -t 1 ]] && [[ -z "${NO_COLOR:-}" ]]; then
@@ -155,7 +155,7 @@ redact_label="未开启（标准模式）"
 [[ "$REDACT" == true ]] && redact_label="已开启（录屏/截图脱敏）"
 
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
-printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
+printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.4.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s系统: %s | 时间: %s | 脱敏模式: %s%s\n' "$C_DIM" "$(uname -s) $(uname -m)" "$(date '+%Y-%m-%d %H:%M:%S')" "$redact_label" "$C_RESET"
 
@@ -275,10 +275,9 @@ if s.get("resets_at"):
     print(f"{lvl}|7天周配额窗口：已用 {u7}% | 重置时间 {fmt_tm(r7)}（{fmt_rem(r7)}）")
 cr = (rl.get("credits") or {}).get("balance")
 if cr is not None:
-    qs.append(f"cr={cr}")
-    print(f"INFO|Codex Credits 点数余额: {cr}")
+    print(f"INFO|Codex Credits 点数余额: {cr}（仅在本地终端展示，不写入网址参数）")
 if qs:
-    print("QS|" + "&".join(qs))
+    print("FRAG|" + "&".join(qs))
 PYEOF
 )"
   elif command -v node >/dev/null 2>&1; then
@@ -303,8 +302,8 @@ const fmtRem=ts=>{const d=Math.floor(ts-Date.now()/1000);if(d<=0)return "已重�
 const qs=[];
 if(rl.primary&&rl.primary.resets_at){const u=rl.primary.used_percent||0,r=Math.floor(rl.primary.resets_at);qs.push("p5="+u,"r5="+r);console.log(`${(r>Date.now()/1000&&u>=85)?"WARN":"OK"}|5h 滚动窗口：上次记录 ${u}% | 重置时间 ${fmtTm(r)}（${fmtRem(r)}）`);}
 if(rl.secondary&&rl.secondary.resets_at){const u=rl.secondary.used_percent||0,r=Math.floor(rl.secondary.resets_at);qs.push("p7="+u,"r7="+r);console.log(`${(r>Date.now()/1000&&u>=85)?"WARN":"OK"}|7天周配额窗口：已用 ${u}% | 重置时间 ${fmtTm(r)}（${fmtRem(r)}）`);}
-if(rl.credits&&rl.credits.balance!=null){qs.push("cr="+rl.credits.balance);console.log(`INFO|Codex Credits 点数余额: ${rl.credits.balance}`);}
-if(qs.length)console.log("QS|"+qs.join("&"));
+if(rl.credits&&rl.credits.balance!=null){console.log(`INFO|Codex Credits 点数余额: ${rl.credits.balance}（仅在本地终端展示，不写入网址参数）`);}
+if(qs.length)console.log("FRAG|"+qs.join("&"));
 ' "$HOME/.codex/sessions" 2>/dev/null || true)"
   fi
 fi
@@ -318,7 +317,11 @@ if [[ -n "$QUOTA_OUT" ]]; then
         add_fix_hint "【配额接近触顶】可等待上方重置倒计时，或按需加购 Codex Credits 点数（250/500 点）或短期 API 冲刺包继续编码。"
         ;;
       INFO) info "$msg" ;;
-      QS) CALC_URL="${CALC_BASE_URL}?${msg}#reset-tracker" ;;
+      FRAG)
+        # Use URL fragment (#...) instead of HTTP query (?...) so local quota timestamps never leave the browser in HTTP requests
+        CALC_URL="${CALC_BASE_URL}#${msg}"
+        info "菜单 [8] 将通过本地 URL Fragment（#后内容，不随 HTTP 请求发往任何服务器）带入 5h/周倒计时，页面加载后会自动清空地址栏参数。"
+        ;;
     esac
   done <<< "$QUOTA_OUT"
 else

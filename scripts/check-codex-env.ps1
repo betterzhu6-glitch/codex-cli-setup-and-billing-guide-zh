@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Windows)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.4.0 · Windows)
 # 适用平台 : Windows PowerShell 5.1 / PowerShell 7+
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
@@ -57,8 +57,8 @@ $script:ShopCatUrl = "https://goodshopit.online/categories/gpt-recharge?$($scrip
 $script:SmsOnceUrl = "https://goodshopit.online/products/codex-phone-once-channel-2?$($script:UtmBase)&utm_content=menu-sms-ch2"
 $script:CodexApiUrl = "https://goodshopit.online/products/goodshop-prodseller-codex10m?$($script:UtmBase)&utm_content=menu-codex-api10m"
 $script:LoginToolRepoUrl = 'https://github.com/betterzhu6-glitch/codex-login-troubleshooter'
-$script:CalcBaseUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/'
-$script:CalcUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices'
+$script:CalcBaseUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/'
+$script:CalcUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/'
 $script:RepoUrl = 'https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh'
 
 function Write-ColorLine {
@@ -191,7 +191,7 @@ function Show-InteractiveMenu {
 
 $redactLabel = if ($Redact) { '已开启（录屏/截图脱敏）' } else { '未开启（标准模式）' }
 Write-ColorLine '======================================================================' -Color Cyan
-Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Windows)' -Color Cyan
+Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.4.0 · Windows)' -Color Cyan
 Write-ColorLine '======================================================================' -Color Cyan
 Write-ColorLine ("PowerShell: {0} | 时间: {1} | 脱敏模式: {2}" -f $PSVersionTable.PSVersion.ToString(), (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $redactLabel) -Color DarkGray
 
@@ -384,11 +384,12 @@ if ($latestRl) {
         }
     }
     if ($latestRl.credits -and $null -ne $latestRl.credits.balance) {
-        Write-Info ("Codex Credits 点数余额: {0}" -f $latestRl.credits.balance)
-        $qsParts.Add(("cr={0}" -f $latestRl.credits.balance))
+        Write-Info ("Codex Credits 点数余额: {0}（仅在本地终端展示，不写入网址参数）" -f $latestRl.credits.balance)
     }
     if ($qsParts.Count -gt 0) {
-        $script:CalcUrl = "{0}?{1}#reset-tracker" -f $script:CalcBaseUrl, ($qsParts -join '&')
+        # Use URL fragment (#...) instead of HTTP query (?...) so local quota timestamps never leave the browser in HTTP requests
+        $script:CalcUrl = "{0}#{1}" -f $script:CalcBaseUrl, ($qsParts -join '&')
+        Write-Info '菜单 [8] 将通过本地 URL Fragment（#后内容，RFC 3986 不随 HTTP 请求发往任何服务器）带入 5h/周倒计时，页面加载后会自动清空地址栏参数。'
     }
 } else {
     Write-Info '未在 ~/.codex/sessions 检测到历史 rate_limits 元数据（在 Codex CLI 中运行一次 /status 即可生成，也可直接在菜单 [8] 手动启动 5h 倒计时）'

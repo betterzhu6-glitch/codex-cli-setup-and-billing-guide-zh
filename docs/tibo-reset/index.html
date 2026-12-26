@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tibo重置实时查询｜2026 Codex 官方重置公告与倒计时</title>
+  <meta name="description" content="实时追踪 Tibo（@thsottiaux）与 OpenAI Codex 官方全局重置公告、提前预告倒计时、社区未官宣重置监测、OpenAI 状态页波动及储备重置卡（Banked Reset）兑换规则，严格区分官方确认、社区实测与统计预测，过期预告自动撤下。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tibo重置实时查询｜2026 Codex 官方重置公告与倒计时" />
+  <meta property="og:description" content="区分官方确认 / 社区实测 / 统计预测，自动采集 Tibo（@thsottiaux）Codex 重置预告并实时倒计时，过期自动撤下。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "什么是 Tibo 重置（Tibo Reset）？官方全局重置和储备重置卡（Banked Reset）有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tibo（@thsottiaux）是 OpenAI Codex 核心负责人，常在节假日、重大模型发版或故障补偿时宣布全局重置（Automatic/Global Reset），会立即把符合条件账号的 5h 与周限额恢复满额，无法攒着以后用。储备重置卡（Banked Reset）则需用户在桌面端 Settings > Usage & billing、网页端 Usage settings 或 Codex CLI 输入 /usage 手动兑换，通常要求剩余额度低于 80%（推荐赠卡常在 30 天内过期）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "本页的「官方确认」「社区实测」「统计预测」三种标签如何区分？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "官方确认指带有 @thsottiaux 或 @OpenAI 公开原帖链接的明确公告或定档时间；社区实测指多位用户观测到周额度清零或高概率发言信号但尚未获官方正式定档；统计预测仅基于历史重置间隔估算，不构成任何官方承诺。所有已过期的定时预告或观察信号均会自动撤下置顶。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Tibo 预告的美西时间（PST/PDT）怎么换算成北京时间？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "美西冬令时 PST 为 UTC-8，与北京时间（UTC+8）相差 16 小时，例如 PST 下午 4 点（16:00）对应次日北京时间上午 8 点（08:00）；美西夏令时 PDT 为 UTC-7，相差 15 小时。本页所有倒计时与时间均已自动换算为北京时间。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="#tibo-timeline">历史时间线 ↓</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">工具总览</a>
+        <a class="active" href="./">🚨 Tibo 重置</a>
+        <a href="../codex-recharge/">💰 点数与充值比价</a>
+        <a href="../quota-checker/">⏱️ 5h/周额度查询</a>
+        <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge ok">✅ 官方确认（Official）</span>
+        <span class="badge purple">👁 社区实测（Observed）</span>
+        <span class="badge">📊 统计预测（Forecast · 非承诺）</span>
+        <span class="badge warn">过期自动撤下</span>
+      </div>
+      <h1>Tibo（<code>@thsottiaux</code>）Codex 官方重置实时查询与倒计时</h1>
+      <p class="muted">汇总 OpenAI Codex 官方全局重置、提前预告北京时间换算、社区未官宣重置观测与 OpenAI 服务波动信号；定时预告超过落地窗口 2 小时未确认或观察期到期后，页面将自动撤下置顶。</p>
+    </section>
+
+    <section class="panel amber" aria-label="Tibo 重置实时看板">
+      <div class="live-toolbar">
+        <div class="live-status">
+          <span id="tibo-sync-dot" class="dot"></span>
+          <span id="tibo-sync-text">正在双通道同步（仓库快照 + 实时状态源）…</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="refresh-tibo-btn" class="btn sm">🔄 实时刷新 Tibo 公告</button>
+          <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/actions/workflows/sync-tibo-resets.yml" target="_blank" rel="noopener noreferrer">⚙️ 采集记录</a>
+        </div>
+      </div>
+
+      <!-- Pre-rendered SSR snapshot refreshed by scripts/sync_tibo_resets.py on real changes; hydrated live by JS -->
+      <div id="tibo-upcoming-banner" class="tibo-banner">
+<!-- TIBO_SSR_START -->
+<div class="ssr-snapshot" data-ssr-updated="2026-12-26T12:57:54Z">
+  <div class="tibo-banner-top"><span class="badge warn">官方确认</span><span class="muted" style="font-size:0.78rem;">静态快照更新：12-26 20:57（北京时间）</span></div>
+  <h3>Tibo（@thsottiaux）官方预告下一轮 Codex 全局额度重置：最迟 2026-12-27 08:00（北京时间）落地</h3>
+  <p class="muted" style="margin:0;font-size:0.88rem;">已采集到 @thsottiaux 公开原帖定档窗口（最迟 2026-12-27 08:00（北京时间））。建议重置落地前先放心用完当前 5h/周剩余配额，不必急着加购点数；窗口到期后 2 小时若未确认将自动撤下本置顶。</p>
+  <p class="tibo-quote"><strong>@thsottiaux 原文：</strong>“Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.” <a href="https://x.com/thsottiaux/status/2136595292728484104" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a></p>
+  <ul class="ssr-recent-list" style="margin:10px 0 0;padding-left:18px;font-size:0.84rem;color:#c9d1d9;">
+    <li><code>2026-12-26</code> [官方确认 · 全局重置] <strong>12月26日 圣诞假期 Codex 全局重置落地（并预告二次重置）</strong> — <a href="https://x.com/thsottiaux/status/2136595292728484104" target="_blank" rel="noopener noreferrer">@thsottiaux</a></li>
+    <li><code>2026-12-20</code> [官方确认 · 全局重置] <strong>12月20日 周末 Codex 全局额度重置（回满 100%）</strong> — <a href="https://x.com/thsottiaux/status/2134413765903069224" target="_blank" rel="noopener noreferrer">@thsottiaux</a></li>
+    <li><code>2026-12-15</code> [社区实测 · 未官宣重置] <strong>12月15日 社区实测未官宣 Codex 额度重置</strong> — <a href="https://gpt-resets.com/resets/2026-12-14" target="_blank" rel="noopener noreferrer">社区实测 · GPT Resets</a></li>
+    <li><code>2026-12-13</code> [官方确认 · 倍率 / 规则调整] <strong>12月13日 官方确认 GPT-6.3 Astra 付费档位 3x 额度倍率为永久生效</strong> — <a href="https://x.com/thsottiaux/status/2131981965352116608" target="_blank" rel="noopener noreferrer">@thsottiaux</a></li>
+    <li><code>2026-12-12</code> [官方确认 · 全局重置] <strong>12月12日 GPT-6.3 Astra 发布日 Codex 全局额度重置</strong> — <a href="https://x.com/thsottiaux/status/2131602423676641488" target="_blank" rel="noopener noreferrer">@thsottiaux</a></li>
+  </ul>
+</div>
+<!-- TIBO_SSR_END -->
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi">
+          <div class="k-label">✅ 距最近一次官方确认重置</div>
+          <div id="tibo-kpi-since" class="k-val">计算中…</div>
+          <div id="tibo-kpi-since-sub" class="k-sub">按最新官方原帖时间计算</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">🩺 OpenAI 官方服务状态（实时探测）</div>
+          <div id="tibo-kpi-oai" class="k-val">探测中…</div>
+          <div id="tibo-kpi-oai-sub" class="k-sub">直连 status.openai.com · 仅作故障参考</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">📊 历史均隔与模型估算（非官方承诺）</div>
+          <div id="tibo-kpi-cadence" class="k-val">约 5.6 天</div>
+          <div id="tibo-kpi-window" class="k-sub">第三方统计估算仅供参考</div>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="tibo-filters">
+        <button type="button" class="pill active" data-tibo="all" id="tibo-pill-all">全部记录</button>
+        <button type="button" class="pill" data-tibo="global">✅ 官方全局重置</button>
+        <button type="button" class="pill" data-tibo="banked">🎫 储备重置卡</button>
+        <button type="button" class="pill" data-tibo="unannounced">👁 社区未官宣</button>
+        <button type="button" class="pill" data-tibo="multiplier">📈 倍率 / 规则</button>
+      </div>
+
+      <div id="tibo-timeline" class="tibo-timeline"></div>
+
+      <div id="tibo-news-wrap" class="card" style="display:none;margin-top:14px;">
+        <strong>📰 中文科技资讯自动抓取（外部媒体报道，非官方原帖）：</strong>
+        <ul id="tibo-news-list" class="tibo-news-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">一、信息分级说明（避免把猜测当官宣）</h2>
+      <ul>
+        <li><span class="badge ok">✅ 官方确认</span> 仅标注带有 <code>@thsottiaux</code> 或 <code>@OpenAI</code> X 原帖链接的正式公告或明确落地窗口；超过落地时间 2 小时未确认自动撤下置顶。</li>
+        <li><span class="badge purple">👁 社区实测 / 信号</span> 包含用户实测的未官宣重置与核心账号暗示发言（尚未给出明确小时），带有明确过期时间，到期自动撤下。</li>
+        <li><span class="badge">📊 统计预测</span> 由第三方基于历史重置间隔计算的模型估算，仅用于参考历史频率，<strong>绝不代表 OpenAI 官方承诺</strong>。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">二、先查免费「储备重置卡（Banked Reset）」再决定是否买点数</h2>
+      <ul>
+        <li><strong>查领路径</strong>：桌面端 <code>Settings → Usage &amp; billing</code>、网页端 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">Usage settings</a>，或在 Codex CLI 输入 <code>/usage</code> 选择 <code>Redeem reset</code>（移动端 App 通常不支持）。</li>
+        <li><strong>兑换门槛</strong>：手动兑换通常要求对应额度剩余 <strong>&lt; 80%</strong>（到期前 48 小时内 &lt; 100%）；桌面端可启用 <code>Allow your assistant to use resets</code> 在额度 ≤ 10% 时自动核销。</li>
+        <li><strong>周期影响</strong>：推荐活动发放的储备卡常见 30 天过期；完整重置会顺延原本的每周刷新周期，全局重置则立即生效无法留存。</li>
+      </ul>
+      <div class="btns">
+        <a class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">🐦 直达 Tibo（@thsottiaux）X 主页</a>
+        <a class="btn sm" href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">📊 打开 ChatGPT Usage</a>
+        <a class="btn sm" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">🩺 OpenAI Status</a>
+        <a class="btn sm star" id="tibo-submit-btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new" target="_blank" rel="noopener noreferrer">📢 Issue 爆料 / 同步新预告</a>
+      </div>
+    </section>
+
+    <section class="callout blue">
+      <strong>🧭 下一步怎么选？按你的项目紧迫度决定：</strong>
+      <div class="btns" style="margin-top:10px;">
+        <a class="btn accent sm" href="../quota-checker/">⏱️ 不着急：先查自己 5h/周额度还要等多久恢复（免费）</a>
+        <a class="btn primary sm" href="../codex-recharge/">💰 赶工等不及：去全 6 档点数比价器算最省钱组合</a>
+        <a class="btn sm" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=tibo-page-guide">📖 看 Codex 充值完整图文教程（AI 福利站）</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Data from <a href="https://gpt-resets.com/" target="_blank" rel="noopener noreferrer">GPT Resets</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · OpenAI Status API · Google News ZH</span>
+      <span><a href="../">← 返回 Codex 中文工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var currentDoc = H.FALLBACK_TIBO;
+      var activeFilter = "all";
+
+      function tierBadgeHtml(tier, label) {
+        if (tier === "official") return '<span class="badge ok">✅ ' + H.escHtml(label || "官方确认") + '</span>';
+        if (tier === "observed") return '<span class="badge purple">👁 ' + H.escHtml(label || "社区实测") + '</span>';
+        return '<span class="badge">📊 ' + H.escHtml(label || "统计预测") + '</span>';
+      }
+
+      function renderAll(doc, srcMode) {
+        currentDoc = doc || H.FALLBACK_TIBO;
+        var up = currentDoc.upcoming || H.FALLBACK_TIBO.upcoming;
+        var st = currentDoc.stats || {};
+        var fc = currentDoc.forecast || {};
+        var evs = Array.isArray(currentDoc.events) ? currentDoc.events : [];
+
+        var syncDot = document.getElementById("tibo-sync-dot");
+        var syncTxt = document.getElementById("tibo-sync-text");
+        if (syncDot) syncDot.className = "dot " + (srcMode === "live" || srcMode === "repo" ? "live" : "fallback");
+        if (syncTxt) {
+          var tm = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+          syncTxt.textContent = srcMode === "live"
+            ? ("实时直连校对成功（" + tm + " · " + (up.pinned ? "当前有未过期置顶提示" : "当前处于常规观察期") + "）")
+            : (srcMode === "repo" ? ("已加载仓库最新同步快照（" + H.fmtCstIso(currentDoc.updatedAt, true) + "）") : "离线模式：点击上方按钮可重新拉取");
+        }
+
+        var banner = document.getElementById("tibo-upcoming-banner");
+        if (banner) {
+          var tone = up.pinTone || (up.pinned ? "urgent" : "calm");
+          banner.className = "tibo-banner" + (tone !== "calm" ? (" tone-" + tone) : "");
+          var cdHtml = (up.pinned && up.startsAt) ? ' <span id="tibo-banner-countdown" class="badge ok">⏱️ 倒计时计算中…</span>' : "";
+          var expHtml = (up.pinned && up.expiresAt) ? ('<span class="muted" style="font-size:0.76rem;">自动撤下：' + H.escHtml(H.fmtCstIso(up.expiresAt, true)) + '</span>') : "";
+          var quoteHtml = up.quote
+            ? '<div class="tibo-quote"><strong>' + H.escHtml(up.author || "@thsottiaux") + ' 原文：</strong>“' + H.escHtml(up.quote) + '” <a href="' + H.escHtml(up.sourceUrl || "https://x.com/thsottiaux") + '" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a></div>'
+            : "";
+          var secHtml = "";
+          if (up.secondarySignal && up.status !== "watch") {
+            var ss = up.secondarySignal;
+            var hints = Array.isArray(ss.hints) && ss.hints.length
+              ? '<ul>' + ss.hints.map(function (h) {
+                  return '<li><span class="muted">[' + H.escHtml(h.observedAtCst || "近期") + ']</span> <code>' + H.escHtml(h.author) + '</code>：“' + H.escHtml(h.text) + '” <a href="' + H.escHtml(h.url) + '" target="_blank" rel="noopener noreferrer">原帖 ↗</a></li>';
+                }).join("") + '</ul>'
+              : "";
+            secHtml = '<div class="tibo-signal-sub"><strong>👁 叠加社区监测信号（' + H.escHtml(ss.levelLabel) + ' · 非官方定档，到期 ' + H.escHtml(ss.expiresAtCst || "近期") + ' 自动撤下）：</strong>' + hints + '</div>';
+          }
+          banner.innerHTML =
+            '<div class="tibo-banner-top">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + tierBadgeHtml(up.sourceTier, up.sourceTierLabel) + cdHtml + '</div>' +
+              '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' + expHtml + '<span class="muted" style="font-size:0.76rem;">巡检：' + H.escHtml(H.fmtCstIso(currentDoc.checkedAt || currentDoc.updatedAt, true)) + '</span></div>' +
+            '</div>' +
+            '<h3>' + H.escHtml(up.title) + '</h3>' +
+            '<p class="muted" style="margin:0;font-size:0.88rem;">' + H.escHtml(up.detail) + '</p>' +
+            quoteHtml + secHtml;
+        }
+
+        var sinceEl = document.getElementById("tibo-kpi-since");
+        var sinceSub = document.getElementById("tibo-kpi-since-sub");
+        if (sinceEl && st.lastGlobalResetDate) {
+          var hrs = Math.max(0, Math.floor((Date.now() - new Date(st.lastGlobalResetDate).getTime()) / 3600000));
+          var d = Math.floor(hrs / 24);
+          sinceEl.textContent = d > 0 ? ("已过 " + d + " 天 " + (hrs % 24) + " 小时") : ("已过 " + hrs + " 小时");
+          if (sinceSub) sinceSub.textContent = "上次确认：" + H.fmtCstIso(st.lastGlobalResetDate, true) + (st.totalRecorded ? (" · 累计 " + st.totalRecorded + " 次") : "");
+        }
+        var cadEl = document.getElementById("tibo-kpi-cadence");
+        var winEl = document.getElementById("tibo-kpi-window");
+        if (cadEl && st.avgIntervalDays) cadEl.textContent = st.avgIntervalDays;
+        if (winEl) {
+          winEl.textContent = (fc && fc.probabilityPct !== null && fc.probabilityPct !== undefined)
+            ? ("模型估算未来 " + (fc.days || 7) + " 天概率约 " + fc.probabilityPct + "%（非官方承诺）")
+            : "第三方历史间隔统计，仅供参考";
+        }
+        var subBtn = document.getElementById("tibo-submit-btn");
+        if (subBtn && currentDoc.officialSources && currentDoc.officialSources.submitIssue) {
+          subBtn.href = currentDoc.officialSources.submitIssue;
+        }
+        var pillAll = document.getElementById("tibo-pill-all");
+        if (pillAll) pillAll.textContent = "全部记录 (" + evs.length + ")";
+
+        var listEl = document.getElementById("tibo-timeline");
+        if (listEl) {
+          var filtered = evs.filter(function (e) { return activeFilter === "all" || e.type === activeFilter; });
+          listEl.innerHTML = filtered.length ? filtered.map(function (e) {
+            var orig = e.originalText ? '<div class="tibo-orig">“' + H.escHtml(e.originalText) + '”</div>' : "";
+            var perm = (e.permalink && e.permalink !== e.sourceUrl) ? ' ｜ <a href="' + H.escHtml(e.permalink) + '" target="_blank" rel="noopener noreferrer">GPT Resets 档案</a>' : "";
+            return '<div class="tibo-item">' +
+              '<div><div class="tibo-date">' + H.escHtml(e.date) + '</div><span class="tibo-tag ' + H.escHtml(e.type || "global") + '">' + H.escHtml(e.typeLabel) + '</span></div>' +
+              '<div>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + tierBadgeHtml(e.sourceTier, e.sourceTierLabel) + '<strong style="color:#f0f6fc;font-size:0.93rem;">' + H.escHtml(e.title) + '</strong></div>' +
+                '<div class="muted" style="font-size:0.79rem;margin:3px 0 4px;">' + (e.announcedAtCst ? H.escHtml(e.announcedAtCst) + ' ｜ ' : '') + '覆盖：' + H.escHtml(e.scope) + ' ｜ 信源：<a href="' + H.escHtml(e.sourceUrl || "https://x.com/thsottiaux") + '" target="_blank" rel="noopener noreferrer">' + H.escHtml(e.sourceLabel || "官方") + '</a>' + perm + '</div>' +
+                '<div style="font-size:0.86rem;color:#c9d1d9;">' + H.escHtml(e.summary) + '</div>' +
+                orig +
+              '</div>' +
+            '</div>';
+          }).join("") : '<div class="muted" style="padding:10px 4px;">该分类下暂无记录，可切换「全部记录」查看。</div>';
+        }
+
+        var nw = document.getElementById("tibo-news-wrap");
+        var nl = document.getElementById("tibo-news-list");
+        if (nw && nl) {
+          var news = Array.isArray(currentDoc.news) ? currentDoc.news : [];
+          if (news.length) {
+            nw.style.display = "block";
+            nl.innerHTML = news.map(function (n) {
+              return '<li><a href="' + H.escHtml(n.url) + '" target="_blank" rel="noopener noreferrer">' + H.escHtml(n.title) + '</a><span class="muted" style="font-size:0.78rem;white-space:nowrap;">' + H.escHtml(n.source) + (n.date ? " · " + H.escHtml(n.date) : "") + '</span></li>';
+            }).join("");
+          } else {
+            nw.style.display = "none";
+          }
+        }
+      }
+
+      function fetchOpenAIStatus() {
+        var oaiEl = document.getElementById("tibo-kpi-oai");
+        var oaiSub = document.getElementById("tibo-kpi-oai-sub");
+        if (!oaiEl || typeof fetch !== "function") return;
+        fetch(H.OPENAI_STATUS_URL)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.status) throw new Error("bad");
+            if ((d.status.indicator || "none") === "none") {
+              oaiEl.textContent = "🟢 全部正常";
+              oaiEl.style.color = "#56d364";
+              if (oaiSub) oaiSub.textContent = "status.openai.com 实测无故障";
+            } else {
+              oaiEl.textContent = "🟠 服务波动 (" + d.status.indicator + ")";
+              oaiEl.style.color = "#f2cc60";
+              if (oaiSub) oaiSub.textContent = d.status.description || "存在异常";
+            }
+          })
+          .catch(function () {
+            oaiEl.textContent = "点击直查状态页";
+            if (oaiSub) oaiSub.textContent = "当前网络暂未直连 status.openai.com";
+          });
+      }
+
+      var tiboCtrl = H.initGlobalTibo({
+        rootPrefix: "../",
+        onData: function (doc, srcMode) {
+          renderAll(doc, srcMode);
+          tiboCtrl.tick();
+        }
+      });
+
+      var refBtn = document.getElementById("refresh-tibo-btn");
+      if (refBtn) {
+        refBtn.addEventListener("click", function () {
+          tiboCtrl.refresh(true);
+          fetchOpenAIStatus();
+        });
+      }
+      var fEl = document.getElementById("tibo-filters");
+      if (fEl) {
+        fEl.querySelectorAll(".pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            fEl.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            activeFilter = btn.getAttribute("data-tibo") || "all";
+            renderAll(currentDoc, tiboCtrl.getState().source);
+          });
+        });
+      }
+      fetchOpenAIStatus();
+    })();
+  </script>
+</body>
+</html>
