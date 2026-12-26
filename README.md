@@ -7,11 +7,12 @@
 
 面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）+ Tibo（`@thsottiaux`）官方重置活动汇总** 一站式工具仓（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **🔥 Tibo 官方全局重置与提前预告汇总（含储备重置卡 Banked Reset 规则与 OpenAI 实时状态探测）**、**📡 Codex 实时充值比价与现货查询**、**⏱️ 本地零上传 5h/周额度重置倒计时**、**🧮 96 种套餐计算器（含 WildCard 迁移）** 与 **4 项零密钥自检脚本**。
 
-> **🚀 在线免费中文 Codex 工具站（GitHub Pages 纯静态 · 4 个独立工具页）**
-> - **⚡ [工具站总览 (`/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/)**：汇总 Tibo 重置实时状态、每百点最低单价与个人倒计时入口。
-> - **🚨 [Tibo（`@thsottiaux`）官方重置追踪 (`/tibo-reset/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/)**：严格区分「官方确认 / 社区实测 / 统计预测」，定时预告与观察信号过期自动撤下，含静态 SSR 预渲染快照与储备重置卡规则（Data from [GPT Resets](https://gpt-resets.com/) · CC BY 4.0）。
-> - **💰 [全 6 档 Codex 点数比价 & 最低组合计算器 (`/codex-recharge/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/)**：每 60 秒真实自动刷新全部 6 档点数（250 / 500 / 1,000 / 2,500 / 5,000 / 25,000）与 23 款规格，自动计算每百点单价、按所需点数/预算给出最低成本组合（排除售罄、识别单价倒挂），数据超过 15 分钟或离线自动取消绿色现货标。
-> - **⏱️ [个人 5h / 7 天周额度重置查询 (`/quota-checker/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/)**：严格本地零上传，支持拖入 `~/.codex/sessions/*.jsonl`；配合 `v1.4.0` 自检脚本通过不随 HTTP 请求发往服务器的 URL `#hash` 片段一键带入倒计时并在加载后自动擦除地址栏（Credits 余额默认不写入网址）。
+> **🚀 在线免费中文 Codex 工具站（GitHub Pages 纯静态 · 8 个独立工具页）**
+> - **⚡ [工具站总览 (`/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/)**：汇总 Tibo 重置实时状态、每百点最低单价与 8 大工具入口。
+> - **🚨 [Tibo（`@thsottiaux`）官方重置追踪 (`/tibo-reset/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/)**：区分「官方确认 / 社区实测 / 统计预测」，定时预告过期自动撤下，含静态 SSR 预渲染快照（Data from [GPT Resets](https://gpt-resets.com/) · CC BY 4.0）。
+> - **💰 [全 6 档 Codex 点数比价 & 最低组合计算器 (`/codex-recharge/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/)**：每 60 秒真实自动刷新 250–25,000 全 6 档点数与 23 款规格，自动排除售罄、识别单价倒挂，数据超过 15 分钟自动取消绿色现货标。
+> - **⏱️ [个人 5h / 7 天周额度重置查询 (`/quota-checker/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/)**：严格本地零上传，配合 `v1.4.0` 自检脚本通过 RFC 3986 URL `#hash` 片段一键带入并加载后立即擦除地址栏。
+> - **🧮 [点数消耗估算 & 历史价格 (`/credits-calculator/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/credits-calculator/)** ｜ **⚖️ [Plus vs Pro 盈亏对比 (`/plus-vs-pro/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/)** ｜ **📊 [API 费用计算 (`/api-cost/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/)** ｜ **🛠️ [报错交互排障树 (`/troubleshooting/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/troubleshooting/)**。
 
 > **60 秒速查（2026 codex怎么充值 / GPT 怎么充值？）**
 > 1. **日常写代码 + 聊天最稳路线**：开通 **ChatGPT Plus（官方 $20/月）** 后直接用账号登录 Codex；有苹果设备可走「独立美区 Apple ID + 免税州 + 正规苹果礼品卡内购」，无海外卡可核对免密码本人账号直充（2026-12-26 核验参考 **¥119/月起**），完整图解见 [Codex 怎么充值（2026 完整教程）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-codex-recharge) 与 [GPT 怎么充值（2026 国内 ChatGPT Plus 避坑）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-gpt-recharge)。
@@ -106,6 +107,7 @@ Get-ChildItem Env:OPENAI*
 - **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
 
 ## 7. 更新日志（Changelog）
+- **2026-12-26 (`v2.1.0` · P1 全套上线)**：完成 **8 页完整版中文 Codex 免费工具站**，新增 `/credits-calculator/`（月度点数消耗估算 + GitHub Actions 自动记录的真实历史价格 `docs/price-history.json`）、`/plus-vs-pro/`（Plus 与 Pro 5x/20x/50x 盈亏平衡滑块）、`/api-cost/`（Token + Prompt Caching 费用计算与短期包对比）与 `/troubleshooting/`（7 大高频报错 Win/macOS 交互排障树）；同步升级 4 个关联 GitHub 仓库 README 入口与福利站 `/admin` 跨站原始来源全链路报表。
 - **2026-12-26 (`v2.0.0` / 脚本 `v1.4.0`)**：**升级为 4 页独立中文 Codex 免费工具站 + 全部 5 项 P0 底层修复落地**：
   1. **拆分为 4 个独立专页**：`/`（工具总览）、`/tibo-reset/`（带静态 SSR 预渲染、官方/实测/预测三层分级与过期自动撤下）、`/codex-recharge/`（全 6 档点数每百点单价 + 动态规划最低组合/预算计算器 + 「等待免费恢复」选项）、`/quota-checker/`（严格纯本地 5h/7d 倒计时）；
   2. **真正每 60 秒自动刷新 + 数据过期去绿标**：前端真实 60s 定时拉取（切后台暂停），离线或超过 15 分钟自动取消绿色现货标；

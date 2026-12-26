@@ -7,6 +7,7 @@
   <meta name="description" content="开源免费的中文 OpenAI Codex 开发者工具站：集中提供 Tibo（@thsottiaux）官方重置公告与倒计时、全 6 档 Codex 点数每百点成本与预算比价器（60 秒实时刷新）、纯本地零上传 5h/周额度重置倒计时，以及跨平台 CLI 计费冲突自检脚本。" />
   <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta name="google-site-verification" content="hOCCtfC61TO5VPSQPg907RSy1fXe-EvYHiRVVZYmyj8" />
+  <meta name="google-site-verification" content="jqeBCrjmD6beXM_lsq47C4Pxbmkb3rMDfcqqQ6mHxT4" />
   <meta name="msvalidate.01" content="BBFC5F64AD0F10B9F4C3778DE338BCAA" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Codex 额度与费用查询工具（2026 中文免费工具站）" />
@@ -46,11 +47,14 @@
     <div class="site-nav-inner">
       <a class="brand" href="./">⚡ Codex 中文工具站</a>
       <div class="nav-links">
-        <a class="active" href="./">工具总览</a>
-        <a href="./tibo-reset/">🚨 Tibo 重置</a>
-        <a href="./codex-recharge/">💰 点数与充值比价</a>
-        <a href="./quota-checker/">⏱️ 5h/周额度查询</a>
-        <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ GitHub</a>
+        <a class="active" href="./">总览</a>
+        <a href="./tibo-reset/">Tibo 重置</a>
+        <a href="./codex-recharge/">全规格比价</a>
+        <a href="./quota-checker/">5h/周查询</a>
+        <a href="./credits-calculator/">点数计算</a>
+        <a href="./plus-vs-pro/">Plus vs Pro</a>
+        <a href="./api-cost/">API 费用</a>
+        <a href="./troubleshooting/">报错排障</a>
       </div>
     </div>
   </nav>
@@ -58,7 +62,7 @@
   <main class="wrap">
     <section class="hero">
       <div class="badges">
-        <span class="badge hot">免费纯静态工具站 · v2.0</span>
+        <span class="badge hot">免费纯静态工具站 · 8 页完整版 v2.1</span>
         <span class="badge ok">60 秒实时价格刷新</span>
         <span class="badge warn">Tibo 重置自动追踪</span>
         <span class="badge">严格本地零上传</span>
@@ -140,8 +144,55 @@
       </article>
     </section>
 
+    <h2>二、进阶决策与排障工具（已上线）</h2>
+    <section class="grid-2" aria-label="进阶决策与排障工具">
+      <article class="tool-card">
+        <div>
+          <span class="badge ok">消耗估算 · 真实价格历史</span>
+          <h3>🧮 Codex 点数消耗估算 &amp; 价格历史</h3>
+          <p>按每月冲刺任务量与复杂度估算所需 Credits 点数，自动算出最低购买组合，并查看 GitHub Actions 每日采集的真实公开价格与库存历史记录。</p>
+        </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn primary sm" href="./credits-calculator/">进入点数计算与历史页 →</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge hot">盈亏平衡滑块 · 全档位矩阵</span>
+          <h3>⚖️ Codex Plus vs Pro 5x / 20x / 50x 对比</h3>
+          <p>对比 5 小时滚动窗口限制、高倍率配额与实时直充参考价，拖动月补点数滑块即时算出什么时候直接升级 Pro 比 Plus+加点更省钱。</p>
+        </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn accent sm" href="./plus-vs-pro/">进入 Plus vs Pro 对比页 →</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge warn">Token + Prompt Caching 测算</span>
+          <h3>📊 Codex API 费用计算器</h3>
+          <p>按每日调用次数、输入/输出 Token 与缓存命中率测算 OpenAI 官方按量 API 月费，并自动对比 MiraiAPI / ZxAPI 10M–100M 短期包与 Plus 月费。</p>
+        </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn sm" href="./api-cost/">进入 API 费用计算器 →</a>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge">7 大报错 · Win/macOS 一键复制</span>
+          <h3>🛠️ Codex 常见报错交互式排障树</h3>
+          <p>覆盖 <code>insufficient_quota</code>、<code>429</code>、<code>add-phone</code>、<code>localhost:1455</code>、<code>403</code>、Stripe 拒付冷却与 WildCard 停服迁移，按系统输出精准修复命令。</p>
+        </div>
+        <div class="btns" style="margin-top:4px;">
+          <a class="btn sm" href="./troubleshooting/">进入交互式排障树 →</a>
+        </div>
+      </article>
+    </section>
+
     <section class="card">
-      <h2 style="margin-top:0;">二、分工导航：看教程、用工具、查商品各司其职</h2>
+      <h2 style="margin-top:0;">三、分工导航：看教程、用工具、查商品各司其职</h2>
       <div class="grid-3">
         <div class="kpi">
           <div class="k-label">1. 免费工具（本站）</div>
@@ -162,16 +213,16 @@
     </section>
 
     <section class="card">
-      <h2 style="margin-top:0;">三、规划中的下一阶段工具（P1）</h2>
-      <p class="muted" style="margin-top:0;">本站将作为长期维护的中文 Codex 开源工具站持续扩充，下一批将按需上线：<code>/credits-calculator/</code>（高阶周期消耗模型）、<code>/plus-vs-pro/</code>（Plus / Pro 5x / 20x / 50x 配额成本对照）、<code>/api-cost/</code>（Token 用量与 API 成本估算）及 <code>/troubleshooting/</code>（403 / 429 / insufficient_quota 交互式排障树）。</p>
+      <h2 style="margin-top:0;">四、开源协作与反馈</h2>
+      <p class="muted" style="margin-top:0;">全部 8 个工具页面与跨平台自检脚本均采用 MIT 协议开源托管在 GitHub；如发现报价字段异常、新的官方重置公告或希望新增排障规则，欢迎点 Star 收藏或提 Issue 一起维护。</p>
       <div class="btns" style="margin-top:8px;">
-        <a class="btn star sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ 点 Star 跟踪后续工具更新</a>
+        <a class="btn star sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh" target="_blank" rel="noopener noreferrer">⭐ 点 Star 收藏工具站源码</a>
         <a class="btn sm" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new" target="_blank" rel="noopener noreferrer">提交需求 / 反馈 Bug</a>
       </div>
     </section>
 
     <footer>
-      <span>MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v2.0.0</span>
+      <span>MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v2.1.0</span>
       <span>Tibo reset data: Data from <a href="https://gpt-resets.com/" target="_blank" rel="noopener noreferrer">GPT Resets</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</span>
     </footer>
   </main>

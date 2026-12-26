@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex API 费用计算器｜按量 Token、缓存命中与短期包成本对比</title>
+  <meta name="description" content="免费 Codex API Token 成本估算器：按每日请求数、输入/输出 Token 与 Prompt Caching 缓存命中率测算 OpenAI 官方按量 API 月费，并自动对比 MiraiAPI / ZxAPI 10M/50M/100M 短期包与 ChatGPT Plus 订阅费用。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex API 费用计算器｜按量 Token、缓存命中与短期包成本对比" />
+  <meta property="og:description" content="输入 Token 用量与缓存命中率，秒算官方 API 按量费用 vs 短期 API 包 vs ChatGPT Plus 月费。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Codex 用 API Key 按量付费和用 ChatGPT Plus 登录哪个更省钱？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "如果每天高频多轮对话、单次携带大上下文，API 按量费用很容易超过 $20/月，此时 ChatGPT Plus 订阅更划算；如果只是每月偶尔跑几次脚本、CI 自动化，或想跳过客户端手机验证，则 API 预付费或短期 10M/50M 包更经济。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何大幅降低 Codex CLI 的 API Token 账单？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "核心是提高 Prompt Caching 缓存命中率（固定项目上下文前缀、避免频繁清空会话）、用 /compact 压缩过长对话历史，并在 OpenAI Platform Billing 页面关闭 Auto-recharge 同时设置月度硬上限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "短期 Codex API 包（MiraiAPI / ZxAPI）和官方 API 预付费怎么选？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "持有境外实体信用卡且需要长期低频调用时，直接给 platform.openai.com 充 $5 起官方预付费更灵活；没有外卡、需要在 1–3 天内集中冲刺大流量代码任务时，可对比 10M/50M/100M 短期体验包的实时价格与有效期。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">总览</a>
+        <a href="../tibo-reset/">Tibo 重置</a>
+        <a href="../codex-recharge/">全规格比价</a>
+        <a href="../quota-checker/">5h/周查询</a>
+        <a href="../credits-calculator/">点数计算</a>
+        <a href="../plus-vs-pro/">Plus vs Pro</a>
+        <a class="active" href="./">API 费用</a>
+        <a href="../troubleshooting/">报错排障</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge hot">Token + Prompt Caching 测算</span>
+        <span class="badge ok">联动 6 款短期 API 包实时价</span>
+        <span class="badge warn">支持自定义单价与汇率</span>
+      </div>
+      <h1>Codex API 费用计算器（按量 Token vs 短期包 vs Plus）</h1>
+      <p class="muted">估算通过 <code>OPENAI_API_KEY</code> 运行 Codex CLI / 自动化脚本的真实 Token 账单，并与 ChatGPT Plus 订阅及 MiraiAPI / ZxAPI 10M–100M 短期包实时对照，帮你避免“轻度却包月”或“重度走 API 烧穿余额”。</p>
+    </section>
+
+    <section class="panel" aria-label="Codex API Token 费用测算">
+      <div class="panel-head">
+        <h2>一、输入你的 API 调用量与单价参数</h2>
+        <span class="muted">模型单价可按 <a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">OpenAI 官方定价页</a> 随时微调</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:12px;">
+        <div class="kpi">
+          <label for="api-reqs" class="k-label">每日平均调用轮次</label>
+          <input id="api-reqs" class="input-num" type="number" min="1" max="2000" value="30" style="width:100%;margin-top:6px;" />
+          <div class="k-sub">每轮 Agent 工具调用通常算 1 次请求</div>
+        </div>
+        <div class="kpi">
+          <label for="api-days" class="k-label">每月使用天数</label>
+          <input id="api-days" class="input-num" type="number" min="1" max="31" value="15" style="width:100%;margin-top:6px;" />
+          <div class="k-sub">短期冲刺可填 1–3 天</div>
+        </div>
+        <div class="kpi">
+          <label for="api-cache" class="k-label">Prompt Cache 缓存命中率</label>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <input id="api-cache" type="range" min="0" max="90" step="5" value="60" style="flex:1;" />
+            <strong id="lbl-cache" style="min-width:44px;text-align:right;">60%</strong>
+          </div>
+          <div class="k-sub">长会话连续改代码通常可达 50%–80%</div>
+        </div>
+        <div class="kpi">
+          <label for="api-in-tok" class="k-label">单次平均输入 Token（含上下文）</label>
+          <input id="api-in-tok" class="input-num" type="number" min="500" max="200000" step="500" value="12000" style="width:100%;margin-top:6px;" />
+          <div class="k-sub">大仓库多文件上下文常在 10k–40k</div>
+        </div>
+        <div class="kpi">
+          <label for="api-out-tok" class="k-label">单次平均输出 Token（含推理）</label>
+          <input id="api-out-tok" class="input-num" type="number" min="100" max="50000" step="100" value="1500" style="width:100%;margin-top:6px;" />
+          <div class="k-sub">输出与推理 Token 单价最高</div>
+        </div>
+        <div class="kpi">
+          <label for="api-preset" class="k-label">模型单价预设（$/1M Tokens）</label>
+          <select id="api-preset" class="input-num" style="width:100%;margin-top:6px;">
+            <option value="1.5,0.375,6">Codex Mini 轻量参考 ($1.5 / $0.375 / $6)</option>
+            <option value="2.5,0.625,10" selected>Codex 主力编程参考 ($2.5 / $0.625 / $10)</option>
+            <option value="5,1.25,20">旗舰深度推理参考 ($5 / $1.25 / $20)</option>
+          </select>
+          <div class="k-sub">格式：未命中输入 / 缓存命中 / 输出（汇率 7.25）</div>
+        </div>
+      </div>
+
+      <div id="api-calc-out" class="card" style="margin:0;background:#0d1117;"></div>
+    </section>
+
+    <section class="panel emerald" aria-label="实时 Codex API 短期包列表">
+      <div class="panel-head">
+        <h2>二、短期 Codex API 额度包实时价格（MiraiAPI / ZxAPI）</h2>
+        <span id="api-sync-badge" class="badge">同步中…</span>
+      </div>
+      <div id="api-packs-grid" class="grid-3"></div>
+      <p class="muted" style="margin:10px 0 0;font-size:0.81rem;">提示：短期包有固定有效期（1–3 天），适合短期集中跑脚本、免客户端 `add-phone` 验证或临时体验；长期日常高频写代码请对比 Plus 订阅。售价与库存以商品页为准。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">三、走 API 模式的 3 条防烧钱红线</h2>
+      <ul>
+        <li><strong>务必在 OpenAI 后台关闭 <code>Auto-recharge</code> 并设置 Monthly budget hard limit</strong>，防止 Agent 死循环一夜刷光信用卡额度。</li>
+        <li><strong>已开 Plus 的用户不要同时设置 <code>OPENAI_API_KEY</code></strong>，否则 Codex CLI 会绕过 Plus 订阅走 API 扣费或直接报 <code>insufficient_quota</code>（详见 <a href="../troubleshooting/">排障树</a>）。</li>
+        <li><strong>定期运行 <code>/compact</code> 压缩长会话上下文</strong>，可显著压低单次请求的 Input Token。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>数据来源：OpenAI API 定价估算 &amp; <a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=apicost-footer-shop">GoodShopit 公开商品页</a></span>
+      <span><a href="../">← 返回工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var priceState = null;
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      function renderApiCalc() {
+        var out = document.getElementById("api-calc-out");
+        if (!out) return;
+        var reqs = Math.max(1, Number(document.getElementById("api-reqs").value) || 30);
+        var days = Math.max(1, Number(document.getElementById("api-days").value) || 15);
+        var cachePct = Number(document.getElementById("api-cache").value) || 60;
+        var inTok = Math.max(100, Number(document.getElementById("api-in-tok").value) || 12000);
+        var outTok = Math.max(50, Number(document.getElementById("api-out-tok").value) || 1500);
+        var rates = String(document.getElementById("api-preset").value || "2.5,0.625,10").split(",").map(Number);
+        document.getElementById("lbl-cache").textContent = cachePct + "%";
+
+        var totalReqs = reqs * days;
+        var totalInM = (totalReqs * inTok) / 1e6;
+        var totalOutM = (totalReqs * outTok) / 1e6;
+        var totalAllM = totalInM + totalOutM;
+        var cachedM = totalInM * (cachePct / 100);
+        var uncachedM = totalInM - cachedM;
+
+        var usdCost = uncachedM * rates[0] + cachedM * rates[1] + totalOutM * rates[2];
+        var cnyCost = usdCost * 7.25;
+
+        var plusItem = priceState && priceState.items.find(function (x) { return x.key === "plus"; });
+        var plusPrice = plusItem ? Number(plusItem.price) : 119;
+        var api10Item = priceState && priceState.items.find(function (x) { return x.key === "api10m_mirai"; });
+        var api10Price = api10Item ? Number(api10Item.price) : 8.9;
+
+        var verdict = "";
+        if (days <= 3 && totalAllM <= 100) {
+          verdict = '<div class="callout"><strong>⚡ 短期冲刺建议：</strong>你的使用天数仅 ' + days + ' 天、总 Token 约 <strong>' + totalAllM.toFixed(1) + 'M</strong>，优先考虑短期 API 包（10M 起 ' + H.fmtYuan(api10Price) + '）或官方 $5 预付费，无需包月订阅。</div>';
+        } else if (cnyCost > plusPrice * 0.85) {
+          verdict = '<div class="callout amber"><strong>💡 订阅更省钱：</strong>按量 API 预估月费约 <strong>$' + usdCost.toFixed(2) + '（≈ ' + H.fmtYuan(cnyCost) + '）</strong>，已接近或超过 ChatGPT Plus 月费（直充参考 ' + H.fmtYuan(plusPrice) + ' / 官网 $20）。日常交互编码强烈建议改走 Plus 账号登录！</div>';
+        } else {
+          verdict = '<div class="callout blue"><strong>✅ 按量 API 更省钱：</strong>预估月费约 <strong>$' + usdCost.toFixed(2) + '（≈ ' + H.fmtYuan(cnyCost) + '）</strong>，显著低于 Plus 月费，适合直接在 OpenAI Platform 充 $5 起按量付费（记得关自动续费）。</div>';
+        }
+
+        out.innerHTML =
+          '<div class="grid-3">' +
+            '<div class="kpi"><div class="k-label">月度总 Token 消耗</div><div class="k-val">' + totalAllM.toFixed(2) + ' M</div><div class="k-sub">输入 ' + totalInM.toFixed(2) + 'M（缓存 ' + cachedM.toFixed(2) + 'M）+ 输出 ' + totalOutM.toFixed(2) + 'M</div></div>' +
+            '<div class="kpi"><div class="k-label">官方按量 API 预估费用</div><div class="k-val" style="color:var(--green-text);">$' + usdCost.toFixed(2) + '（≈ ' + H.fmtYuan(cnyCost) + '）</div><div class="k-sub">按 1 USD = 7.25 CNY 估算</div></div>' +
+            '<div class="kpi"><div class="k-label">对照 ChatGPT Plus 月费</div><div class="k-val">' + H.fmtYuan(plusPrice) + ' / $20</div><div class="k-sub">含网页端 + Codex 5h/周配额</div></div>' +
+          '</div>' +
+          verdict;
+      }
+
+      function renderApiPacks(st) {
+        var grid = document.getElementById("api-packs-grid");
+        if (!grid) return;
+        var packs = st.items.filter(function (x) { return x.group === "api"; });
+        grid.innerHTML = packs.map(function (it) {
+          var badge = !it.inStock ? '<span class="stock-pill out">🔴 暂售罄</span>' : (st.isFresh ? '<span class="stock-pill in">🟢 现货</span>' : '<span class="stock-pill stale">快照参考</span>');
+          return '<div class="sku-card' + (it.inStock ? "" : " oos") + '">' +
+            '<div><div class="sku-top"><div class="sku-name">' + H.escHtml(it.name) + '</div>' + badge + '</div>' +
+            '<div style="margin-top:8px;"><span class="sku-price">' + H.fmtYuan(it.price) + '</span></div>' +
+            '<p class="muted" style="margin:6px 0 0;font-size:0.8rem;">' + H.escHtml(it.note) + '</p></div>' +
+            '<a class="btn sm ' + (it.inStock ? "primary" : "") + '" href="' + H.utmLink(it.url, "apicost-" + it.key) + '">核对实时价与有效期 →</a>' +
+          '</div>';
+        }).join("");
+      }
+
+      var ctrl = H.createPriceController(function (st, tickOnly) {
+        priceState = st;
+        var b = document.getElementById("api-sync-badge");
+        if (b) b.textContent = st.isFresh ? ("60s 实时同步（" + st.nextRefreshIn + "s 后刷新）") : "离线/过期快照参考";
+        if (!tickOnly) {
+          renderApiCalc();
+          renderApiPacks(st);
+        }
+      });
+      ctrl.start();
+
+      ["api-reqs", "api-days", "api-cache", "api-in-tok", "api-out-tok", "api-preset"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", renderApiCalc);
+          el.addEventListener("change", renderApiCalc);
+        }
+      });
+      renderApiCalc();
+    })();
+  </script>
+</body>
+</html>

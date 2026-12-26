@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex Plus 和 Pro 区别｜2026 配额、5h 限制与盈亏平衡计算器</title>
+  <meta name="description" content="全面对比 OpenAI Codex ChatGPT Plus、Go 与 Pro 5x / 20x / 50x 的真实区别：5 小时滚动窗口差异、倍率档位与官方/直充实时价格对照，内置滑块测算「Plus + 按需加购点数」与「直接上 Pro」的月度盈亏平衡点。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex Plus 和 Pro 区别｜2026 配额、5h 限制与盈亏平衡计算器" />
+  <meta property="og:description" content="对比 Plus / Pro 5x / 20x / 50x 核心差异，互动滑块秒算什么时候从 Plus+补点升级到 Pro 更省钱。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Codex Plus 和 Pro 最核心的配额区别是什么？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ChatGPT Plus（$20/月）受 5 小时滚动窗口与每周配额双限制，适合每天编码 2–6 小时的日常开发者；Pro 档位（如 Pro 5x/20x/50x）按官方说明无 5 小时短窗口卡顿且拥有高倍率周配额与更快的并发响应，适合全天候多任务 Agent 重度开发。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "什么时候选「Plus + 按需加点」比直接买 Pro 更划算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "如果你只是偶尔 1–2 周项目冲刺触发限额、每月额外补量不超过约 2,000 点，使用 Plus 搭配按需加购 Codex 点数总开销远低于 Pro；一旦每月长期补量超过约 2,250 点，直接升级 Pro 5x 反而更省且体验更连贯。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pro 5x 常规直充、埃及区、智利区有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "三者均为本人账号月付直充，差异主要来自不同国家/地区的官方区域定价与账单通道，开通后的适用条件、续费与售后说明请以对应商品详情页标注为准。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">总览</a>
+        <a href="../tibo-reset/">Tibo 重置</a>
+        <a href="../codex-recharge/">全规格比价</a>
+        <a href="../quota-checker/">5h/周查询</a>
+        <a href="../credits-calculator/">点数计算</a>
+        <a class="active" href="./">Plus vs Pro</a>
+        <a href="../api-cost/">API 费用</a>
+        <a href="../troubleshooting/">报错排障</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge hot">Plus vs Pro 5x / 20x / 50x</span>
+        <span class="badge ok">联动 60 秒实时售价</span>
+        <span class="badge warn">盈亏平衡互动滑块</span>
+      </div>
+      <h1>Codex Plus 和 Pro 区别（2026 配额与盈亏平衡对比工具）</h1>
+      <p class="muted">先看清 <strong>Plus</strong> 与各档 <strong>Pro</strong> 在 5 小时限额、周配额倍率与实际月费上的核心差异，再用下方滑块输入你每月的额外补点需求，直接算出继续用 Plus+补点 还是升级 Pro 更省钱。</p>
+    </section>
+
+    <!-- Break-even Interactive Slider -->
+    <section class="panel emerald" aria-label="Plus 加点 vs Pro 盈亏平衡计算器">
+      <div class="panel-head">
+        <h2>一、盈亏平衡测算：Plus + 补点 vs 直接上 Pro 5x</h2>
+        <span id="pvp-sync-badge" class="badge">正在同步实时价格…</span>
+      </div>
+
+      <div class="card" style="margin:0 0 12px;background:#0d1117;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <label for="pvp-slider" style="font-weight:700;">每月除 Plus 基础配额之外，还需额外补充的 Codex 点数：</label>
+          <strong id="pvp-slider-val" style="font-size:1.18rem;color:var(--accent);">1,500 点 / 月</strong>
+        </div>
+        <input id="pvp-slider" type="range" min="0" max="5000" step="250" value="1500" style="width:100%;" />
+        <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--muted);margin-top:4px;">
+          <span>0 点（纯 Plus 够用）</span><span>1,000 点</span><span>2,500 点</span><span>5,000 点（重度）</span>
+        </div>
+      </div>
+
+      <div id="pvp-result"></div>
+    </section>
+
+    <!-- Live Multi-Tier Matrix -->
+    <section class="panel" aria-label="Plus 与 Pro 各档位实时规格对照表">
+      <div class="panel-head">
+        <h2>二、2026 Codex 订阅全档位对照表（实时价联动）</h2>
+        <span class="muted">最终售价、地区适用条件与售后条款请以对应商品页为准</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>订阅档位</th>
+              <th>5 小时窗口限制</th>
+              <th>配额强度 / 定位</th>
+              <th>官网参考价</th>
+              <th>实时直充参考</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="pvp-matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">三、3 条快速选型结论（避免多花冤枉钱）</h2>
+      <ul>
+        <li><strong>每天写代码 2–6 小时（多数个人开发者）</strong>：直接选 <strong>ChatGPT Plus</strong>，遇到突发大任务再用 <a href="../codex-recharge/">全 6 档点数比价器</a> 补 250–1,000 点，最省钱。</li>
+        <li><strong>频繁撞 5 小时上限、每月补点 ≥ 2,250 点</strong>：不要再反复零买点数，直接上 <strong>Pro 5x</strong>（无 5h 短窗中断，总月费更低）。</li>
+        <li><strong>只跑 CI/脚本或每月用不了几天</strong>：连 Plus 都不必包月，切去 <a href="../api-cost/">Codex API 费用计算器</a> 对比按量 API 或 1–3 天短期包。</li>
+      </ul>
+      <div class="btns" style="margin-top:8px;">
+        <a class="btn sm" href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pvp-guide-compare">📖 阅读 Plus vs Pro vs API 完整图文评测（AI 福利站）</a>
+        <a class="btn sm" href="../api-cost/">🧮 对比 Codex API 按量成本 →</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>数据来源：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pvp-footer-shop">GoodShopit 公开商品页</a> &amp; OpenAI 公开档位说明</span>
+      <span><a href="../">← 返回工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var priceState = null;
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      function getPrice(key, fallback) {
+        if (!priceState) return fallback;
+        var it = priceState.items.find(function (x) { return x.key === key; });
+        return it && it.price !== null && it.price !== undefined ? Number(it.price) : fallback;
+      }
+      function getItem(key) {
+        return priceState ? priceState.items.find(function (x) { return x.key === key; }) : null;
+      }
+
+      function renderPvp() {
+        if (!priceState) return;
+        var extra = Number(document.getElementById("pvp-slider").value) || 0;
+        document.getElementById("pvp-slider-val").textContent = extra.toLocaleString("en-US") + " 点 / 月";
+
+        var plusP = getPrice("plus", 119);
+        var pro5P = getPrice("pro5x", 702);
+        var pro5ClP = getPrice("pro5x_cl", 649);
+        var pro20P = getPrice("pro20x", 1119);
+
+        var addCost = 0;
+        var comboText = "无需额外加点";
+        if (extra > 0) {
+          var solved = H.solveBestCredits(extra, priceState.items);
+          if (solved.ok) {
+            addCost = solved.totalPrice;
+            comboText = solved.combo.map(function (c) { return c.qty + "×" + c.item.credits + "点"; }).join(" + ");
+          }
+        }
+        var totalPlus = Number((plusP + addCost).toFixed(2));
+        var diffStd = Number((pro5P - totalPlus).toFixed(2));
+
+        // Calculate exact break-even credits point
+        var breakEven = null;
+        for (var pts = 250; pts <= 5000; pts += 250) {
+          var s = H.solveBestCredits(pts, priceState.items);
+          if (s.ok && (plusP + s.totalPrice) >= pro5P) {
+            breakEven = pts;
+            break;
+          }
+        }
+
+        var box = document.getElementById("pvp-result");
+        var verdict = totalPlus >= pro5P
+          ? '<div class="callout amber"><strong>🚀 推荐直接升级 ChatGPT Pro 5x：</strong>当前 Plus + 补点总花费已达 <strong>' + H.fmtYuan(totalPlus) + '</strong>，比 Pro 5x 直充（' + H.fmtYuan(pro5P) + '）还贵 ' + H.fmtYuan(totalPlus - pro5P) + '，且升级 Pro 后免受 5 小时短窗口限制！</div>'
+          : (totalPlus >= pro5ClP
+              ? '<div class="callout amber"><strong>⚖️ 已接近盈亏平衡点：</strong>Plus + 补点总价 ' + H.fmtYuan(totalPlus) + '，略低于常规 Pro 5x（' + H.fmtYuan(pro5P) + '），但已高于智利区 Pro 5x（' + H.fmtYuan(pro5ClP) + '）；若经常被 5h 限额打断，可考虑直接升级 Pro。</div>'
+              : '<div class="callout"><strong>✅ 推荐「ChatGPT Plus + 按需加点」：</strong>总月费 <strong>' + H.fmtYuan(totalPlus) + '</strong>（Plus ' + H.fmtYuan(plusP) + ' + 补点 ' + H.fmtYuan(addCost) + '），比 Pro 5x 省下 <strong>' + H.fmtYuan(diffStd) + '</strong>（约超过 ' + (breakEven ? breakEven.toLocaleString("en-US") : "2,250") + ' 点/月才建议升 Pro）。</div>');
+
+        var plusItem = getItem("plus");
+        var pro5Item = getItem("pro5x");
+        var pro5ClItem = getItem("pro5x_cl");
+
+        box.innerHTML =
+          '<div class="grid-3">' +
+            '<div class="kpi"><div class="k-label">方案 A：Plus + 最低成本补点</div><div class="k-val" style="color:' + (totalPlus < pro5P ? "var(--green-text)" : "#f2cc60") + ';">' + H.fmtYuan(totalPlus) + ' / 月</div><div class="k-sub">补点组合：' + H.escHtml(comboText) + '</div></div>' +
+            '<div class="kpi"><div class="k-label">方案 B：Pro 5x 常规 / 低价区</div><div class="k-val" style="color:' + (totalPlus >= pro5P ? "var(--green-text)" : "#79c0ff") + ';">' + H.fmtYuan(pro5P) + '（智利区 ' + H.fmtYuan(pro5ClP) + '）</div><div class="k-sub">无 5h 滚动窗口卡顿 · 更高并发</div></div>' +
+            '<div class="kpi"><div class="k-label">盈亏平衡临界线</div><div class="k-val">≈ ' + (breakEven ? breakEven.toLocaleString("en-US") : "2,250") + ' 点 / 月</div><div class="k-sub">重度 20x 档参考 ' + H.fmtYuan(pro20P) + '/月</div></div>' +
+          '</div>' +
+          verdict +
+          '<div class="btns" style="margin-top:12px;">' +
+            (plusItem ? '<a class="btn sm ' + (totalPlus < pro5P ? "primary" : "") + '" href="' + H.utmLink(plusItem.url, "pvp-cta-plus") + '">核对 Plus 直充（' + H.fmtYuan(plusP) + '）→</a>' : '') +
+            (pro5Item ? '<a class="btn sm ' + (totalPlus >= pro5P ? "primary" : "") + '" href="' + H.utmLink(pro5Item.url, "pvp-cta-pro5x") + '">核对 Pro 5x 直充（' + H.fmtYuan(pro5P) + '）→</a>' : '') +
+            (pro5ClItem ? '<a class="btn sm" href="' + H.utmLink(pro5ClItem.url, "pvp-cta-pro5x-cl") + '">核对 Pro 5x 智利区（' + H.fmtYuan(pro5ClP) + '）→</a>' : '') +
+          '</div>';
+      }
+
+      function renderMatrix() {
+        var tb = document.getElementById("pvp-matrix-body");
+        if (!tb || !priceState) return;
+        var rows = [
+          { key: "go_direct", limit: "基础限额", pos: "轻量入门聊天/简单代码", off: "区域定价" },
+          { key: "plus", limit: "5h 滚动 + 周上限", pos: "日常主力开发（性价比最高）", off: "$20 / 月" },
+          { key: "pro5x_cl", limit: "无 5h 短窗限制", pos: "智利区 Pro 5x（高性价比重度）", off: "区域定价" },
+          { key: "pro5x_eg", limit: "无 5h 短窗限制", pos: "埃及区 Pro 5x", off: "区域定价" },
+          { key: "pro5x", limit: "无 5h 短窗限制", pos: "常规 Pro 5x（重度全天候开发）", off: "$200 / 月" },
+          { key: "pro20x", limit: "无 5h 短窗限制", pos: "高倍率 20x 多 Agent 并发", off: "高阶 Pro" },
+          { key: "pro50x", limit: "无 5h 短窗限制", pos: "超高倍率 50x 极速队列", off: "顶配 Pro" }
+        ];
+        tb.innerHTML = rows.map(function (r) {
+          var it = getItem(r.key);
+          if (!it) return "";
+          var badge = !it.inStock ? '<span class="stock-pill out">暂售罄</span>' : (priceState.isFresh ? '<span class="stock-pill in">🟢 现货</span>' : '<span class="stock-pill stale">快照参考</span>');
+          return '<tr class="' + (r.key === "plus" ? "row-best" : (!it.inStock ? "row-oos" : "")) + '">' +
+            '<td><strong>' + H.escHtml(it.name) + '</strong></td>' +
+            '<td><code>' + H.escHtml(r.limit) + '</code></td>' +
+            '<td>' + H.escHtml(r.pos) + '</td>' +
+            '<td>' + H.escHtml(r.off) + '</td>' +
+            '<td><strong style="color:var(--green-text);">' + H.fmtYuan(it.price) + '</strong> ' + badge + '</td>' +
+            '<td><a class="btn sm" href="' + H.utmLink(it.url, "pvp-tbl-" + it.key) + '">核对商品页 →</a></td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      var ctrl = H.createPriceController(function (st, tickOnly) {
+        priceState = st;
+        var b = document.getElementById("pvp-sync-badge");
+        if (b) b.textContent = st.isFresh ? ("实时价格已同步（" + st.nextRefreshIn + "s 后刷新）") : "离线/过期快照参考";
+        if (!tickOnly) {
+          renderPvp();
+          renderMatrix();
+        }
+      });
+      ctrl.start();
+
+      document.getElementById("pvp-slider").addEventListener("input", renderPvp);
+    })();
+  </script>
+</body>
+</html>

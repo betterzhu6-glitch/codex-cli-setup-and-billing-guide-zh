@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 报错排障指南｜insufficient_quota、429、add-phone 与 1455 修复</title>
+  <meta name="description" content="OpenAI Codex CLI 与桌面端高频报错交互式排障工具：一键定位已开 Plus 报 insufficient_quota、429 额度触顶、auth.openai.com/add-phone 手机验证失败、localhost:1455 回调拒绝、403 WAF 拦截、Stripe 绑卡拒付及 WildCard 停服迁移。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/troubleshooting/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex 报错排障指南｜insufficient_quota、429、add-phone 与 1455 修复" />
+  <meta property="og:description" content="按报错症状与操作系统生成精准修复命令（支持一键复制）及对应开源自检脚本。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/troubleshooting/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "已经开通 ChatGPT Plus，为什么 Codex CLI 仍报 insufficient_quota？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "通常是终端会话、用户持久化环境变量或 ~/.codex/config.toml 中残留了旧的 OPENAI_API_KEY / model_provider，导致 CLI 绕过 Plus 订阅走了余额为 0 的 API 账单。清除 OPENAI_API_KEY 与 OPENAI_BASE_URL 并重新 codex login 即可恢复。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "codex login 跳转 localhost:1455/auth/callback 提示连接被拒绝怎么办？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "常见于 SSH 远程服务器、Docker/WSL2 未转发 1455 端口或代理劫持了 localhost。可直接改用 codex login --device-auth 无本地端口登录，或将 localhost,127.0.0.1,::1 加入 NO_PROXY。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "官网绑卡提示 Your card was declined 或 WildCard 虚拟卡停服怎么处理？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "连续被 Stripe 拒付 2 次请立即停手冷却 24 小时，切勿换卡硬试；原虚拟卡用户应先在 chatgpt.com 取消失效卡自动续费，有苹果设备改走美区免税州 Apple ID + 正规苹果礼品卡内购，无苹果设备等周期到期后改走免密码本人直充或短期 API 方案。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">总览</a>
+        <a href="../tibo-reset/">Tibo 重置</a>
+        <a href="../codex-recharge/">全规格比价</a>
+        <a href="../quota-checker/">5h/周查询</a>
+        <a href="../credits-calculator/">点数计算</a>
+        <a href="../plus-vs-pro/">Plus vs Pro</a>
+        <a href="../api-cost/">API 费用</a>
+        <a class="active" href="./">报错排障</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge hot">7 大高频报错交互诊断</span>
+        <span class="badge ok">Win / macOS / Linux 一键复制命令</span>
+        <span class="badge">配合零密钥自检脚本 v1.4.0</span>
+      </div>
+      <h1>Codex 常见报错交互式排障树</h1>
+      <p class="muted">先定位真实根因，再动手修——避免把环境变量冲突误当成没额度去重复花钱充值，也避免在风控拦截状态下反复重发短信触发更严锁号。</p>
+    </section>
+
+    <section class="panel" aria-label="交互式排障向导">
+      <div class="panel-head">
+        <h2>一、选择你遇到的报错症状与系统环境</h2>
+        <div class="filter-pills" id="os-pills" style="margin:0;">
+          <button type="button" class="pill active" data-os="win">Windows (PowerShell)</button>
+          <button type="button" class="pill" data-os="unix">macOS / Linux / WSL2</button>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="err-pills">
+        <button type="button" class="pill active" data-err="quota">1. 已开 Plus 报 insufficient_quota</button>
+        <button type="button" class="pill" data-err="limit429">2. 报 429 / 额度用完</button>
+        <button type="button" class="pill" data-err="addphone">3. 卡在 add-phone 手机验证</button>
+        <button type="button" class="pill" data-err="port1455">4. localhost:1455 回调失败</button>
+        <button type="button" class="pill" data-err="waf403">5. 报 403 / unsupported_country</button>
+        <button type="button" class="pill" data-err="card">6. Stripe 绑卡拒付 declined</button>
+        <button type="button" class="pill" data-err="wildcard">7. WildCard 等虚拟卡停服迁移</button>
+      </div>
+
+      <div id="diag-card" class="card" style="margin:12px 0 0;background:#0d1117;"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0;">二、开源零密钥自检工具箱（提交 Issue 前先跑脱敏模式）</h2>
+      <div class="grid-3">
+        <div class="kpi">
+          <div class="k-label">计费冲突 &amp; 5h/周重置自查</div>
+          <div class="k-val" style="font-size:0.95rem;"><a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases" target="_blank" rel="noopener noreferrer">check-codex-env (v1.4.0)</a></div>
+          <div class="k-sub">排查 OPENAI_API_KEY 三层残留、config.toml 与本地 rate_limits（#hash 零上传）</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">登录与 add-phone 7 项深度诊断</div>
+          <div class="k-val" style="font-size:0.95rem;"><a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/" target="_blank" rel="noopener noreferrer">codex-login-troubleshooter</a></div>
+          <div class="k-sub">专查 1455 端口、IPv4/ASN、IPv6 双栈泄漏、Cloudflare 路由与 NTP 时钟</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">Codex / Claude / Gemini 三合一体检</div>
+          <div class="k-val" style="font-size:0.95rem;"><a href="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/" target="_blank" rel="noopener noreferrer">ai-cli-env-doctor</a></div>
+          <div class="k-sub">一次检查三大 AI CLI 的终端代理继承、Node 版本与密钥冲突</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>MIT Open Source · 安全提醒：提问或截图前请使用 <code>-Redact</code> / <code>--redact</code> 脱敏，切勿泄露明文 Key 或 Session</span>
+      <span><a href="../">← 返回工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var osMode = "win";
+      var errKey = "quota";
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      var CASES = {
+        quota: {
+          title: "已开通 ChatGPT Plus，但终端仍报 insufficient_quota",
+          cause: "终端当前会话、系统/用户持久化变量或 ~/.codex/config.toml 中残留了旧的 OPENAI_API_KEY / base_url，导致 Codex CLI 绕过了 Plus 订阅，改走了余额为 0 的 API 账单。",
+          avoid: "先别重复花钱充值！90% 以上属于本地配置优先级冲突。",
+          cmdWin: "# 1. 检查三层作用域是否残留 OPENAI_* 变量\nGet-ChildItem Env:OPENAI*, Env:CODEX*\n\n# 2. 清理当前会话与用户级持久化变量\nRemove-Item Env:OPENAI_API_KEY, Env:OPENAI_BASE_URL -ErrorAction SilentlyContinue\n[Environment]::SetEnvironmentVariable('OPENAI_API_KEY', $null, 'User')\n[Environment]::SetEnvironmentVariable('OPENAI_BASE_URL', $null, 'User')\n\n# 3. 重开终端并重新使用 ChatGPT 账号登录\ncodex logout\ncodex login",
+          cmdUnix: "# 1. 检查当前 Shell 与配置文件是否导出旧 Key\nenv | grep -iE 'OPENAI|CODEX'\ngrep -nE 'OPENAI_API_KEY|OPENAI_BASE_URL' ~/.zshrc ~/.bashrc ~/.profile 2>/dev/null\n\n# 2. 临时清除并检查 ~/.codex/config.toml\nunset OPENAI_API_KEY OPENAI_BASE_URL\ncat ~/.codex/config.toml 2>/dev/null\n\n# 3. 重新使用 ChatGPT Plus 账号登录\ncodex logout && codex login",
+          links: [
+            { label: "下载 v1.4.0 自动自检脚本", url: "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases", cls: "primary" },
+            { label: "查本地 5h/周额度重置时间", url: "../quota-checker/", cls: "accent" }
+          ]
+        },
+        limit429: {
+          title: "触发 429 Too Many Requests / Usage limit reached",
+          cause: "已用尽当前 5 小时滚动窗口或 7 天周配额；也可能是刚好赶上 OpenAI 服务端临时限流。",
+          avoid: "不要在未查清恢复时间和储备重置卡之前盲目加购大额点数。",
+          cmdWin: "# 在 Codex CLI 中直接查看当前 5h 与周窗口进度\ncodex\n# 进入交互界面后输入：\n/status\n/usage",
+          cmdUnix: "# 在 Codex CLI 中输入 /status 查看 5h/周窗口，输入 /usage 查看有无免费储备重置卡\ncodex\n# 交互界面输入：/status 或 /usage",
+          links: [
+            { label: "⏱️ 打开本地 5h/周重置倒计时", url: "../quota-checker/", cls: "accent" },
+            { label: "🚨 查 Tibo 官方重置与储备卡规则", url: "../tibo-reset/", cls: "star" },
+            { label: "💰 赶工等不及：算全 6 档最低补点组合", url: "../codex-recharge/", cls: "primary" }
+          ]
+        },
+        addphone: {
+          title: "首次登录卡在 auth.openai.com/add-phone 手机验证 / 收不到短信",
+          cause: "出口 IP 属于高密度数据中心 ASN、存在 IPv6 双栈地区漂移，或输入了 VoIP 虚拟号段（如部分 Google Voice / 公共接码池）被风控静默拦截。",
+          avoid: "不要连续狂点重发验证码，也不要把浏览器和终端放在不同国家节点。",
+          cmdWin: "# 1. 检查出口 IP 与归属地是否一致\ncurl.exe -s https://ipinfo.io/json\n# 2. 探测是否存在未走代理的 IPv6 泄漏\ncurl.exe -6 -s --max-time 3 https://ifconfig.co\n# 3. 建议运行专项 7 项深度自检脚本\n# 见下方 codex-login-troubleshooter 链接",
+          cmdUnix: "# 1. 核对出口 IP、国家与 ASN\ncurl -s https://ipinfo.io/json | grep -E '\"ip\"|\"country\"|\"org\"'\n# 2. 检测 IPv6 双栈泄漏\ncurl -6 -s --max-time 3 https://ifconfig.co || echo 'IPv6 unreachable (Good)'",
+          links: [
+            { label: "🔧 打开 7 项 add-phone 深度诊断工具", url: "https://betterzhu6-glitch.github.io/codex-login-troubleshooter/", cls: "accent" },
+            { label: "📖 短信验证与接码避坑教程（AI 福利站）", url: H.utmLink("https://gptwelfare.com/guides/codex-welfare-sms-guide/", "ts-addphone-guide"), cls: "" },
+            { label: "📱 核对非 VoIP 单次/30 天接码规格", url: "../codex-recharge/", cls: "primary" }
+          ]
+        },
+        port1455: {
+          title: "跳转 http://localhost:1455/auth/callback 报连接被拒绝（ERR_CONNECTION_REFUSED）",
+          cause: "在 SSH 远程开发机、Docker 容器、WSL2 中无法回连宿主机 1455 端口；或者代理软件把 localhost 流量劫持到了远端节点。",
+          avoid: "无需反复重装 Codex CLI，直接改用设备码登录或配好 NO_PROXY 即可。",
+          cmdWin: "# 方案 A（最简，免本地回调端口）：使用设备码登录\ncodex login --device-auth\n\n# 方案 B：确保回环地址不走代理并排查 1455 端口占用\n$env:NO_PROXY = 'localhost,127.0.0.1,::1'\nnetstat -ano | findstr :1455",
+          cmdUnix: "# 方案 A（最简，适合 SSH/容器/WSL2）：设备码登录\ncodex login --device-auth\n\n# 方案 B：SSH 端口转发 + 回环白名单\nexport NO_PROXY='localhost,127.0.0.1,::1'\n# 本地执行: ssh -L 1455:localhost:1455 user@your-server\nlsof -i :1455 2>/dev/null || ss -tlnp | grep 1455",
+          links: [
+            { label: "🔧 打开 codex-login-troubleshooter 详细手册", url: "https://betterzhu6-glitch.github.io/codex-login-troubleshooter/", cls: "accent" }
+          ]
+        },
+        waf403: {
+          title: "终端报 HTTP 403 / unsupported_country / ETIMEDOUT",
+          cause: "浏览器开了系统代理，但终端进程默认不继承系统代理（直连被拒），或所选节点出口位于 OpenAI 不支持地区 / 高风险机房段。",
+          avoid: "不要只测浏览器能打开 chatgpt.com 就认为终端也走了同一节点。",
+          cmdWin: "# 1. 开启代理客户端 TUN / 增强模式，或在当前终端显式设置代理（替换端口）\n$env:HTTPS_PROXY = 'http://127.0.0.1:7890'\n$env:HTTP_PROXY  = 'http://127.0.0.1:7890'\n$env:NO_PROXY    = 'localhost,127.0.0.1,::1'\n\n# 2. 验证终端出口与边缘网关\ncurl.exe -s https://chatgpt.com/cdn-cgi/trace | findstr 'loc= warp='",
+          cmdUnix: "# 1. 开启 TUN 模式，或显式导出终端代理（按实际端口修改）\nexport HTTPS_PROXY='http://127.0.0.1:7890'\nexport HTTP_PROXY='http://127.0.0.1:7890'\nexport NO_PROXY='localhost,127.0.0.1,::1'\n\n# 2. 核对终端实际命中地区\ncurl -s https://chatgpt.com/cdn-cgi/trace | grep -E 'loc=|ip='",
+          links: [
+            { label: "🩺 运行 ai-cli-env-doctor 三合一体检", url: "https://betterzhu6-glitch.github.io/ai-cli-env-doctor/", cls: "accent" }
+          ]
+        },
+        card: {
+          title: "官网结算提示 Your card was declined / 支付失败",
+          cause: "国内双币卡 BIN 规则被 Stripe 拦截、账单邮编与发卡行不一致，或下单 IP 与 3DS 验证节点发生跳变。",
+          avoid: "连续被拒 2 次必须立刻停手冷却至少 24 小时，高频换卡强试极易触发账号风控。",
+          cmdWin: "# 支付风控属于网页结算链路，无需在终端修改配置。\n# 排查清单：\n# 1. 连拒 2 次立刻停手冷却 24 小时\n# 2. 有 iPhone/iPad/Mac 优先改走「美区免税州 Apple ID + 苹果礼品卡内购」\n# 3. 无苹果设备可核对免密码本人账号直充或短期 API 方案",
+          cmdUnix: "# 支付风控属于网页结算链路，无需在终端修改配置。\n# 1. 连拒 2 次立刻停手冷却 24 小时\n# 2. 有苹果设备优先改走美区免税州 Apple ID + 正规苹果礼品卡内购\n# 3. 无苹果设备可先对比全规格比价页",
+          links: [
+            { label: "📖 Stripe 拒付完整排查指南（AI 福利站）", url: H.utmLink("https://gptwelfare.com/guides/chatgpt-card-declined/", "ts-card-declined"), cls: "primary" },
+            { label: "🍎 美区苹果礼品卡免税州内购教程", url: H.utmLink("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "ts-card-apple"), cls: "accent" },
+            { label: "💰 对比全规格实时价格", url: "../codex-recharge/", cls: "" }
+          ]
+        },
+        wildcard: {
+          title: "WildCard 等虚拟信用卡停服，原 ChatGPT Plus / Codex 怎么平滑续费？",
+          cause: "旧虚拟卡停服后，到期自动扣费会连续失败并触发 Stripe 风控，盲目再开陌生高风控虚拟卡也容易再次踩坑。",
+          avoid: "千万不要把原账号密码交给陌生代充，也不要让失效虚拟卡继续自动重试扣费。",
+          cmdWin: "# 平滑保号迁移 3 步：\n# Step 1: 登录 chatgpt.com -> Settings -> Subscription / Billing 取消旧虚拟卡自动续费\n# Step 2: 等当前周期自然到期（保留全部历史对话与 Codex 项目记录）\n# Step 3: 有苹果设备改走美区免税州苹果礼品卡内购；无苹果设备改走免密码本人直充",
+          cmdUnix: "# 平滑保号迁移 3 步：\n# Step 1: 在 chatgpt.com 账单设置中取消旧虚拟卡自动续费\n# Step 2: 等待当前已付周期到期\n# Step 3: 改走美区苹果礼品卡内购或免密码本人直充（绝不交密码）",
+          links: [
+            { label: "📖 2026 国内 GPT 充值避坑教程（AI 福利站）", url: H.utmLink("https://gptwelfare.com/guides/gpt-recharge/", "ts-wildcard-guide"), cls: "primary" },
+            { label: "💰 核对免密码 Plus 直充实时价格", url: "../codex-recharge/", cls: "accent" }
+          ]
+        }
+      };
+
+      function renderDiag() {
+        var box = document.getElementById("diag-card");
+        var c = CASES[errKey] || CASES.quota;
+        var cmd = osMode === "win" ? c.cmdWin : c.cmdUnix;
+        var linksHtml = (c.links || []).map(function (l) {
+          var ext = /^https?:\/\//.test(l.url) ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return '<a class="btn sm ' + (l.cls || "") + '" href="' + H.escHtml(l.url) + '"' + ext + '>' + H.escHtml(l.label) + '</a>';
+        }).join("");
+
+        box.innerHTML =
+          '<h3 style="margin-top:0;color:#fff;font-size:1.1rem;">' + H.escHtml(c.title) + '</h3>' +
+          '<p style="margin:6px 0;font-size:0.9rem;"><strong>核心根因：</strong>' + H.escHtml(c.cause) + '</p>' +
+          '<div class="callout amber" style="margin:8px 0 12px;padding:9px 12px;"><strong>⚠️ 避坑红线：</strong>' + H.escHtml(c.avoid) + '</div>' +
+          '<div style="position:relative;">' +
+            '<button type="button" id="btn-copy-diag" class="btn sm" style="position:absolute;top:8px;right:8px;">复制命令</button>' +
+            '<pre><code id="diag-cmd-code">' + H.escHtml(cmd) + '</code></pre>' +
+          '</div>' +
+          '<div class="btns" style="margin-top:10px;">' + linksHtml + '</div>';
+
+        var cp = document.getElementById("btn-copy-diag");
+        if (cp) {
+          cp.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cmd).then(function () {
+                cp.textContent = "已复制 ✅";
+                setTimeout(function () { cp.textContent = "复制命令"; }, 1600);
+              });
+            }
+          });
+        }
+      }
+
+      document.getElementById("os-pills").querySelectorAll(".pill").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("os-pills").querySelectorAll(".pill").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          osMode = b.getAttribute("data-os");
+          renderDiag();
+        });
+      });
+      document.getElementById("err-pills").querySelectorAll(".pill").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.getElementById("err-pills").querySelectorAll(".pill").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          errKey = b.getAttribute("data-err");
+          renderDiag();
+        });
+      });
+
+      renderDiag();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex 点数多少钱、怎么买划算｜消耗估算与历史价格记录</title>
+  <meta name="description" content="2026 Codex Credits 点数消耗估算与价格历史工具：按日常任务强度估算每月需补点数，自动求解全 6 档在售点数的最低组合价格，对比加点与直接升级 Pro 5x 的盈亏平衡点，并记录每日真实价格与库存变动历史。" />
+  <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/credits-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Codex 点数多少钱、怎么买划算｜消耗估算与历史价格记录" />
+  <meta property="og:description" content="估算每月 Codex Credits 补量需求、自动算最低组合成本并查看真实历史价格快照。" />
+  <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/credits-calculator/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
+  <link rel="stylesheet" href="../assets/hub.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Codex Credits 点数多少钱？250 点到 25,000 点怎么买最划算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "以公开标价参考：250 点约 ¥29.20/百点、500 点约 ¥28.40/百点、1,000 点约 ¥27.50/百点、5,000 点约 ¥26.98/百点。注意 2,500 点（¥699）与 25,000 点（¥6,800）的每百点单价高于拆单组合，本页计算器会结合实时库存自动算出最低购买组合。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Codex 点数和 OpenAI API 余额可以互相转换吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不能互通。Codex Credits 仅用于已有 ChatGPT Plus/Pro/Business 账号登录 Codex 客户端/CLI 时的超额补充，无法转入 platform.openai.com 的 API 预付费余额。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "一个月大约需要额外买多少点才不如直接升级 ChatGPT Pro？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "当 Plus 订阅费加上当月额外补点的总开销接近或超过 Pro 5x 月费时，直接换 Pro 通常更划算且免受 5 小时滚动窗口限制。可在下方盈亏平衡卡片中输入你的月补点数实时测算。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="tibo-top-pin" class="top-pin-bar" role="region" aria-live="polite" aria-label="Tibo 官方重置实时置顶提醒">
+    <div class="top-pin-inner">
+      <div class="top-pin-main">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span id="tibo-top-badge" class="top-pin-badge">官方确认</span>
+        <span id="tibo-top-title" class="top-pin-title">正在同步最新 Tibo 重置状态…</span>
+        <span id="tibo-top-countdown" class="top-pin-cd" style="display:none;">--:--:--</span>
+      </div>
+      <div class="top-pin-actions">
+        <a id="tibo-top-src" class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">查看原推 ↗</a>
+        <a class="btn sm" href="../tibo-reset/">重置专页 →</a>
+        <button type="button" id="tibo-top-dismiss" class="top-pin-close">收起 ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="site-nav" aria-label="主导航">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">⚡ Codex 中文工具站</a>
+      <div class="nav-links">
+        <a href="../">总览</a>
+        <a href="../tibo-reset/">Tibo 重置</a>
+        <a href="../codex-recharge/">全规格比价</a>
+        <a href="../quota-checker/">5h/周查询</a>
+        <a class="active" href="./">点数计算</a>
+        <a href="../plus-vs-pro/">Plus vs Pro</a>
+        <a href="../api-cost/">API 费用</a>
+        <a href="../troubleshooting/">报错排障</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge ok">60 秒实时单价联动</span>
+        <span class="badge hot">任务强度 → 月度点数估算</span>
+        <span class="badge warn">含真实历史价格快照</span>
+      </div>
+      <h1>Codex 点数消耗估算 &amp; 怎么买划算计算器</h1>
+      <p class="muted">不知道该买 250、500、1,000 还是 5,000 点？输入你超出 Plus 免费窗口后的实际编码任务量，自动估算所需 Credits 点数、求当前在售最低购买组合，并对照每日采集的真实价格变动历史。</p>
+    </section>
+
+    <div class="live-toolbar">
+      <div class="live-status">
+        <span id="cr-dot" class="dot"></span>
+        <span id="cr-status-text">正在拉取实时 6 档点数价格…</span>
+      </div>
+      <button type="button" id="cr-refresh-btn" class="btn sm">🔄 刷新实时价</button>
+    </div>
+
+    <!-- Interactive Monthly Credits Estimator -->
+    <section class="panel emerald" aria-label="月度点数需求估算器">
+      <div class="panel-head">
+        <h2>一、按超出基础配额的编码工作量估算所需点数</h2>
+        <span class="muted">拖动参数即时算出推荐补量与最优购买组合（自动排除售罄）</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="kpi">
+          <label for="inp-tasks" class="k-label">每月超出 Plus 限额的冲刺任务数</label>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+            <input id="inp-tasks" type="range" min="5" max="300" step="5" value="40" style="flex:1;" />
+            <strong id="lbl-tasks" style="min-width:54px;text-align:right;">40 次</strong>
+          </div>
+          <div class="k-sub">仅计算基础 5h/周额度用完后仍需继续跑的任务</div>
+        </div>
+
+        <div class="kpi">
+          <label for="sel-complexity" class="k-label">单次任务平均复杂度（参考点耗）</label>
+          <select id="sel-complexity" class="input-num" style="width:100%;margin-top:6px;">
+            <option value="10">轻量（单文件修改/修 Bug · 约 10 点/次）</option>
+            <option value="25" selected>中等（跨文件功能开发/单测 · 约 25 点/次）</option>
+            <option value="60">重度（长上下文架构重构/Agent 循环 · 约 60 点/次）</option>
+            <option value="120">超重（大仓全自动多轮验证 · 约 120 点/次）</option>
+          </select>
+          <div class="k-sub">实际点耗随上下文长度与模型推理档波动</div>
+        </div>
+
+        <div class="kpi">
+          <label for="inp-buffer" class="k-label">安全冗余系数</label>
+          <select id="inp-buffer" class="input-num" style="width:100%;margin-top:6px;">
+            <option value="1">不加冗余（按精确估算）</option>
+            <option value="1.15" selected>+15% 冗余（推荐）</option>
+            <option value="1.3">+30% 高峰冗余</option>
+          </select>
+          <div class="k-sub">避免项目临门一脚再次触顶</div>
+        </div>
+      </div>
+
+      <div id="cr-estimator-out" class="card" style="margin:0;background:#0d1117;"></div>
+    </section>
+
+    <!-- Real Price History Viewer -->
+    <section class="panel" aria-label="Codex 真实价格与库存历史记录">
+      <div class="panel-head">
+        <h2>二、实时采集的价格与库存历史记录（<code>price-history.json</code>）</h2>
+        <span class="muted">由 GitHub Actions 自动记录公开接口真实快照，不构造未采集前的历史数据</span>
+      </div>
+      <div id="history-summary" class="muted" style="margin-bottom:10px;font-size:0.85rem;">正在加载真实价格历史快照…</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>快照日期（北京时间）</th>
+              <th>ChatGPT Plus</th>
+              <th>250 点</th>
+              <th>500 点</th>
+              <th>1,000 点</th>
+              <th>2,500 点</th>
+              <th>5,000 点</th>
+              <th>25,000 点</th>
+              <th>Pro 5x</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body"></tbody>
+        </table>
+      </div>
+      <div id="history-changes-box" style="margin-top:10px;"></div>
+    </section>
+
+    <section class="callout blue">
+      <strong>🧭 相关决策工具</strong>
+      <div class="btns" style="margin-top:8px;">
+        <a class="btn primary sm" href="../codex-recharge/">💰 去全 6 档完整比价与预算推荐器</a>
+        <a class="btn accent sm" href="../plus-vs-pro/">⚖️ 算 Plus + 加点 vs 直接上 Pro 5x 盈亏平衡</a>
+        <a class="btn sm" href="../quota-checker/">⏱️ 先查本地 5h/周免费恢复倒计时</a>
+        <a class="btn sm" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=credits-calc-guide">📖 看 Codex 怎么充值完整图文教程</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>数据来源：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=credits-calc-shop">GoodShopit 公开商品页</a>（实时售价与库存以商品页为准）</span>
+      <span><a href="../">← 返回工具站总览</a></span>
+    </footer>
+  </main>
+
+  <script src="../assets/hub-core.js"></script>
+  <script>
+    (function () {
+      var H = window.CodexHub;
+      if (!H) return;
+      var priceState = null;
+
+      H.initGlobalTibo({ rootPrefix: "../" });
+
+      function renderEstimator() {
+        var out = document.getElementById("cr-estimator-out");
+        if (!out || !priceState) return;
+        var tasks = Number(document.getElementById("inp-tasks").value) || 40;
+        var perTask = Number(document.getElementById("sel-complexity").value) || 25;
+        var buf = Number(document.getElementById("inp-buffer").value) || 1.15;
+        document.getElementById("lbl-tasks").textContent = tasks + " 次";
+
+        var rawNeed = Math.ceil(tasks * perTask * buf);
+        var roundedNeed = Math.max(250, Math.ceil(rawNeed / 250) * 250);
+        var solved = H.solveBestCredits(roundedNeed, priceState.items);
+
+        var plusItem = priceState.items.find(function (x) { return x.key === "plus"; });
+        var proItem = priceState.items.find(function (x) { return x.key === "pro5x"; });
+        var plusPrice = plusItem ? Number(plusItem.price) : 119;
+        var proPrice = proItem ? Number(proItem.price) : 702;
+
+        if (!solved.ok) {
+          out.innerHTML = '<div class="muted">' + H.escHtml(solved.reason) + '</div>';
+          return;
+        }
+        var plusTotal = Number((plusPrice + solved.totalPrice).toFixed(2));
+        var advice = plusTotal >= proPrice
+          ? '<div class="callout amber" style="margin-top:10px;"><strong>⚖️ 盈亏提醒：</strong>Plus（' + H.fmtYuan(plusPrice) + '）+ 本月补点（' + H.fmtYuan(solved.totalPrice) + '）= <strong>' + H.fmtYuan(plusTotal) + '</strong>，已达到或超过 Pro 5x 直充价（' + H.fmtYuan(proPrice) + '）。建议前往 <a href="../plus-vs-pro/">Plus vs Pro 对比工具</a> 评估直接升级 Pro 5x！</div>'
+          : '<div class="callout" style="margin-top:10px;"><strong>✅ 性价比结论：</strong>Plus（' + H.fmtYuan(plusPrice) + '）+ 按需补点（' + H.fmtYuan(solved.totalPrice) + '）= <strong>' + H.fmtYuan(plusTotal) + '</strong>，比直接升 Pro 5x（' + H.fmtYuan(proPrice) + '）省下 <strong>' + H.fmtYuan(proPrice - plusTotal) + '</strong>。</div>';
+
+        var comboHtml = solved.combo.map(function (c) {
+          return '<li><strong>' + c.qty + ' × ' + c.item.credits.toLocaleString("en-US") + ' 点</strong>（' + H.fmtYuan(c.item.price) + '/份，小计 ' + H.fmtYuan(c.subtotal) + '）— <a href="' + H.utmLink(c.item.url, "credits-est-" + c.item.key) + '">核对商品页 →</a></li>';
+        }).join("");
+
+        out.innerHTML =
+          '<div class="grid-3" style="margin-bottom:10px;">' +
+            '<div class="kpi"><div class="k-label">预估需补充点数</div><div class="k-val">' + solved.totalCredits.toLocaleString("en-US") + ' 点</div><div class="k-sub">原始测算 ' + rawNeed + ' 点（按 250 点档向上取整）</div></div>' +
+            '<div class="kpi"><div class="k-label">当前在售最低购买组合</div><div class="k-val" style="color:var(--green-text);">' + H.fmtYuan(solved.totalPrice) + '</div><div class="k-sub">折合 ¥' + solved.unitPer100.toFixed(2) + ' / 百点' + (solved.savingsVsSingle >= 1 ? (' · 比单档省 ' + H.fmtYuan(solved.savingsVsSingle)) : '') + '</div></div>' +
+            '<div class="kpi"><div class="k-label">Plus + 补点总月成本</div><div class="k-val">' + H.fmtYuan(plusTotal) + '</div><div class="k-sub">对照 Pro 5x 实时参考 ' + H.fmtYuan(proPrice) + '/月</div></div>' +
+          '</div>' +
+          '<ul style="margin:6px 0 0;padding-left:18px;font-size:0.87rem;">' + comboHtml + '</ul>' +
+          advice;
+      }
+
+      function renderPriceHistory(doc) {
+        var sumEl = document.getElementById("history-summary");
+        var tb = document.getElementById("history-table-body");
+        var chBox = document.getElementById("history-changes-box");
+        if (!tb) return;
+        var snaps = (doc && Array.isArray(doc.snapshots)) ? doc.snapshots.slice().reverse().slice(0, 14) : [];
+        if (!snaps.length) {
+          if (sumEl) sumEl.textContent = "暂未读取到历史快照文件，请稍后刷新重试。";
+          return;
+        }
+        if (sumEl) {
+          sumEl.textContent = "已累积 " + doc.snapshots.length + " 天真实采集快照（最近采集：" + H.fmtCstIso(doc.updatedAt, true) + "；仅在价格/库存变化或每日首次巡检时落盘）。";
+        }
+        var cols = ["plus", "credit250", "credit500", "credit1000", "credit2500", "credit5000", "credit25000", "pro5x"];
+        tb.innerHTML = snaps.map(function (s) {
+          var tds = cols.map(function (k) {
+            var p = s.prices && s.prices[k];
+            var st = s.inStock && s.inStock[k];
+            if (p === undefined || p === null) return '<td class="muted">—</td>';
+            return '<td>' + H.fmtYuan(p) + (st === false ? ' <span class="badge red">售罄</span>' : '') + '</td>';
+          }).join("");
+          return '<tr><td><code>' + H.escHtml(s.date) + '</code></td>' + tds + '</tr>';
+        }).join("");
+
+        if (chBox) {
+          var changes = Array.isArray(doc.changes) ? doc.changes.slice(0, 10) : [];
+          if (changes.length) {
+            chBox.innerHTML = '<strong>📌 最近真实价格/库存变动日志：</strong><ul style="margin:6px 0 0;padding-left:18px;font-size:0.84rem;">' +
+              changes.map(function (c) {
+                if (c.kind === "price") {
+                  return '<li><code>' + H.escHtml(c.date) + '</code> <strong>' + H.escHtml(c.name) + '</strong>：' + H.fmtYuan(c.from) + ' → ' + H.fmtYuan(c.to) + '（' + (c.diff > 0 ? ('+' + H.fmtYuan(c.diff)) : H.fmtYuan(c.diff)) + '）</li>';
+                }
+                return '<li><code>' + H.escHtml(c.date) + '</code> <strong>' + H.escHtml(c.name) + '</strong>：库存变为 ' + (c.to ? '有货' : '暂售罄') + '</li>';
+              }).join("") + '</ul>';
+          } else {
+            chBox.innerHTML = '<div class="muted" style="font-size:0.82rem;">当前采样周期内各档公开售价保持稳定，尚未检测到涨降价变动。</div>';
+          }
+        }
+      }
+
+      var pCtrl = H.createPriceController(function (st, tickOnly) {
+        priceState = st;
+        var dot = document.getElementById("cr-dot");
+        var txt = document.getElementById("cr-status-text");
+        if (dot) dot.className = "dot " + (st.isFresh ? "live" : "stale");
+        if (txt) {
+          txt.textContent = st.isFresh
+            ? ("实时 6 档单价已同步（" + st.nextRefreshIn + "s 后自动刷新）")
+            : "离线/过期快照（不显示绿色现货标 · 售价以商品页为准）";
+        }
+        if (!tickOnly) renderEstimator();
+      });
+      pCtrl.start();
+
+      document.getElementById("cr-refresh-btn").addEventListener("click", function () { pCtrl.fetchNow(true); });
+      ["inp-tasks", "sel-complexity", "inp-buffer"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("input", renderEstimator);
+        if (el) el.addEventListener("change", renderEstimator);
+      });
+
+      if (typeof fetch === "function") {
+        fetch("../price-history.json?t=" + Math.floor(Date.now() / 60000))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { if (d) renderPriceHistory(d); })
+          .catch(function () {});
+      }
+    })();
+  </script>
+</body>
+</html>

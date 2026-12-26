@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "source": "https://goodshopit.online/codex-prices.json",
+  "updatedAt": "2026-12-26T13:25:40Z",
+  "disclaimer": "仅记录公开商品页接口的真实历史快照，不构造历史数据；最终售价与库存以商品页为准。",
+  "labels": {
+    "plus": "ChatGPT Plus 本人账号直充｜月付订阅",
+    "pro5x": "ChatGPT Pro 5x｜本人账号月付直充",
+    "pro20x": "ChatGPT Pro 20x｜本人账号月付直充",
+    "pro50x": "ChatGPT Pro 50x｜本人账号月付直充",
+    "credit250": "Codex 点数 250｜本人账号加购",
+    "credit500": "Codex 点数 500｜本人账号加购",
+    "credit1000": "Codex 点数 1000｜本人账号加购",
+    "credit2500": "Codex 点数 2500｜本人账号加购",
+    "credit5000": "Codex 点数 5000｜本人账号加购",
+    "credit25000": "Codex 点数 25000｜本人账号加购",
+    "api10m_mirai": "Codex API（MiraiAPI）｜1000 万 Token · 1 天",
+    "api50m": "Codex API（MiraiAPI）｜5000 万 Token · 2 天",
+    "api100m_mirai": "Codex API（MiraiAPI）｜1 亿 Token · 3 天",
+    "api10m_zx": "Codex API（ZxAPI）｜1000 万 Credits · 1 天",
+    "api50m_zx": "Codex API（ZxAPI）｜5000 万 Credits · 1 天",
+    "api100m_zx": "Codex API（ZxAPI）｜1 亿 Credits · 1 天",
+    "sms_once": "Codex 手机验证｜单次接码 · 稳定主推",
+    "sms_30d": "Codex/OpenAI 30 天接码｜共 2 条短信"
+  },
+  "snapshots": [
+    {
+      "date": "2026-12-26",
+      "at": "2026-12-26T13:25:40Z",
+      "prices": {
+        "plus": 119.0,
+        "pro5x": 702.0,
+        "pro20x": 1119.0,
+        "pro50x": 3500.0,
+        "credit250": 73.0,
+        "credit500": 142.0,
+        "credit1000": 275.0,
+        "credit2500": 699.0,
+        "credit5000": 1349.0,
+        "credit25000": 6800.0,
+        "api10m_mirai": 8.9,
+        "api50m": 21.9,
+        "api100m_mirai": 39.9,
+        "api10m_zx": 11.9,
+        "api50m_zx": 34.9,
+        "api100m_zx": 49.9,
+        "sms_once": 3.0,
+        "sms_30d": 9.9
+      },
+      "inStock": {
+        "plus": true,
+        "pro5x": true,
+        "pro20x": true,
+        "pro50x": true,
+        "credit250": true,
+        "credit500": true,
+        "credit1000": true,
+        "credit2500": true,
+        "credit5000": true,
+        "credit25000": true,
+        "api10m_mirai": true,
+        "api50m": true,
+        "api100m_mirai": true,
+        "api10m_zx": true,
+        "api50m_zx": true,
+        "api100m_zx": true,
+        "sms_once": true,
+        "sms_30d": true
+      }
+    }
+  ],
+  "changes": []
+}
