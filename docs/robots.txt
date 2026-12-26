@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/sitemap.xml

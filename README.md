@@ -1,6 +1,7 @@
 # 2026 Codex 怎么充值？GPT 怎么充值 / ChatGPT Plus 订阅、点数与 API 计费排坑指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![在线文档页](https://img.shields.io/badge/GitHub%20Pages-%E5%9C%A8%E7%BA%BF%E5%85%85%E5%80%BC%E6%8C%87%E5%8D%97-6366f1)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/)
 [![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
 
