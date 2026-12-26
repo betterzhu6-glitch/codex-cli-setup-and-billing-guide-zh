@@ -1,14 +1,16 @@
 # 2026 codex怎么充值（Codex充值 / Codex 怎么充值）？ChatGPT充值、Plus/点数/API 与 WildCard 停服替代指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![交互计算器](https://img.shields.io/badge/在线工具-Codex%20费用与套餐计算器-6366f1)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)
+[![实时比价与重置查询](https://img.shields.io/badge/在线工具-Codex%20实时比价%20%2B%205h重置倒计时-6366f1)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)
 [![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
 
-面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）/ ChatGPT充值（GPT 怎么充值）** 实操对照、交互式套餐计算器与零密钥自检脚本（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），重点解决 **WildCard 等虚拟卡停服后的国内续费替代**、首次登录 `auth.openai.com/add-phone` 手机验证、开通 Plus 后仍报 `insufficient_quota`（`OPENAI_API_KEY` 冲突），以及 ChatGPT Plus / Pro 订阅、Codex 点数加购与 API 额度选型问题。
+面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）/ ChatGPT充值** 一站式工具仓与排坑手册（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **📡 Codex 实时充值比价与现货查询**、**⏱️ 5 小时/周额度实时重置倒计时（支持本地 `~/.codex/sessions` 零上传解析）**、**🧮 96 种套餐交互计算器（含 WildCard 停服替代）** 与 **4 项零密钥自检脚本**。
 
-> **🧮 30 秒不知道选哪种最省钱？**
-> 直接打开本仓库配套的 **[2026 Codex 费用与套餐交互计算器（GitHub Pages）](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)**，按你的代码强度、是否有海外卡/苹果设备、以及是否卡 `add-phone` 自动给出最优方案与避坑提示。
+> **🚀 一键直达在线工作台（GitHub Pages 纯静态 · 零登录零上传）**
+> - **📡 [Codex 实时充值比价 & 现货库存查询](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)**：自动同步 Plus/Pro/点数/API/接码实时售价与在售状态，实时换算官方美元汇率。
+> - **⏱️ [Codex 5 小时 / 7 天周额度实时重置倒计时](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#reset-tracker)**：支持本地拖入 `~/.codex/sessions/*.jsonl`、粘贴 `/status` 文本或脚本 `[8]` 一键带出精确重置倒计时。
+> - **🧮 [96 种场景 Codex 费用与套餐交互计算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)**：按代码强度、支付条件（含 WildCard 停服迁移）与 `add-phone` 状态自动生成最优方案。
 
 > **60 秒速查（2026 codex怎么充值 / GPT 怎么充值？）**
 > 1. **日常写代码 + 聊天最稳路线**：开通 **ChatGPT Plus（官方 $20/月）** 后直接用账号登录 Codex；有苹果设备可走「独立美区 Apple ID + 免税州 + 正规苹果礼品卡内购」，无海外卡可核对免密码本人账号直充（2026-12-26 核验参考 **¥119/月起**），完整图解见 [Codex 怎么充值（2026 完整教程）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-codex-recharge) 与 [GPT 怎么充值（2026 国内 ChatGPT Plus 避坑）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-gpt-recharge)。
@@ -26,9 +28,9 @@
 - [6. 专题文档：国内 GPT 怎么充值](docs/chatgpt-recharge-guide.md)
 - [7. 更新日志（Changelog）](#7-更新日志changelog)
 
-## 1. 一键诊断脚本（不打印明文 Key）
+## 1. 一键诊断脚本（不打印明文 Key · 新增 5h/周额度重置自查）
 
-已开通 ChatGPT Plus 却在终端报 `insufficient_quota`？**先别重复充值**，运行仓库内零密钥自检脚本排查是否残留 `OPENAI_API_KEY` / `OPENAI_BASE_URL` 导致 CLI 误走 API 计费：
+已开通 ChatGPT Plus 却在终端报 `insufficient_quota`，或者想知道当前 **5 小时窗口 / 7 天周配额** 还有多久重置？运行仓库内 `v1.3.0` 零密钥自检脚本，一次性排查残留环境变量、`~/.codex/config.toml`、OpenAI 端点连通性，并只读解析本地 `~/.codex/sessions` 中的 `rate_limits` 重置时间：
 
 ```bash
 # macOS / Linux / WSL2（支持 --redact 脱敏模式与 --no-pause 自动化模式）
@@ -103,6 +105,7 @@ Get-ChildItem Env:OPENAI*
 - **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
 
 ## 7. 更新日志（Changelog）
+- **2026-12-26 (`v1.3.0`)**：GitHub Pages 升级为 **「Codex 实时充值比价/现货查询 + 5h/周额度实时重置倒计时 + 96 种套餐交互计算器（含 WildCard 迁移）」** 三合一工作台；`check-codex-env.ps1` / `.sh` 新增 `[4/4]` 本地 `~/.codex/sessions` `rate_limits` 额度重置自查与一键带参跳转浏览器倒计时。
 - **2026-12-26 (`v1.2.0`)**：GitHub Pages 上线零依赖 **「2026 Codex 费用与套餐交互计算器」**；同步 2026-12-26 实时核验参考价（补齐 MiraiAPI 10M 参考 ¥8.9、更新 30 天保号参考 ¥9.9）；自检脚本快捷菜单新增费用计算器直达入口并同步 7 项登录诊断工具链接。
 - **2026-12-19 (`v1.1.0`)**：发布防闪退中文交互式自检脚本（Windows / macOS / Linux / WSL2）与独立 Release 附件，新增脱敏录屏模式（`-Redact` / `--redact`）及国内 GPT 充值专题文档。
 

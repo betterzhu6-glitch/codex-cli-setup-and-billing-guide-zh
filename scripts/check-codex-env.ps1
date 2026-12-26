@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Windows)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Windows)
 # 适用平台 : Windows PowerShell 5.1 / PowerShell 7+
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
@@ -57,7 +57,8 @@ $script:ShopCatUrl = "https://goodshopit.online/categories/gpt-recharge?$($scrip
 $script:SmsOnceUrl = "https://goodshopit.online/products/codex-phone-once-channel-2?$($script:UtmBase)&utm_content=menu-sms-ch2"
 $script:CodexApiUrl = "https://goodshopit.online/products/goodshop-prodseller-codex10m?$($script:UtmBase)&utm_content=menu-codex-api10m"
 $script:LoginToolRepoUrl = 'https://github.com/betterzhu6-glitch/codex-login-troubleshooter'
-$script:CalcUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator'
+$script:CalcBaseUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/'
+$script:CalcUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices'
 $script:RepoUrl = 'https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh'
 
 function Write-ColorLine {
@@ -155,7 +156,7 @@ function Show-InteractiveMenu {
     Write-Host '  [5] Codex 单次接码·渠道2（过 add-phone 手机验证）  : goodshopit.online/products/codex-phone-once-channel-2'
     Write-Host '  [6] Codex API 10M 短期包（按量直用，免客户端验证） : goodshopit.online/products/goodshop-prodseller-codex10m'
     Write-Host ("  [7] Codex 登录 7 项深度自检工具（OAuth/IPv6/1455） : {0}" -f $script:LoginToolRepoUrl)
-    Write-Host ("  [8] 2026 Codex 费用与套餐交互计算器（在线选型）    : {0}" -f $script:CalcUrl)
+    Write-Host ("  [8] Codex 实时充值比价 & 5h/周额度重置倒计时页     : {0}" -f $script:CalcUrl)
     if ($isInteractive) {
         Write-ColorLine '  [Enter] 直接关闭当前窗口' -Color DarkGray
     }
@@ -178,7 +179,7 @@ function Show-InteractiveMenu {
             '5' { Open-BrowserUrl -Url $script:SmsOnceUrl -Label 'Codex 单次接码·渠道2' }
             '6' { Open-BrowserUrl -Url $script:CodexApiUrl -Label 'Codex API 10M 短期包' }
             '7' { Open-BrowserUrl -Url $script:LoginToolRepoUrl -Label 'Codex 登录 7 项深度诊断工具' }
-            '8' { Open-BrowserUrl -Url $script:CalcUrl -Label '2026 Codex 费用与套餐交互计算器' }
+            '8' { Open-BrowserUrl -Url $script:CalcUrl -Label 'Codex 实时比价与额度重置倒计时工作台' }
             'q' { return }
             '0' { return }
             default {
@@ -190,14 +191,14 @@ function Show-InteractiveMenu {
 
 $redactLabel = if ($Redact) { '已开启（录屏/截图脱敏）' } else { '未开启（标准模式）' }
 Write-ColorLine '======================================================================' -Color Cyan
-Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Windows)' -Color Cyan
+Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Windows)' -Color Cyan
 Write-ColorLine '======================================================================' -Color Cyan
 Write-ColorLine ("PowerShell: {0} | 时间: {1} | 脱敏模式: {2}" -f $PSVersionTable.PSVersion.ToString(), (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $redactLabel) -Color DarkGray
 
 # ==============================================================================
-# [1/3] 环境变量与计费通道冲突检查（全程不打印明文 Key）
+# [1/4] 环境变量与计费通道冲突检查（全程不打印明文 Key）
 # ==============================================================================
-Write-Section '1/3' '环境变量与计费通道冲突检查（不打印明文 Key）'
+Write-Section '1/4' '环境变量与计费通道冲突检查（不打印明文 Key）'
 
 $vars = @('OPENAI_API_KEY', 'OPENAI_BASE_URL', 'OPENAI_ORG_ID', 'OPENAI_PROJECT', 'CODEX_API_KEY')
 $conflictFound = $false
@@ -224,9 +225,9 @@ if ($conflictFound) {
 }
 
 # ==============================================================================
-# [2/3] Node.js / Codex CLI 与本地配置目录检查
+# [2/4] Node.js / Codex CLI 与本地配置目录检查
 # ==============================================================================
-Write-Section '2/3' 'Node.js / Codex CLI 与 ~/.codex 配置检查'
+Write-Section '2/4' 'Node.js / Codex CLI 与 ~/.codex 配置检查'
 
 if (Get-Command node -ErrorAction SilentlyContinue) {
     Write-Ok ("Node.js 已安装: {0}" -f ((node -v 2>$null) -join '').Trim())
@@ -265,9 +266,9 @@ if (Test-Path $codexDir) {
 }
 
 # ==============================================================================
-# [3/3] OpenAI 核心端点 HTTPS 连通性检查
+# [3/4] OpenAI 核心端点 HTTPS 连通性检查
 # ==============================================================================
-Write-Section '3/3' 'OpenAI 核心端点 HTTPS 连通性检查'
+Write-Section '3/4' 'OpenAI 核心端点 HTTPS 连通性检查'
 
 foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
     $code = 0
@@ -276,7 +277,7 @@ foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
         $req.Method = 'HEAD'
         $req.Timeout = 8000
         $req.AllowAutoRedirect = $false
-        $req.UserAgent = 'codex-env-checker/1.2.0'
+        $req.UserAgent = 'codex-env-checker/1.3.0'
         $resp = $req.GetResponse()
         $code = [int]$resp.StatusCode
         $resp.Close()
@@ -297,6 +298,100 @@ foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
         Write-Fail ("{0} -> 无法连通（HTTP {1:D3}，请检查代理或开启 TUN 模式）" -f $target, $code)
         Add-FixHint '【修复终端代理】终端当前无法直连 OpenAI 端点，请开启代理客户端 TUN/增强模式或配置 HTTPS_PROXY。'
     }
+}
+
+# ==============================================================================
+# [4/4] Codex 5h/周额度与实时重置时间自查（只读 ~/.codex/sessions 元数据，绝不读取对话）
+# ==============================================================================
+Write-Section '4/4' 'Codex 5h/周额度与实时重置时间自查（只读本地 rate_limits 元数据）'
+
+function ConvertFrom-EpochLocal {
+    param([long]$EpochSec)
+    $origin = New-Object System.DateTime(1970, 1, 1, 0, 0, 0, [System.DateTimeKind]::Utc)
+    return $origin.AddSeconds($EpochSec).ToLocalTime()
+}
+
+function Format-RemainingSpan {
+    param([long]$TargetEpoch)
+    $nowUtc = [DateTime]::UtcNow
+    $origin = New-Object System.DateTime(1970, 1, 1, 0, 0, 0, [System.DateTimeKind]::Utc)
+    $diffSec = [long][Math]::Floor(($origin.AddSeconds($TargetEpoch) - $nowUtc).TotalSeconds)
+    if ($diffSec -le 0) { return '已重置 / 当前窗口空闲' }
+    $d = [int][Math]::Floor($diffSec / 86400)
+    $h = [int][Math]::Floor(($diffSec % 86400) / 3600)
+    $m = [int][Math]::Floor(($diffSec % 3600) / 60)
+    if ($d -gt 0) { return ("还剩 {0}天 {1}小时 {2}分钟" -f $d, $h, $m) }
+    return ("还剩 {0}小时 {1}分钟" -f $h, $m)
+}
+
+$sessionsDir = Join-Path $codexDir 'sessions'
+$latestRl = $null
+if (Test-Path $sessionsDir) {
+    $jsonlFiles = @(Get-ChildItem -Path $sessionsDir -Filter '*.jsonl' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 12)
+    foreach ($jf in $jsonlFiles) {
+        $matched = @(Select-String -Path $jf.FullName -SimpleMatch '"rate_limits"' -ErrorAction SilentlyContinue)
+        if ($matched.Count -gt 0) {
+            for ($k = $matched.Count - 1; $k -ge 0; $k--) {
+                try {
+                    $obj = $matched[$k].Line | ConvertFrom-Json -ErrorAction Stop
+                    $rl = $null
+                    if ($obj.PSObject.Properties['payload'] -and $obj.payload -and $obj.payload.PSObject.Properties['rate_limits']) {
+                        $rl = $obj.payload.rate_limits
+                    } elseif ($obj.PSObject.Properties['rate_limits']) {
+                        $rl = $obj.rate_limits
+                    }
+                    if ($rl -and ($rl.primary -or $rl.secondary)) {
+                        $latestRl = $rl
+                        break
+                    }
+                } catch {}
+            }
+        }
+        if ($latestRl) { break }
+    }
+}
+
+if ($latestRl) {
+    $qsParts = New-Object System.Collections.Generic.List[string]
+    if ($latestRl.primary) {
+        $p5 = $latestRl.primary.used_percent
+        $r5 = [long]$latestRl.primary.resets_at
+        $r5Local = (ConvertFrom-EpochLocal -EpochSec $r5).ToString('yyyy-MM-dd HH:mm:ss')
+        $r5Rem = Format-RemainingSpan -TargetEpoch $r5
+        $r5Active = ($r5 -gt [long][Math]::Floor(([DateTime]::UtcNow - (New-Object System.DateTime(1970,1,1,0,0,0,[DateTimeKind]::Utc))).TotalSeconds))
+        $qsParts.Add(("p5={0}" -f $p5))
+        $qsParts.Add(("r5={0}" -f $r5))
+        if ($r5Active -and [double]$p5 -ge 85) {
+            Write-Warn ("5h 滚动窗口：已用 {0}% | 重置时间 {1}（{2}）" -f $p5, $r5Local, $r5Rem)
+            Add-FixHint '【5h 窗口接近触顶】可等待上方重置倒计时，或按需加购 Codex Credits 点数（250/500 点）或短期 API 冲刺包继续编码。'
+        } else {
+            Write-Ok ("5h 滚动窗口：上次记录 {0}% | 重置时间 {1}（{2}）" -f $p5, $r5Local, $r5Rem)
+        }
+    }
+    if ($latestRl.secondary) {
+        $p7 = $latestRl.secondary.used_percent
+        $r7 = [long]$latestRl.secondary.resets_at
+        $r7Local = (ConvertFrom-EpochLocal -EpochSec $r7).ToString('yyyy-MM-dd HH:mm:ss')
+        $r7Rem = Format-RemainingSpan -TargetEpoch $r7
+        $r7Active = ($r7 -gt [long][Math]::Floor(([DateTime]::UtcNow - (New-Object System.DateTime(1970,1,1,0,0,0,[DateTimeKind]::Utc))).TotalSeconds))
+        $qsParts.Add(("p7={0}" -f $p7))
+        $qsParts.Add(("r7={0}" -f $r7))
+        if ($r7Active -and [double]$p7 -ge 85) {
+            Write-Warn ("7天周配额窗口：已用 {0}% | 重置时间 {1}（{2}）" -f $p7, $r7Local, $r7Rem)
+            Add-FixHint '【周配额接近触顶】本周剩余额度紧张，可在在线比价页对比加购 Codex 点数或升级 Pro 5x 的成本。'
+        } else {
+            Write-Ok ("7天周配额窗口：已用 {0}% | 重置时间 {1}（{2}）" -f $p7, $r7Local, $r7Rem)
+        }
+    }
+    if ($latestRl.credits -and $null -ne $latestRl.credits.balance) {
+        Write-Info ("Codex Credits 点数余额: {0}" -f $latestRl.credits.balance)
+        $qsParts.Add(("cr={0}" -f $latestRl.credits.balance))
+    }
+    if ($qsParts.Count -gt 0) {
+        $script:CalcUrl = "{0}?{1}#reset-tracker" -f $script:CalcBaseUrl, ($qsParts -join '&')
+    }
+} else {
+    Write-Info '未在 ~/.codex/sessions 检测到历史 rate_limits 元数据（在 Codex CLI 中运行一次 /status 即可生成，也可直接在菜单 [8] 手动启动 5h 倒计时）'
 }
 
 # ==============================================================================

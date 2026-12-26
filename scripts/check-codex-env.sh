@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · macOS/Linux/WSL2)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · macOS/Linux/WSL2)
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
 #            安装状态与 OpenAI 端点连通性。
@@ -41,7 +41,8 @@ SHOP_CAT_URL="https://goodshopit.online/categories/gpt-recharge?${UTM_BASE}&utm_
 SMS_ONCE_URL="https://goodshopit.online/products/codex-phone-once-channel-2?${UTM_BASE}&utm_content=menu-sms-ch2"
 CODEX_API_URL="https://goodshopit.online/products/goodshop-prodseller-codex10m?${UTM_BASE}&utm_content=menu-codex-api10m"
 LOGIN_TOOL_REPO_URL="https://github.com/betterzhu6-glitch/codex-login-troubleshooter"
-CALC_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator"
+CALC_BASE_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/"
+CALC_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices"
 REPO_URL="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh"
 
 if [[ -t 1 ]] && [[ -z "${NO_COLOR:-}" ]]; then
@@ -118,7 +119,7 @@ show_interactive_menu() {
   echo "  [5] Codex 单次接码·渠道2（过 add-phone 手机验证）  : goodshopit.online/products/codex-phone-once-channel-2"
   echo "  [6] Codex API 10M 短期包（按量直用，免客户端验证） : goodshopit.online/products/goodshop-prodseller-codex10m"
   echo "  [7] Codex 登录 7 项深度自检工具（OAuth/IPv6/1455） : ${LOGIN_TOOL_REPO_URL}"
-  echo "  [8] 2026 Codex 费用与套餐交互计算器（在线选型）    : ${CALC_URL}"
+  echo "  [8] Codex 实时充值比价 & 5h/周额度重置倒计时页     : ${CALC_URL}"
   if [[ "$is_interactive" == true ]]; then
     printf '%s  [Enter] 直接关闭退出%s\n' "$C_DIM" "$C_RESET"
   fi
@@ -144,7 +145,7 @@ show_interactive_menu() {
       5) open_browser_url "$SMS_ONCE_URL" "Codex 单次接码·渠道2" ;;
       6) open_browser_url "$CODEX_API_URL" "Codex API 10M 短期包" ;;
       7) open_browser_url "$LOGIN_TOOL_REPO_URL" "Codex 登录 7 项深度诊断工具" ;;
-      8) open_browser_url "$CALC_URL" "2026 Codex 费用与套餐交互计算器" ;;
+      8) open_browser_url "$CALC_URL" "Codex 实时比价与额度重置倒计时工作台" ;;
       *) printf '  %s输入无效，请输入 1~8，或直接按 Enter 键关闭退出。%s\n' "$C_YELLOW" "$C_RESET" ;;
     esac
   done
@@ -154,11 +155,11 @@ redact_label="未开启（标准模式）"
 [[ "$REDACT" == true ]] && redact_label="已开启（录屏/截图脱敏）"
 
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
-printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
+printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.3.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s系统: %s | 时间: %s | 脱敏模式: %s%s\n' "$C_DIM" "$(uname -s) $(uname -m)" "$(date '+%Y-%m-%d %H:%M:%S')" "$redact_label" "$C_RESET"
 
-section "1/3" "环境变量与计费通道冲突检查（不打印明文 Key）"
+section "1/4" "环境变量与计费通道冲突检查（不打印明文 Key）"
 FOUND=0
 for var in OPENAI_API_KEY OPENAI_BASE_URL OPENAI_ORG_ID OPENAI_PROJECT CODEX_API_KEY; do
   val="${!var:-}"
@@ -173,7 +174,7 @@ if (( FOUND == 1 )); then
   add_fix_hint "【解除 Plus 与 API 计费冲突】若你已开通 ChatGPT Plus/Pro 却报 insufficient_quota，请先清理残留环境变量：unset OPENAI_API_KEY OPENAI_BASE_URL（并检查 ~/.zshrc / ~/.bashrc 中是否有历史导出）。"
 fi
 
-section "2/3" "Node.js / Codex CLI 与 ~/.codex 配置检查"
+section "2/4" "Node.js / Codex CLI 与 ~/.codex 配置检查"
 if command -v node >/dev/null 2>&1; then
   ok "Node.js 已安装: $(node -v 2>/dev/null || echo unknown)"
 else
@@ -201,7 +202,7 @@ else
   ok "~/.codex 目录尚未初始化（本地状态干净）"
 fi
 
-section "3/3" "OpenAI 核心端点 HTTPS 连通性检查"
+section "3/4" "OpenAI 核心端点 HTTPS 连通性检查"
 if ! command -v curl >/dev/null 2>&1; then
   warn "未检测到 curl，跳过 HTTPS 连通性检测"
 else
@@ -219,6 +220,109 @@ else
       add_fix_hint "【修复终端代理】终端当前无法直连 OpenAI 端点，请开启代理客户端 TUN/增强模式或配置 HTTPS_PROXY。"
     fi
   done
+fi
+
+section "4/4" "Codex 5h/周额度与实时重置时间自查（只读本地 rate_limits 元数据）"
+QUOTA_OUT=""
+if [[ -d "$HOME/.codex/sessions" ]]; then
+  if command -v python3 >/dev/null 2>&1; then
+    QUOTA_OUT="$(python3 - "$HOME/.codex/sessions" <<'PYEOF'
+import json, pathlib, sys, time
+sdir = pathlib.Path(sys.argv[1])
+files = sorted(sdir.rglob("*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:12]
+rl = None
+for f in files:
+    try:
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+    except Exception:
+        continue
+    for ln in reversed(lines):
+        if '"rate_limits"' not in ln:
+            continue
+        try:
+            obj = json.loads(ln)
+            cand = (obj.get("payload") or {}).get("rate_limits") or obj.get("rate_limits")
+            if isinstance(cand, dict) and (cand.get("primary") or cand.get("secondary")):
+                rl = cand
+                break
+        except Exception:
+            pass
+    if rl:
+        break
+if not rl:
+    sys.exit(0)
+def fmt_rem(ts):
+    d = int(ts - time.time())
+    if d <= 0: return "已重置 / 当前窗口空闲"
+    days, rem = divmod(d, 86400)
+    hrs, rem = divmod(rem, 3600)
+    mins = rem // 60
+    return f"还剩 {days}天 {hrs}小时 {mins}分钟" if days else f"还剩 {hrs}小时 {mins}分钟"
+def fmt_tm(ts):
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts))
+qs = []
+p = rl.get("primary") or {}
+if p.get("resets_at"):
+    u5, r5 = p.get("used_percent", 0), int(p["resets_at"])
+    qs.extend([f"p5={u5}", f"r5={r5}"])
+    lvl = "WARN" if (r5 > time.time() and float(u5) >= 85) else "OK"
+    print(f"{lvl}|5h 滚动窗口：上次记录 {u5}% | 重置时间 {fmt_tm(r5)}（{fmt_rem(r5)}）")
+s = rl.get("secondary") or {}
+if s.get("resets_at"):
+    u7, r7 = s.get("used_percent", 0), int(s["resets_at"])
+    qs.extend([f"p7={u7}", f"r7={r7}"])
+    lvl = "WARN" if (r7 > time.time() and float(u7) >= 85) else "OK"
+    print(f"{lvl}|7天周配额窗口：已用 {u7}% | 重置时间 {fmt_tm(r7)}（{fmt_rem(r7)}）")
+cr = (rl.get("credits") or {}).get("balance")
+if cr is not None:
+    qs.append(f"cr={cr}")
+    print(f"INFO|Codex Credits 点数余额: {cr}")
+if qs:
+    print("QS|" + "&".join(qs))
+PYEOF
+)"
+  elif command -v node >/dev/null 2>&1; then
+    QUOTA_OUT="$(node -e '
+const fs=require("fs"),path=require("path");
+function walk(d,acc){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p,acc);else if(e.name.endsWith(".jsonl"))acc.push({p,mt:fs.statSync(p).mtimeMs});}}
+const files=[];try{walk(process.argv[1],files);}catch{}
+files.sort((a,b)=>b.mt-a.mt);
+let rl=null;
+for(const f of files.slice(0,12)){
+  const lines=fs.readFileSync(f.p,"utf8").split(/\r?\n/);
+  for(let i=lines.length-1;i>=0;i--){
+    if(!lines[i].includes("\"rate_limits\""))continue;
+    try{const o=JSON.parse(lines[i]);const c=(o.payload&&o.payload.rate_limits)||o.rate_limits;if(c&&(c.primary||c.secondary)){rl=c;break;}}catch{}
+  }
+  if(rl)break;
+}
+if(!rl)process.exit(0);
+const pad=n=>n<10?"0"+n:""+n;
+const fmtTm=ts=>{const d=new Date(ts*1000);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;};
+const fmtRem=ts=>{const d=Math.floor(ts-Date.now()/1000);if(d<=0)return "已重置 / 当前窗口空闲";const days=Math.floor(d/86400),h=Math.floor((d%86400)/3600),m=Math.floor((d%3600)/60);return days?`还剩 ${days}天 ${h}小时 ${m}分钟`:`还剩 ${h}小时 ${m}分钟`;};
+const qs=[];
+if(rl.primary&&rl.primary.resets_at){const u=rl.primary.used_percent||0,r=Math.floor(rl.primary.resets_at);qs.push("p5="+u,"r5="+r);console.log(`${(r>Date.now()/1000&&u>=85)?"WARN":"OK"}|5h 滚动窗口：上次记录 ${u}% | 重置时间 ${fmtTm(r)}（${fmtRem(r)}）`);}
+if(rl.secondary&&rl.secondary.resets_at){const u=rl.secondary.used_percent||0,r=Math.floor(rl.secondary.resets_at);qs.push("p7="+u,"r7="+r);console.log(`${(r>Date.now()/1000&&u>=85)?"WARN":"OK"}|7天周配额窗口：已用 ${u}% | 重置时间 ${fmtTm(r)}（${fmtRem(r)}）`);}
+if(rl.credits&&rl.credits.balance!=null){qs.push("cr="+rl.credits.balance);console.log(`INFO|Codex Credits 点数余额: ${rl.credits.balance}`);}
+if(qs.length)console.log("QS|"+qs.join("&"));
+' "$HOME/.codex/sessions" 2>/dev/null || true)"
+  fi
+fi
+
+if [[ -n "$QUOTA_OUT" ]]; then
+  while IFS='|' read -r lvl msg; do
+    case "$lvl" in
+      OK) ok "$msg" ;;
+      WARN)
+        warn "$msg"
+        add_fix_hint "【配额接近触顶】可等待上方重置倒计时，或按需加购 Codex Credits 点数（250/500 点）或短期 API 冲刺包继续编码。"
+        ;;
+      INFO) info "$msg" ;;
+      QS) CALC_URL="${CALC_BASE_URL}?${msg}#reset-tracker" ;;
+    esac
+  done <<< "$QUOTA_OUT"
+else
+  info "未在 ~/.codex/sessions 检测到历史 rate_limits 元数据（在 Codex CLI 运行 /status 即可生成，或菜单 [8] 手动启动 5h 倒计时）"
 fi
 
 printf '\n%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
