@@ -1,11 +1,11 @@
-# 2026 codex怎么充值（Codex 怎么充值）？GPT 怎么充值 / ChatGPT Plus、点数与 API 排坑指南
+# 2026 codex怎么充值（Codex充值 / Codex 怎么充值）？ChatGPT充值、Plus/点数/API 与 WildCard 停服替代指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![交互计算器](https://img.shields.io/badge/在线工具-Codex%20费用与套餐计算器-6366f1)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)
 [![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
 
-面向中文开发者的 **2026 codex怎么充值（Codex 怎么充值）/ GPT 怎么充值** 实操对照、交互式套餐计算器与零密钥自检脚本（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），重点解决国内无海外信用卡充值、首次登录 `auth.openai.com/add-phone` 手机验证、开通 Plus 后仍报 `insufficient_quota`（`OPENAI_API_KEY` 冲突），以及 ChatGPT Plus / Pro 订阅、Codex 点数加购与 API 额度选型问题。
+面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）/ ChatGPT充值（GPT 怎么充值）** 实操对照、交互式套餐计算器与零密钥自检脚本（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），重点解决 **WildCard 等虚拟卡停服后的国内续费替代**、首次登录 `auth.openai.com/add-phone` 手机验证、开通 Plus 后仍报 `insufficient_quota`（`OPENAI_API_KEY` 冲突），以及 ChatGPT Plus / Pro 订阅、Codex 点数加购与 API 额度选型问题。
 
 > **🧮 30 秒不知道选哪种最省钱？**
 > 直接打开本仓库配套的 **[2026 Codex 费用与套餐交互计算器（GitHub Pages）](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)**，按你的代码强度、是否有海外卡/苹果设备、以及是否卡 `add-phone` 自动给出最优方案与避坑提示。
@@ -77,9 +77,9 @@ Get-ChildItem Env:OPENAI*
 - 输入号码前先选好国家区号，勿重复输入国家码，通道选择 SMS。
 - 验证通过后建议立即开启本地 TOTP 2FA 验证器；需要 OAuth / IPv6 / 1455 端口深度排障可使用配套开源工具 [codex-login-troubleshooter](https://github.com/betterzhu6-glitch/codex-login-troubleshooter)。
 
-### Q3: 官网绑卡提示 `Your card was declined`
-- 国内双币卡常被 Stripe BIN 规则拦截，**连拒 2 次立即停手冷却 24 小时**，避免触发账号支付风控。
-- 优先改用「独立美区 Apple ID（俄勒冈/特拉华免税州）+ 正规苹果礼品卡内购」或免密码本人账号直充，详见 [Stripe 拒付排查指南](https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=faq-card-declined)。
+### Q3: 官网绑卡提示 `Your card was declined` 或 WildCard 虚拟卡停服怎么续费？
+- **先止损防风控**：国内双币卡或失效虚拟卡常被 Stripe BIN 规则拦截，**连拒 2 次立即停手冷却 24 小时**；原 WildCard 订阅用户先在 `chatgpt.com` 设置 → Billing 取消原卡自动续费，避免重复扣款失败触发风控。
+- **平滑替代路线（无需再折腾高风控虚拟卡）**：有苹果设备优先走「独立美区 Apple ID（俄勒冈/特拉华免税州）+ 正规苹果礼品卡内购」；无苹果设备可在当前周期到期后核对免密码本人账号直充（参考 **¥119/月起**，实时价格与库存以商品页为准），详见 [Stripe 拒付排查指南](https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=faq-card-declined) 与 [在线套餐计算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)。
 
 ## 4. 官方免费与开源福利入口
 - OpenAI Codex 官方文档与 CLI 仓库：https://github.com/openai/codex

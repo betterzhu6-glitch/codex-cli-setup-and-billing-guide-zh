@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值？套餐计算器、苹果礼品卡与 API 排坑指南</title>
-  <meta name="description" content="2026 国内 codex怎么充值（Codex 怎么充值）与 GPT 怎么充值完整实操指南：内置 Codex 费用与套餐交互计算器，覆盖美区 Apple ID 免税州苹果礼品卡内购、微信/支付宝本人直充、ChatGPT Plus/Pro/Codex 点数与 API 账单边界、Stripe 拒付排查及 insufficient_quota / add-phone 零密钥自检脚本。" />
-  <meta name="keywords" content="codex怎么充值,Codex 怎么充值,GPT怎么充值,ChatGPT Plus怎么充值,Codex点数加购,美区Apple ID苹果礼品卡,Your card was declined,OPENAI_API_KEY insufficient_quota,add-phone手机验证,OpenAI API充值" />
+  <title>2026 codex怎么充值（Codex充值 / Codex 怎么充值）&amp; ChatGPT充值？套餐计算器、WildCard 停服替代与排坑指南</title>
+  <meta name="description" content="2026 国内 codex怎么充值（Codex充值 / Codex 怎么充值）与 ChatGPT充值（GPT 怎么充值）实操指南：内置 Codex 费用与套餐交互计算器，覆盖 WildCard 虚拟卡停服替代方案、美区 Apple ID 免税州苹果礼品卡内购、微信/支付宝本人直充、Codex 点数加购、API 账单边界及 insufficient_quota / add-phone 零密钥自检脚本。" />
+  <meta name="keywords" content="codex怎么充值,Codex充值,Codex 怎么充值,ChatGPT充值,GPT怎么充值,ChatGPT Plus怎么充值,WildCard停服怎么充值ChatGPT,Codex点数加购,美区Apple ID苹果礼品卡,Your card was declined,OPENAI_API_KEY insufficient_quota,add-phone手机验证" />
   <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta name="google-site-verification" content="hOCCtfC61TO5VPSQPg907RSy1fXe-EvYHiRVVZYmyj8" />
   <meta name="msvalidate.01" content="BBFC5F64AD0F10B9F4C3778DE338BCAA" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值：交互套餐计算器与排坑指南" />
+  <meta property="og:title" content="2026 codex怎么充值（Codex充值）&amp; ChatGPT充值：交互套餐计算器与 WildCard 停服替代指南" />
   <meta property="og:description" content="30 秒测算 ChatGPT Plus / Pro、美区苹果礼品卡、Codex 点数与 API 哪种最划算，附 Stripe 拒付、add-phone 验证与 insufficient_quota 零密钥自检脚本。" />
   <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
@@ -55,6 +55,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "不互通。已有 Plus/Pro 订阅在周期内触发限额时，可按需加购 Codex Credits 点数（如 250 点或 500 点，仅用于账号登录态补充）；若仅跑脚本或短期大流量冲刺，则可使用独立 API 余额或兼容 API 额度包，两者无法互转。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "WildCard 等虚拟信用卡停服后，2026 国内怎么继续给 ChatGPT Plus / Codex充值？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "无需再去折腾高风控的新虚拟卡。首先在 ChatGPT 设置中取消即将扣费失败的旧虚拟卡自动续费；有 iPhone/iPad/Mac 时直接改走美区 Apple ID（俄勒冈/特拉华免税州）+ 正规美区苹果礼品卡内购 Plus；没有苹果设备时，可在当前周期到期后改走免密码本人账号直充（支持微信/支付宝，参考 ¥119/月起，实时价格与库存以商品页为准）或短期 API 额度包。"
         }
       },
       {
@@ -300,8 +308,8 @@
         <span class="badge ok">codex怎么充值 · 交互计算器</span>
         <span class="badge">MIT 开源零密钥脚本 v1.2.0</span>
       </div>
-      <h1>2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值完全指南</h1>
-      <p class="muted">面向中文开发者的 <strong>OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI</strong> 充值选型与排坑页：支持 30 秒交互测算 <strong>ChatGPT Plus / Pro 订阅、美区苹果礼品卡内购、Codex 点数加购与 API 额度包</strong>，附 <code>insufficient_quota</code> 环境变量冲突与 <code>auth.openai.com/add-phone</code> 零密钥自检脚本。</p>
+      <h1>2026 codex怎么充值（Codex充值 / Codex 怎么充值）&amp; ChatGPT充值完全指南</h1>
+      <p class="muted">面向中文开发者的 <strong>OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI</strong> 充值选型、<strong>WildCard 停服替代</strong>与排坑页：支持 30 秒交互测算 <strong>ChatGPT Plus / Pro 订阅、美区苹果礼品卡内购、Codex 点数加购与 API 额度包</strong>，附 <code>insufficient_quota</code> 环境变量冲突与 <code>auth.openai.com/add-phone</code> 零密钥自检脚本。</p>
       <div class="btns">
         <a class="btn accent" href="#calculator">🧮 30 秒测算 Codex 省钱方案</a>
         <a class="btn primary" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-codex-recharge">Codex 怎么充值图文教程</a>
@@ -350,6 +358,10 @@
             <button type="button" class="opt-btn" data-val="apple">
               有 iPhone / iPad / Mac（可走美区苹果礼品卡）
               <small>愿意注册独立美区 Apple ID + 免税州内购官方订阅</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="wildcard">
+              原 WildCard / 虚拟卡停服或被 Stripe 拒付
+              <small>旧虚拟卡无法续费，想平滑保住原账号并继续用 Codex 与 Plus</small>
             </button>
             <button type="button" class="opt-btn" data-val="card">
               持有境外实体 Visa / Mastercard（支持 3DS）
@@ -566,6 +578,20 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
               { label: "看美区苹果礼品卡 5 步图文教程", url: link("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "calc-daily-apple-guide"), cls: "primary" },
               { label: "对比免密码 Plus 本人直充（参考 ¥119/月起）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-apple-alt"), cls: "" },
               { label: "Codex 充值与登录避坑教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-daily-apple-codex"), cls: "" }
+            ];
+          } else if (state.pay === "wildcard") {
+            plan.tag = "WildCard 停服平滑迁移";
+            plan.title = "停用旧虚拟卡 → 改走苹果礼品卡内购或免密码 Plus 本人直充";
+            plan.price = "参考 ¥119/月起 · 或 $19.99";
+            plan.reasons = [
+              "第一步：先在 chatgpt.com 设置 → Billing 中取消已失效虚拟卡的自动续费，避免连续扣款失败触发账号风控。",
+              "第二步：有苹果设备可改走独立美区 Apple ID（免税州）+ 正规美区苹果礼品卡内购；无苹果设备无需再开高风控新虚拟卡，等原周期到期后直接核对免密码本人账号直充（参考 ¥119/月起）。",
+              "提醒：不要连续 3 次用同一批失效卡段硬试绑卡，也绝不把原账号密码交给陌生代充。"
+            ];
+            plan.ctas = [
+              { label: "核对免密码 Plus 本人直充实时现货", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-wildcard-plus"), cls: "primary" },
+              { label: "看美区苹果礼品卡内购 5 步教程", url: link("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "calc-wildcard-apple"), cls: "accent" },
+              { label: "Stripe 拒付冷却与避坑指南", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-wildcard-declined"), cls: "" }
             ];
           } else if (state.pay === "card") {
             plan.tag = "日常主力官方直绑";

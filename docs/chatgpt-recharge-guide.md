@@ -1,4 +1,4 @@
-# 2026 codex怎么充值（Codex 怎么充值）& GPT 怎么充值？国内 ChatGPT Plus / Pro 与 OpenAI API 完整指南
+# 2026 codex怎么充值（Codex充值 / Codex 怎么充值）& ChatGPT充值？国内 Plus/Pro、WildCard 替代与 API 完整指南
 
 > 本文面向中文用户与开发者，拆解 **ChatGPT Plus / Pro 订阅**、**Codex 点数加购** 与 **OpenAI API 余额** 的计费差异、国内常见充值路径、支付风控（`Your card was declined`）排查以及首次登录 `add-phone` 验证准备。不确定选哪种组合最省钱时，可先用配套 **[2026 Codex 费用与套餐交互计算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)** 30 秒测算。文中提及的第三方参考价为 **2026-12-26 核验数据**，实时价格、库存与售后规则请以各平台实时页面为准。
 
@@ -44,9 +44,10 @@
 
 ## 4. 高频失败原因排查
 
-### Q1: 网页绑卡提示 `Your card was declined`
-- **核对账单地址**：使用 Stripe 校验时，邮编与国家需与发卡行预留一致。
-- **更换支付通道**：同一张卡短时间内连续被拒超过 2 次后立刻停手冷却 24 小时，避免触发账号支付风控；改用美区 App Store 礼品卡内购或免密码本人直充路径。
+### Q1: 网页绑卡提示 `Your card was declined` 或 WildCard 等虚拟卡停服怎么迁移？
+- **原虚拟卡用户先取消旧自动续费**：前往 ChatGPT 设置 → Billing 解除失效卡自动扣费，防止扣款重试触发账号风控。
+- **核对账单地址**：使用实体外币卡走 Stripe 校验时，邮编与国家需与发卡行预留一致。
+- **更换支付通道**：同一张卡短时间内连续被拒超过 2 次后立刻停手冷却 24 小时；无需再折腾高风控虚拟卡，直接改用美区 App Store 礼品卡内购或当前周期到期后的免密码本人直充路径。
 - **排查网络环境**：尽量避开多人共享机房节点，保持登录、下单与 3DS 验证在同一稳定出口。
 
 ### Q2: 开通 Plus 后，登录 Codex 仍提示 `auth.openai.com/add-phone`
