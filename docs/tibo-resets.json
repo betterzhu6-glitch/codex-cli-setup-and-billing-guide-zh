@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-26T17:48:58Z",
-  "checkedAt": "2026-12-26T17:48:03.476Z",
+  "updatedAt": "2026-12-26T21:33:15Z",
+  "checkedAt": "2026-12-26T21:32:04.661Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -105,9 +105,9 @@
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
-    "probabilityPct": 78,
+    "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-02T17:48:19.081Z"
+    "by": "2027-01-02T21:32:18.935Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -417,8 +417,8 @@
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
-      "publishedAt": "2026-12-26T07:47:05Z",
-      "date": "2026-12-26",
+      "publishedAt": "2026-12-26T17:16:46Z",
+      "date": "2026-12-27",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
