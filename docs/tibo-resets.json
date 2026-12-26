@@ -1,0 +1,88 @@
+{
+  "updatedAt": "2026-12-26T12:00:00Z",
+  "maintainer": "betterzhu6-glitch",
+  "maintainerNote": "官方重置公告与提前预告以 Tibo（@thsottiaux）及 OpenAI 官方通道为准；欢迎通过 GitHub Issue / PR 同步最新预告。",
+  "officialSources": {
+    "tiboX": "https://x.com/thsottiaux",
+    "openaiUsage": "https://chatgpt.com/#settings/Usage",
+    "openaiStatus": "https://status.openai.com/",
+    "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
+  },
+  "upcoming": {
+    "status": "watching",
+    "badge": "观察期 · 暂无已官宣未来固定日期",
+    "title": "圣诞节全局重置已于 2026-12-25 落地；重点关注下一轮「元旦 / 新年假期」与重大更新预告",
+    "detail": "Tibo（@thsottiaux）刚在 12/19–12/25 连续触发圣诞季全局重置，短期内再度立刻全局重置的概率偏低。一旦 X 出现官方提前预告（含新年活动、模型更新或故障补偿），本看板将第一时间置顶并同步更新时间；也可先检查账号是否已收到可手动兑换的「储备重置卡（Banked Reset）」。",
+    "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版",
+    "announcedAt": null,
+    "startsAt": null,
+    "sourceUrl": "https://x.com/thsottiaux"
+  },
+  "stats": {
+    "lastGlobalResetDate": "2026-12-25T16:00:00Z",
+    "avgIntervalDays": "4–6 天（高峰/发版季）",
+    "cooldownNote": "刚发生过全局重置后 48–72 小时通常处于冷却期"
+  },
+  "events": [
+    {
+      "date": "2026-12-25",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "title": "圣诞节假期 Codex 全局额度重置（Christmas Reset）",
+      "scope": "Plus / Pro / Business（符合条件付费档位）",
+      "summary": "Tibo 在圣诞节期间宣布并推送全局重置，覆盖 5 小时与每周额度窗口，缓解圣诞假期高强度编码与新模型体验期的限额压力。",
+      "sourceLabel": "@thsottiaux / 社区实证",
+      "sourceUrl": "https://x.com/thsottiaux"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "title": "12 月中下旬圣诞季预热全局重置",
+      "scope": "Plus / Pro / Business",
+      "summary": "配合 12 月中下旬模型切换与高峰并发，官方面向活跃付费用户触发全局额度刷新。",
+      "sourceLabel": "@thsottiaux / 社区追踪",
+      "sourceUrl": "https://x.com/thsottiaux"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "multiplier",
+      "typeLabel": "全局重置 + 倍率提升",
+      "title": "OpenAI 11 周年 & GPT-6.3 Astra 发布：全局重置 + 付费档位 3x 倍率",
+      "scope": "Plus / Pro / Business",
+      "summary": "伴随 OpenAI 成立 11 周年与 GPT-6.3 Astra 发布，官方同步触发重大全局额度重置并推出付费档位阶段性倍率提升。",
+      "sourceLabel": "OpenAI / @thsottiaux",
+      "sourceUrl": "https://x.com/thsottiaux"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "banked",
+      "typeLabel": "储备重置卡",
+      "title": "ChatGPT Business 团队定向发放储备重置卡（Banked Reset）",
+      "scope": "符合条件的 ChatGPT Business 团队",
+      "summary": "向合规 Business 工作区发放可自主选择时机兑换的储备重置卡，并附带阶段性 Fast Mode 权益。",
+      "sourceLabel": "OpenAI 官方文档",
+      "sourceUrl": "https://help.openai.com/"
+    },
+    {
+      "date": "2026-09-22",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "title": "GPT-6 集成发版里程碑全局刷新",
+      "scope": "Plus / Pro",
+      "summary": "配合 9 月 GPT-6 功能集成与社区里程碑推进，向付费用户推送全局自动重置（9 月 7 日前后亦曾有同类刷新）。",
+      "sourceLabel": "@thsottiaux / 社区记录",
+      "sourceUrl": "https://x.com/thsottiaux"
+    },
+    {
+      "date": "2026-08-29",
+      "type": "banked",
+      "typeLabel": "全局重置 + 储备机制",
+      "title": "8 月用户里程碑密集重置与 Banked Reset 机制上线",
+      "scope": "Plus / Pro / Business",
+      "summary": "活跃用户突破 15M–20M 阶段，8/08、8/25、8/29 多次触发全局重置，并逐步引入可手动核销的储备重置卡机制。",
+      "sourceLabel": "OpenAI / 社区追踪",
+      "sourceUrl": "https://x.com/thsottiaux"
+    }
+  ]
+}

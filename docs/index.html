@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 codex怎么充值（Codex充值 / 实时比价与现货查询）+ Codex 5h/周额度实时重置倒计时工具</title>
-  <meta name="description" content="2026 国内 codex怎么充值（Codex充值 / Codex 怎么充值）与 ChatGPT充值实时查询工作台：自动同步实时售价与现货库存、官网美元汇率比价、Codex 5 小时/周额度实时重置倒计时（支持本地 ~/.codex/sessions JSONL 零上传解析）、96 种套餐交互计算器、WildCard 停服替代及 insufficient_quota / add-phone 零密钥自检脚本。" />
-  <meta name="keywords" content="codex怎么充值,Codex充值,Codex 怎么充值,Codex实时充值查询,Codex额度重置查询,Codex 5小时重置,ChatGPT充值,GPT怎么充值,ChatGPT Plus怎么充值,WildCard停服怎么充值ChatGPT,Codex点数加购,OPENAI_API_KEY insufficient_quota,add-phone手机验证" />
+  <title>2026 codex怎么充值（Codex充值实时查询）+ Tibo 官方重置活动提前预告汇总 &amp; 5h/周额度重置工具</title>
+  <meta name="description" content="2026 国内 codex怎么充值（Codex充值 / Codex 怎么充值）与 Tibo（@thsottiaux）官方重置活动实时汇总工作台：置顶跟踪 Tibo 全局重置与提前预告、OpenAI 服务波动信号、储备重置卡（Banked Reset）兑换规则、Codex 实时充值比价与现货库存、本地零上传 5h/周额度重置倒计时及 96 种套餐交互计算器。" />
+  <meta name="keywords" content="tibo重置,Tibo重置,Codex官方重置,Codex重置查询,codex怎么充值,Codex充值,Codex 怎么充值,Codex实时充值查询,Codex储备重置卡,Banked Reset,Codex 5小时重置,ChatGPT充值,WildCard停服怎么充值ChatGPT,OPENAI_API_KEY insufficient_quota" />
   <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta name="google-site-verification" content="hOCCtfC61TO5VPSQPg907RSy1fXe-EvYHiRVVZYmyj8" />
   <meta name="msvalidate.01" content="BBFC5F64AD0F10B9F4C3778DE338BCAA" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="2026 Codex 实时充值比价查询 + 5h/周额度重置倒计时工具（开源免费）" />
-  <meta property="og:description" content="实时查询 ChatGPT Plus / Pro、Codex 点数、API 额度包与接码售价库存，内置本地零上传 Codex 5h/周额度重置倒计时、96 种套餐交互计算器与零密钥自检脚本。" />
+  <meta property="og:title" content="2026 Tibo 官方重置活动汇总 + Codex 实时充值比价查询 &amp; 5h/周额度重置工具" />
+  <meta property="og:description" content="汇总 Tibo（@thsottiaux）Codex 官方全局重置与提前预告、储备重置卡规则、OpenAI 实时状态，并集成实时充值现货比价与本地 5h/周额度倒计时。" />
   <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
   <script type="application/ld+json">
@@ -39,6 +39,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "日常主力开发最稳的方案是开通 ChatGPT Plus 后在 Codex 桌面端/CLI 直接账号登录。有 iPhone/iPad/Mac 时可注册独立美区 Apple ID（选俄勒冈或特拉华免税州）仅在 App Store 兑换正规 $20/$25 美区苹果礼品卡内购；无苹果设备且只有微信/支付宝时，可核对实时现货与售价的免密码本人账号直充或短期 API 体验包，切勿交出账号密码或购买多人共享号。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "什么是 Tibo 重置（Tibo Reset）？官方全局重置和储备重置卡（Banked Reset）有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tibo（@thsottiaux）是 OpenAI Codex 负责人，常在节假日、重大模型发版或服务故障补偿时宣布 Codex 全局额度重置（Automatic/Global Reset），立即将符合条件的 Plus/Pro/Business 账号 5h 与周限额拉满，不可攒着以后用。另一种是官方或推荐活动发放的储备重置卡（Banked Reset），可在桌面端 Settings > Usage & billing、网页端 Usage settings 或 Codex CLI 输入 /usage 手动兑换（通常要求对应额度低于 80%，推荐赠卡一般 30 天内过期）。"
         }
       },
       {
@@ -169,6 +177,7 @@
       margin: 22px 0;
     }
     .panel.emerald { border-color: #266041; }
+    .panel.amber { border-color: rgba(210, 153, 34, 0.55); }
     .panel-head {
       display: flex;
       flex-wrap: wrap;
@@ -178,6 +187,67 @@
       margin-bottom: 14px;
     }
     .panel-head h2 { margin: 0; border: none; padding: 0; font-size: 1.28rem; }
+
+    /* Tibo Official Reset Tracker */
+    .tibo-banner {
+      background: linear-gradient(135deg, rgba(210, 153, 34, 0.14), rgba(31, 111, 235, 0.12));
+      border: 1px solid rgba(210, 153, 34, 0.55);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .tibo-banner.announced {
+      background: linear-gradient(135deg, rgba(46, 160, 67, 0.2), rgba(31, 111, 235, 0.14));
+      border-color: var(--green-border);
+    }
+    .tibo-banner-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .tibo-banner h3 { margin: 0 0 6px; font-size: 1.06rem; color: #fff; }
+    .tibo-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .tibo-kpi {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .tibo-kpi .k-label { font-size: 0.78rem; color: var(--muted); }
+    .tibo-kpi .k-val { font-size: 1.08rem; font-weight: 800; color: #f0f6fc; margin: 4px 0 2px; }
+    .tibo-kpi .k-sub { font-size: 0.78rem; color: var(--muted); }
+    .tibo-timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .tibo-item {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .tibo-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 0.86rem; color: #79c0ff; }
+    .tibo-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #161b22;
+      color: #c9d1d9;
+    }
+    .tibo-tag.global { border-color: rgba(46, 160, 67, 0.5); color: var(--green-text); background: rgba(46, 160, 67, 0.14); }
+    .tibo-tag.banked { border-color: rgba(88, 166, 255, 0.5); color: #79c0ff; background: rgba(88, 166, 255, 0.14); }
+    .tibo-tag.multiplier { border-color: rgba(210, 153, 34, 0.55); color: #f2cc60; background: rgba(210, 153, 34, 0.15); }
+    .tibo-rules {
+      margin-top: 14px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.87rem;
+    }
+    .tibo-rules ul { margin: 8px 0 0; padding-left: 18px; }
+    .tibo-rules li { margin-bottom: 4px; }
 
     /* Live Price Bar & Grid */
     .live-toolbar {
@@ -424,13 +494,14 @@
     footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
 
     @media (max-width: 820px) {
-      .price-grid { grid-template-columns: 1fr 1fr; }
+      .price-grid, .tibo-kpis { grid-template-columns: 1fr 1fr; }
       .reset-cards, .drop-grid, .calc-grid { grid-template-columns: 1fr; }
       .compare-bars { grid-template-columns: 1fr 1fr; }
       .result-price { text-align: left; width: 100%; }
     }
     @media (max-width: 540px) {
-      .price-grid { grid-template-columns: 1fr; }
+      .price-grid, .tibo-kpis { grid-template-columns: 1fr; }
+      .tibo-item { grid-template-columns: 1fr; gap: 6px; }
       h1 { font-size: 1.44rem; }
     }
   </style>
@@ -439,20 +510,74 @@
   <main class="wrap">
     <section class="hero">
       <div class="badges">
+        <span class="badge warn">🔥 Tibo 官方重置 &amp; 提前预告汇总</span>
         <span class="badge ok">📡 实时价格 &amp; 现货同步</span>
-        <span class="badge hot">⏱️ 5h / 周额度重置倒计时</span>
-        <span class="badge warn">🧮 96 种套餐计算器</span>
-        <span class="badge">MIT 开源 v1.3.0</span>
+        <span class="badge hot">⏱️ 个人 5h/周额度倒计时</span>
+        <span class="badge">MIT 开源 v1.4.0</span>
       </div>
-      <h1>2026 codex怎么充值（Codex充值实时查询）&amp; 5h/周额度重置工作台</h1>
-      <p class="muted">面向中文开发者的 <strong>OpenAI Codex 实时充值比价、现货库存查询与 5 小时/周限额重置倒计时工具</strong>：自动同步实时售价对比官网美元汇率，支持本地零上传解析 <code>~/.codex/sessions</code> 额度重置时间，覆盖 <strong>WildCard 停服替代</strong>、美区苹果礼品卡内购与 <code>insufficient_quota</code> 零密钥自检脚本。</p>
+      <h1>2026 codex怎么充值（Codex充值实时查询）+ Tibo 官方重置活动汇总</h1>
+      <p class="muted">面向中文开发者的 <strong>Tibo（<code>@thsottiaux</code>）Codex 官方重置活动与提前预告实时汇总 + 实时充值比价工作台</strong>：置顶跟踪官方全局重置、储备重置卡（Banked Reset）规则与 OpenAI 实时服务状态，集成 60 秒同步现货价格看板、本地零上传 <code>~/.codex/sessions</code> 5h/周倒计时与 96 种套餐计算器。</p>
       <div class="btns">
+        <a class="btn star" href="#tibo-reset">🔥 Tibo 官方重置 &amp; 预告汇总</a>
         <a class="btn primary" href="#live-prices">📡 实时充值比价 &amp; 现货查询</a>
-        <a class="btn accent" href="#reset-tracker">⏱️ Codex 5h/周额度重置查询</a>
+        <a class="btn accent" href="#reset-tracker">⏱️ 个人 5h/周额度倒计时</a>
         <a class="btn" href="#calculator">🧮 96 种套餐交互计算器</a>
-        <a class="btn" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-codex-recharge">Codex 怎么充值图文教程</a>
-        <a class="btn star" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ GitHub 仓库 &amp; 下载 v1.3.0</a>
+        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ GitHub 仓库 &amp; 脚本</a>
       </div>
+    </section>
+
+    <!-- MODULE 0: TIBO OFFICIAL CODEX RESET & UPCOMING PROMO HUB -->
+    <section id="tibo-reset" class="panel amber" aria-label="Tibo 官方 Codex 重置活动与提前预告实时汇总">
+      <div class="panel-head">
+        <h2>🔥 Tibo（<code>@thsottiaux</code>）Codex 官方重置活动 &amp; 提前预告汇总</h2>
+        <span class="muted">汇总 OpenAI Codex 官方全局重置、提前预告、储备重置卡规则与服务波动信号</span>
+      </div>
+
+      <div id="tibo-upcoming-banner" class="tibo-banner"></div>
+
+      <div class="tibo-kpis">
+        <div class="tibo-kpi">
+          <div class="k-label">距最近一次 Tibo 全局重置</div>
+          <div id="tibo-kpi-since" class="k-val">计算中…</div>
+          <div id="tibo-kpi-since-sub" class="k-sub">最近核验：2026-12-25 圣诞节重置</div>
+        </div>
+        <div class="tibo-kpi">
+          <div class="k-label">OpenAI 官方服务状态（实时探测）</div>
+          <div id="tibo-kpi-oai" class="k-val">探测中…</div>
+          <div id="tibo-kpi-oai-sub" class="k-sub">直连 status.openai.com · 故障后补偿重置概率升高</div>
+        </div>
+        <div class="tibo-kpi">
+          <div class="k-label">2026 近期节奏 &amp; 下一观察窗口</div>
+          <div id="tibo-kpi-cadence" class="k-val">高峰季约 4–6 天</div>
+          <div id="tibo-kpi-window" class="k-sub">关注：2027-01-01 元旦假期 / 重大发版</div>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="tibo-filters">
+        <button type="button" class="pill active" data-tibo="all">全部官方记录 (6)</button>
+        <button type="button" class="pill" data-tibo="global">全局重置</button>
+        <button type="button" class="pill" data-tibo="banked">储备重置卡</button>
+        <button type="button" class="pill" data-tibo="multiplier">倍率提升</button>
+      </div>
+
+      <div id="tibo-timeline" class="tibo-timeline"></div>
+
+      <div class="tibo-rules">
+        <strong>🎫 储备重置卡（Banked / Reserve Reset）官方查领与 3 条红线（先查有没有免费卡再买点数）：</strong>
+        <ul>
+          <li><strong>怎么查 &amp; 怎么兑换</strong>：桌面端打开 <code>Settings → Usage &amp; billing</code>、网页端打开 <a href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">Usage settings</a>，或在 Codex CLI 输入 <code>/usage</code> 选择 <code>Redeem reset</code>（移动端 App 通常不支持兑换）。</li>
+          <li><strong>兑换门槛 &amp; 自动触发</strong>：手动核销通常要求对应限额剩余 <strong>&lt; 80%</strong>（或在过期前最后 48 小时内 &lt; 100%）；桌面端可开启 <code>Allow your assistant to use resets</code>，在 5h 或周额度跌至 <strong>≤ 10%</strong> 时自动消耗。</li>
+          <li><strong>有效期与周期提醒</strong>：推荐活动等发放的储备重置卡通常 <strong>30 天内过期</strong>；全局重置会立即生效且无法攒着；使用完整重置会<strong>顺延你原本的每周固定刷新周期</strong>。</li>
+        </ul>
+        <div class="btns" style="margin-top:12px;">
+          <a class="btn sm accent" href="https://x.com/thsottiaux" target="_blank" rel="noopener noreferrer">🐦 查 Tibo（@thsottiaux）X 一手动态</a>
+          <a class="btn sm" href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noopener noreferrer">📊 打开 ChatGPT Usage 查储备卡</a>
+          <a class="btn sm" href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">🩺 OpenAI 官方状态页</a>
+          <a class="btn sm star" id="tibo-submit-btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new" target="_blank" rel="noopener noreferrer">📢 爆料 / 同步最新 Tibo 预告</a>
+        </div>
+      </div>
+
+      <div id="tibo-shop-bridge" class="reset-bridge"></div>
     </section>
 
     <!-- MODULE 1: LIVE CODEX RECHARGE PRICE & STOCK LOOKUP -->
@@ -672,7 +797,7 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
     </ul>
 
     <footer>
-      MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v1.3.0 · Last updated: 2026-12-26
+      MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · v1.4.0 · Last updated: 2026-12-26
     </footer>
   </main>
 
@@ -680,7 +805,41 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
     (function () {
       var UTM = "utm_source=github&utm_medium=gh_pages&utm_campaign=codex-cli-guide";
       var FEED_URL = "https://goodshopit.online/codex-prices.json";
+      var TIBO_FEED_URL = "./tibo-resets.json";
+      var OPENAI_STATUS_URL = "https://status.openai.com/api/v2/status.json";
       var RESET_STORAGE_KEY = "codex_reset_tracker_v1";
+      var DEFAULT_R5_META = "在 Codex CLI 运行 /status、运行本仓库自检脚本，或下方一键启动 5h 倒计时";
+      var DEFAULT_R7_META = "拖入本地最新 ~/.codex/sessions/.../*.jsonl 后自动提取精确重置时间戳与 Credits 余额";
+
+      var FALLBACK_TIBO = {
+        updatedAt: "2026-12-26T12:00:00Z",
+        officialSources: {
+          tiboX: "https://x.com/thsottiaux",
+          submitIssue: "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20"
+        },
+        upcoming: {
+          status: "watching",
+          badge: "观察期 · 暂无已官宣未来固定日期",
+          title: "圣诞节全局重置已于 2026-12-25 落地；重点关注下一轮「元旦 / 新年假期」与重大更新预告",
+          detail: "Tibo（@thsottiaux）刚在 12/19–12/25 连续触发圣诞季全局重置，短期内再度立刻全局重置的概率偏低。一旦 X 出现官方提前预告（含新年活动、模型更新或故障补偿），本看板将第一时间置顶并同步更新时间；也可先检查账号是否已收到可手动兑换的「储备重置卡（Banked Reset）」。",
+          nextWatchWindow: "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版",
+          startsAt: null
+        },
+        stats: {
+          lastGlobalResetDate: "2026-12-25T16:00:00Z",
+          avgIntervalDays: "4–6 天（高峰/发版季）"
+        },
+        events: [
+          { date: "2026-12-25", type: "global", typeLabel: "全局重置", title: "圣诞节假期 Codex 全局额度重置（Christmas Reset）", scope: "Plus / Pro / Business", summary: "Tibo 在圣诞节期间宣布并推送全局重置，覆盖 5 小时与每周额度窗口，缓解圣诞假期高强度编码与新模型体验期的限额压力。", sourceLabel: "@thsottiaux / 社区实证", sourceUrl: "https://x.com/thsottiaux" },
+          { date: "2026-12-19", type: "global", typeLabel: "全局重置", title: "12 月中下旬圣诞季预热全局重置", scope: "Plus / Pro / Business", summary: "配合 12 月中下旬模型切换与高峰并发，官方面向活跃付费用户触发全局额度刷新。", sourceLabel: "@thsottiaux / 社区追踪", sourceUrl: "https://x.com/thsottiaux" },
+          { date: "2026-12-11", type: "multiplier", typeLabel: "全局重置 + 倍率提升", title: "OpenAI 11 周年 & GPT-6.3 Astra 发布：全局重置 + 付费档位 3x 倍率", scope: "Plus / Pro / Business", summary: "伴随 OpenAI 成立 11 周年与 GPT-6.3 Astra 发布，官方同步触发重大全局额度重置并推出付费档位阶段性倍率提升。", sourceLabel: "OpenAI / @thsottiaux", sourceUrl: "https://x.com/thsottiaux" },
+          { date: "2026-11-24", type: "banked", typeLabel: "储备重置卡", title: "ChatGPT Business 团队定向发放储备重置卡（Banked Reset）", scope: "符合条件的 Business 团队", summary: "向合规 Business 工作区发放可自主选择时机兑换的储备重置卡，并附带阶段性 Fast Mode 权益。", sourceLabel: "OpenAI 官方文档", sourceUrl: "https://help.openai.com/" },
+          { date: "2026-09-22", type: "global", typeLabel: "全局重置", title: "GPT-6 集成发版里程碑全局刷新", scope: "Plus / Pro", summary: "配合 9 月 GPT-6 功能集成与社区里程碑推进，向付费用户推送全局自动重置（9 月 7 日前后亦曾有同类刷新）。", sourceLabel: "@thsottiaux / 社区记录", sourceUrl: "https://x.com/thsottiaux" },
+          { date: "2026-08-29", type: "banked", typeLabel: "全局重置 + 储备机制", title: "8 月用户里程碑密集重置与 Banked Reset 机制上线", scope: "Plus / Pro / Business", summary: "活跃用户突破 15M–20M 阶段，8/08、8/25、8/29 多次触发全局重置，并逐步引入可手动核销的储备重置卡机制。", sourceLabel: "OpenAI / 社区追踪", sourceUrl: "https://x.com/thsottiaux" }
+        ]
+      };
+      var tiboData = FALLBACK_TIBO;
+      var activeTiboType = "all";
 
       var FALLBACK_ITEMS = [
         { slug: "goodshop-gpt-plus-direct", key: "plus", group: "subscription", name: "ChatGPT Plus 本人账号直充｜月付订阅", price: 119, officialUsd: 20, inStock: true, note: "日常主力开发 + 网页聊天，免交密码", url: "https://goodshopit.online/products/goodshop-gpt-plus-direct" },
@@ -799,6 +958,7 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
               var tm = liveUpdatedAt ? new Date(liveUpdatedAt).toLocaleTimeString("zh-CN", { hour12: false }) : "刚刚";
               updateStatusBar("live", "实时同步成功（" + tm + " · " + inCnt + "/" + liveItems.length + " 款在售）");
               renderLiveBoard();
+              renderTiboBridge();
               renderResetBridge();
               renderCalc();
             } else {
@@ -810,8 +970,134 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
             liveMode = "fallback";
             updateStatusBar("fallback", "已切换本地参考快照（核验日期 2026-12-26 · 点击各卡片核对实时价）");
             renderLiveBoard();
+            renderTiboBridge();
             renderResetBridge();
             renderCalc();
+          });
+      }
+
+      /* ===== 0. TIBO OFFICIAL RESET HUB ===== */
+      function renderTiboHub() {
+        var up = (tiboData && tiboData.upcoming) || FALLBACK_TIBO.upcoming;
+        var st = (tiboData && tiboData.stats) || FALLBACK_TIBO.stats;
+        var evs = (tiboData && Array.isArray(tiboData.events) && tiboData.events.length) ? tiboData.events : FALLBACK_TIBO.events;
+
+        var banner = document.getElementById("tibo-upcoming-banner");
+        if (banner) {
+          var isAnnounced = up.status === "announced";
+          banner.className = "tibo-banner" + (isAnnounced ? " announced" : "");
+          var countdownExtra = "";
+          if (isAnnounced && up.startsAt) {
+            var diffS = Math.floor((new Date(up.startsAt).getTime() - Date.now()) / 1000);
+            if (diffS > 0) {
+              var dh = Math.floor(diffS / 3600);
+              var dm = Math.floor((diffS % 3600) / 60);
+              countdownExtra = ' <span class="badge ok">距活动开启约 ' + dh + ' 小时 ' + dm + ' 分</span>';
+            } else {
+              countdownExtra = ' <span class="badge ok">活动进行中</span>';
+            }
+          }
+          banner.innerHTML =
+            '<div class="tibo-banner-top">' +
+              '<span class="badge ' + (isAnnounced ? "ok" : "warn") + '">' + escHtml(up.badge || "官方动态") + '</span>' +
+              countdownExtra +
+              '<span class="muted" style="font-size:0.78rem;">数据更新：' + escHtml((tiboData.updatedAt || "2026-12-26").slice(0, 16).replace("T", " ")) + ' UTC</span>' +
+            '</div>' +
+            '<h3>' + escHtml(up.title) + '</h3>' +
+            '<p class="muted" style="margin:0;font-size:0.88rem;">' + escHtml(up.detail) + '</p>';
+        }
+
+        var sinceEl = document.getElementById("tibo-kpi-since");
+        var sinceSub = document.getElementById("tibo-kpi-since-sub");
+        if (sinceEl && st.lastGlobalResetDate) {
+          var elapsedHrs = Math.max(0, Math.floor((Date.now() - new Date(st.lastGlobalResetDate).getTime()) / 3600000));
+          var elDays = Math.floor(elapsedHrs / 24);
+          var remH = elapsedHrs % 24;
+          sinceEl.textContent = elDays > 0 ? ("已过 " + elDays + " 天 " + remH + " 小时") : ("已过 " + remH + " 小时");
+          if (sinceSub) {
+            sinceSub.textContent = (elapsedHrs < 72 ? "处于刚重置后的短冷却期 · " : "已过短冷却期，可多留意 @thsottiaux · ") + "上次：" + st.lastGlobalResetDate.slice(0, 10);
+          }
+        }
+        var cadEl = document.getElementById("tibo-kpi-cadence");
+        var winEl = document.getElementById("tibo-kpi-window");
+        if (cadEl && st.avgIntervalDays) cadEl.textContent = st.avgIntervalDays;
+        if (winEl && up.nextWatchWindow) winEl.textContent = "重点关注：" + up.nextWatchWindow;
+
+        var subBtn = document.getElementById("tibo-submit-btn");
+        if (subBtn && tiboData.officialSources && tiboData.officialSources.submitIssue) {
+          subBtn.href = tiboData.officialSources.submitIssue;
+        }
+
+        var listEl = document.getElementById("tibo-timeline");
+        if (listEl) {
+          var filtered = evs.filter(function (e) {
+            return activeTiboType === "all" || e.type === activeTiboType;
+          });
+          listEl.innerHTML = filtered.map(function (e) {
+            return '<div class="tibo-item">' +
+              '<div><div class="tibo-date">' + escHtml(e.date) + '</div><span class="tibo-tag ' + escHtml(e.type || "global") + '">' + escHtml(e.typeLabel || "官方记录") + '</span></div>' +
+              '<div>' +
+                '<div style="font-weight:700;color:#f0f6fc;font-size:0.93rem;">' + escHtml(e.title) + '</div>' +
+                '<div class="muted" style="font-size:0.8rem;margin:2px 0 4px;">覆盖范围：' + escHtml(e.scope) + ' ｜ 信源：<a href="' + escHtml(e.sourceUrl || "https://x.com/thsottiaux") + '" target="_blank" rel="noopener noreferrer">' + escHtml(e.sourceLabel || "官方") + '</a></div>' +
+                '<div style="font-size:0.86rem;color:#c9d1d9;">' + escHtml(e.summary) + '</div>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      function renderTiboBridge() {
+        var el = document.getElementById("tibo-shop-bridge");
+        if (!el) return;
+        var p250 = fmtYuan(skuPrice("credit250", 73));
+        var p500 = fmtYuan(skuPrice("credit500", 142));
+        var pApi = fmtYuan(skuPrice("api10m_mirai", 8.9));
+        var pPlus = fmtYuan(skuPrice("plus", 119));
+        el.innerHTML =
+          '<strong>⚡ 今天 Tibo 没发全局重置、账号里也没有储备卡，但项目赶工等不及？</strong>' +
+          '<div class="btns" style="margin-top:10px;">' +
+            '<a class="btn primary sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit250-direct", "tibo-bridge-c250") + '">Codex 250 点加购（' + p250 + ' · ' + skuStockTag("credit250") + '）</a>' +
+            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-credit500-direct", "tibo-bridge-c500") + '">Codex 500 点加购（' + p500 + ' · ' + skuStockTag("credit500") + '）</a>' +
+            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-prodseller-codex10m", "tibo-bridge-api10m") + '">Codex API 10M 冲刺包（' + pApi + ' · ' + skuStockTag("api10m_mirai") + '）</a>' +
+            '<a class="btn sm" href="' + link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "tibo-bridge-plus") + '">ChatGPT Plus 直充（' + pPlus + '/月起）</a>' +
+          '</div>';
+      }
+
+      function fetchTiboFeed() {
+        if (typeof fetch !== "function") return;
+        fetch(TIBO_FEED_URL + "?t=" + Math.floor(Date.now() / 60000))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.upcoming && Array.isArray(d.events)) {
+              tiboData = d;
+              renderTiboHub();
+            }
+          })
+          .catch(function () {});
+      }
+
+      function fetchOpenAIStatus() {
+        var oaiEl = document.getElementById("tibo-kpi-oai");
+        var oaiSub = document.getElementById("tibo-kpi-oai-sub");
+        if (!oaiEl || typeof fetch !== "function") return;
+        fetch(OPENAI_STATUS_URL)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.status) throw new Error("bad");
+            var ind = d.status.indicator || "none";
+            if (ind === "none") {
+              oaiEl.textContent = "🟢 全部正常";
+              oaiEl.style.color = "#56d364";
+              if (oaiSub) oaiSub.textContent = "status.openai.com 实测无故障 · 常规观察节奏";
+            } else {
+              oaiEl.textContent = "🟠 检测到服务波动 (" + ind + ")";
+              oaiEl.style.color = "#f2cc60";
+              if (oaiSub) oaiSub.textContent = (d.status.description || "存在异常") + " · 历史故障恢复后补偿重置概率升高";
+            }
+          })
+          .catch(function () {
+            oaiEl.textContent = "点击直查状态页";
+            if (oaiSub) oaiSub.textContent = "当前网络无法直连 status.openai.com";
           });
       }
 
@@ -898,6 +1184,7 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
           } else {
             r5Cd.textContent = "--:--:--";
             r5Cd.style.color = "#fff";
+            if (r5Meta) r5Meta.textContent = DEFAULT_R5_META;
           }
           if (resetState.p5 !== null && resetState.p5 !== undefined) {
             var v5 = Math.max(0, Math.min(100, Number(resetState.p5)));
@@ -935,6 +1222,7 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
           } else {
             r7Cd.textContent = "-- 天 --:--:--";
             r7Cd.style.color = "#fff";
+            if (r7Meta) r7Meta.textContent = DEFAULT_R7_META;
           }
           if (resetState.p7 !== null && resetState.p7 !== undefined) {
             var v7 = Math.max(0, Math.min(100, Number(resetState.p7)));
@@ -1264,6 +1552,18 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
       }
 
       /* ===== WIRE UI EVENTS ===== */
+      var tiboFilterEl = document.getElementById("tibo-filters");
+      if (tiboFilterEl) {
+        tiboFilterEl.querySelectorAll(".pill").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            tiboFilterEl.querySelectorAll(".pill").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            activeTiboType = btn.getAttribute("data-tibo") || "all";
+            renderTiboHub();
+          });
+        });
+      }
+
       var filterEl = document.getElementById("price-filters");
       if (filterEl) {
         filterEl.querySelectorAll(".pill").forEach(function (btn) {
@@ -1391,10 +1691,14 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</co
       }
 
       loadResetState();
+      renderTiboHub();
+      renderTiboBridge();
       renderLiveBoard();
       renderResetTick();
       renderResetBridge();
       renderCalc();
+      fetchTiboFeed();
+      fetchOpenAIStatus();
       fetchLivePrices(false);
       if (typeof setInterval === "function") {
         setInterval(renderResetTick, 1000);

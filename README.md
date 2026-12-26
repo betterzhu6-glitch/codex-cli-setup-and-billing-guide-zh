@@ -1,15 +1,16 @@
-# 2026 codex怎么充值（Codex充值 / Codex 怎么充值）？ChatGPT充值、Plus/点数/API 与 WildCard 停服替代指南
+# 2026 codex怎么充值（Codex充值实时查询）& Tibo 官方重置活动汇总 / ChatGPT Plus、点数与 API 排坑指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![实时比价与重置查询](https://img.shields.io/badge/在线工具-Codex%20实时比价%20%2B%205h重置倒计时-6366f1)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)
+[![Tibo重置与实时比价](https://img.shields.io/badge/在线工具-Tibo官方重置汇总%20%2B%20实时比价-f59e0b)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#tibo-reset)
 [![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
 
-面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）/ ChatGPT充值** 一站式工具仓与排坑手册（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **📡 Codex 实时充值比价与现货查询**、**⏱️ 5 小时/周额度实时重置倒计时（支持本地 `~/.codex/sessions` 零上传解析）**、**🧮 96 种套餐交互计算器（含 WildCard 停服替代）** 与 **4 项零密钥自检脚本**。
+面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）+ Tibo（`@thsottiaux`）官方重置活动汇总** 一站式工具仓（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **🔥 Tibo 官方全局重置与提前预告汇总（含储备重置卡 Banked Reset 规则与 OpenAI 实时状态探测）**、**📡 Codex 实时充值比价与现货查询**、**⏱️ 本地零上传 5h/周额度重置倒计时**、**🧮 96 种套餐计算器（含 WildCard 迁移）** 与 **4 项零密钥自检脚本**。
 
 > **🚀 一键直达在线工作台（GitHub Pages 纯静态 · 零登录零上传）**
-> - **📡 [Codex 实时充值比价 & 现货库存查询](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)**：自动同步 Plus/Pro/点数/API/接码实时售价与在售状态，实时换算官方美元汇率。
-> - **⏱️ [Codex 5 小时 / 7 天周额度实时重置倒计时](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#reset-tracker)**：支持本地拖入 `~/.codex/sessions/*.jsonl`、粘贴 `/status` 文本或脚本 `[8]` 一键带出精确重置倒计时。
+> - **🔥 [Tibo（`@thsottiaux`）官方重置活动与提前预告实时汇总](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#tibo-reset)**：置顶同步 Tibo 全局重置与提前预告、2026 历史重置时间线、OpenAI 实时服务波动雷达与储备重置卡（`/usage` → `Redeem reset`）兑换红线；维护者可直接编辑 [`docs/tibo-resets.json`](docs/tibo-resets.json) 或通过 Issue 10 秒同步新预告。
+> - **📡 [Codex 实时充值比价 & 现货库存查询](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)**：每 60 秒自动同步 Plus/Pro/点数/API/接码实时售价与在售状态，实时换算官方美元汇率。
+> - **⏱️ [个人 Codex 5 小时 / 7 天周额度实时重置倒计时](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#reset-tracker)**：支持本地拖入 `~/.codex/sessions/*.jsonl`、粘贴 `/status` 文本或脚本 `[8]` 一键带出精确重置倒计时。
 > - **🧮 [96 种场景 Codex 费用与套餐交互计算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)**：按代码强度、支付条件（含 WildCard 停服迁移）与 `add-phone` 状态自动生成最优方案。
 
 > **60 秒速查（2026 codex怎么充值 / GPT 怎么充值？）**
@@ -105,6 +106,7 @@ Get-ChildItem Env:OPENAI*
 - **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
 
 ## 7. 更新日志（Changelog）
+- **2026-12-26 (`v1.4.0`)**：GitHub Pages 置顶上线 **「🔥 Tibo（`@thsottiaux`）Codex 官方重置活动与提前预告实时汇总」**（独立结构化 [`docs/tibo-resets.json`](docs/tibo-resets.json) 数据源、2026 历史重置时间线、OpenAI 官方 `status.openai.com` 实时波动探测、储备重置卡 Banked Reset 兑换规则与 Issue 爆料入口），并修复点击「清空倒计时」时重置时间副标题未同步清空的小问题。
 - **2026-12-26 (`v1.3.0`)**：GitHub Pages 升级为 **「Codex 实时充值比价/现货查询 + 5h/周额度实时重置倒计时 + 96 种套餐交互计算器（含 WildCard 迁移）」** 三合一工作台；`check-codex-env.ps1` / `.sh` 新增 `[4/4]` 本地 `~/.codex/sessions` `rate_limits` 额度重置自查与一键带参跳转浏览器倒计时。
 - **2026-12-26 (`v1.2.0`)**：GitHub Pages 上线零依赖 **「2026 Codex 费用与套餐交互计算器」**；同步 2026-12-26 实时核验参考价（补齐 MiraiAPI 10M 参考 ¥8.9、更新 30 天保号参考 ¥9.9）；自检脚本快捷菜单新增费用计算器直达入口并同步 7 项登录诊断工具链接。
 - **2026-12-19 (`v1.1.0`)**：发布防闪退中文交互式自检脚本（Windows / macOS / Linux / WSL2）与独立 Release 附件，新增脱敏录屏模式（`-Redact` / `--redact`）及国内 GPT 充值专题文档。
