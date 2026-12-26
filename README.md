@@ -1,6 +1,7 @@
 # 2026 codex怎么充值（Codex充值实时查询）& Tibo 官方重置活动汇总 / ChatGPT Plus、点数与 API 排坑指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![LINUX DO 社区友链](https://img.shields.io/badge/Community-LINUX%20DO-1e293b)](https://linux.do/)
 [![Tibo重置与实时比价](https://img.shields.io/badge/在线工具-8页中文Codex工具站-f59e0b)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/)
 [![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
@@ -106,6 +107,10 @@ Get-ChildItem Env:OPENAI*
 - **腾讯云开发者社区**：[2026 国内 GPT 怎么充值与 OpenAI 结算架构排查](https://cloud.tencent.com/developer/article/2821724) ｜ [Codex CLI 计费与登录排坑实录](https://cloud.tencent.com/developer/article/2815527) ｜ [Codex 手机验证 add-phone 排查清单](https://cloud.tencent.com/developer/article/2815782)
 - **CSDN 博客**：[三大 AI 编程 CLI（Codex / Claude Code / Gemini CLI）401/403/429 排错全指南](https://blog.csdn.net/qq_60901210/article/details/173005885) ｜ [Codex CLI 环境变量冲突与登录排坑](https://blog.csdn.net/qq_60901210/article/details/172894553)
 - **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
+
+## 社区致谢与友链
+
+- **[LINUX DO](https://linux.do/)**：真诚、友善、团结、专业的开发者与技术交流社区，感谢社区与佬友们的支持与建议。
 
 ## 7. 更新日志（Changelog）
 - **2026-12-26 (`v2.1.0` · P1 全套上线)**：完成 **8 页完整版中文 Codex 免费工具站**，新增 `/credits-calculator/`（月度点数消耗估算 + GitHub Actions 自动记录的真实历史价格 `docs/price-history.json`）、`/plus-vs-pro/`（Plus 与 Pro 5x/20x/50x 盈亏平衡滑块）、`/api-cost/`（Token + Prompt Caching 费用计算与短期包对比）与 `/troubleshooting/`（7 大高频报错 Win/macOS 交互排障树）；同步升级 4 个关联 GitHub 仓库 README 入口与福利站 `/admin` 跨站原始来源全链路报表。
