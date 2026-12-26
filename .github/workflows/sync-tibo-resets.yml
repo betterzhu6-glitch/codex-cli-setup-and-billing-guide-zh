@@ -1,0 +1,73 @@
+name: Auto Sync Tibo Codex Resets
+
+on:
+  schedule:
+    # Run every 30 minutes (UTC) to keep docs/tibo-resets.json & GitHub Pages fresh
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  issues:
+    types: [opened, edited, closed, reopened]
+
+permissions:
+  contents: write
+  pages: write
+  issues: read
+
+concurrency:
+  group: sync-tibo-resets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect latest Tibo / Codex reset announcements
+        id: collect
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/sync_tibo_resets.py
+
+      - name: Commit and push updated reset feed
+        if: steps.collect.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/tibo-resets.json
+          if git diff --cached --quiet; then
+            echo "No staged changes."
+            exit 0
+          fi
+          git commit -m "bot: sync Tibo Codex resets (${{ steps.collect.outputs.pin_status }})"
+          git push origin HEAD:main
+
+      - name: Request GitHub Pages rebuild (legacy /docs branch)
+        if: steps.collect.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --method POST "repos/${{ github.repository }}/pages/builds" || true
+
+      - name: Notify IndexNow when a pinned Tibo alert updates
+        if: steps.collect.outputs.changed == 'true' && steps.collect.outputs.pinned == 'true'
+        run: |
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "betterzhu6-glitch.github.io",
+              "key": "c0de820261226a9f4b7e1d3c5a8f2e91",
+              "keyLocation": "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/c0de820261226a9f4b7e1d3c5a8f2e91.txt",
+              "urlList": [
+                "https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/"
+              ]
+            }' || true

@@ -7,8 +7,8 @@
 
 面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）+ Tibo（`@thsottiaux`）官方重置活动汇总** 一站式工具仓（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **🔥 Tibo 官方全局重置与提前预告汇总（含储备重置卡 Banked Reset 规则与 OpenAI 实时状态探测）**、**📡 Codex 实时充值比价与现货查询**、**⏱️ 本地零上传 5h/周额度重置倒计时**、**🧮 96 种套餐计算器（含 WildCard 迁移）** 与 **4 项零密钥自检脚本**。
 
-> **🚀 一键直达在线工作台（GitHub Pages 纯静态 · 零登录零上传）**
-> - **🔥 [Tibo（`@thsottiaux`）官方重置活动与提前预告实时汇总](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#tibo-reset)**：置顶同步 Tibo 全局重置与提前预告、2026 历史重置时间线、OpenAI 实时服务波动雷达与储备重置卡（`/usage` → `Redeem reset`）兑换红线；维护者可直接编辑 [`docs/tibo-resets.json`](docs/tibo-resets.json) 或通过 Issue 10 秒同步新预告。
+> **🚀 一键直达在线工作台（GitHub Pages 纯静态 · 零登录零上传 · 自动采集）**
+> - **🚨 [Tibo（`@thsottiaux`）官方重置自动采集与置顶预告看板](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#tibo-reset)**：由 [GitHub Actions 工作流](.github/workflows/sync-tibo-resets.yml) 每 30 分钟自动采集 [GPT Resets](https://gpt-resets.com/)（CC BY 4.0）、OpenAI 官方状态页与中文科技资讯，且打开页面时前端实时直连校对；**一旦出现 Tibo 官方提前预告、强信号或未官宣重置，页面顶部自动弹出红色置顶倒计时条**（维护者也可通过新建 `[Tibo重置预告]` Issue 秒级手动置顶，关闭 Issue 自动取消）。
 > - **📡 [Codex 实时充值比价 & 现货库存查询](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#live-prices)**：每 60 秒自动同步 Plus/Pro/点数/API/接码实时售价与在售状态，实时换算官方美元汇率。
 > - **⏱️ [个人 Codex 5 小时 / 7 天周额度实时重置倒计时](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#reset-tracker)**：支持本地拖入 `~/.codex/sessions/*.jsonl`、粘贴 `/status` 文本或脚本 `[8]` 一键带出精确重置倒计时。
 > - **🧮 [96 种场景 Codex 费用与套餐交互计算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator)**：按代码强度、支付条件（含 WildCard 停服迁移）与 `add-phone` 状态自动生成最优方案。
@@ -106,6 +106,7 @@ Get-ChildItem Env:OPENAI*
 - **稀土掘金**：[OpenAI Codex CLI 429/1455/配置冲突排查实测](https://juejin.cn/post/7723080415805112339) ｜ [Codex CLI 计费与 ChatGPT Plus 实测排坑](https://juejin.cn/post/7720539940791320614)
 
 ## 7. 更新日志（Changelog）
+- **2026-12-26 (`v1.5.0`)**：**Tibo 重置全自动采集 + 顶部自动置顶倒计时上线**！新增零依赖采集脚本 [`scripts/sync_tibo_resets.py`](scripts/sync_tibo_resets.py) 与每 30 分钟自动巡检的 [`.github/workflows/sync-tibo-resets.yml`](.github/workflows/sync-tibo-resets.yml)（支持自动提交、触发 Pages 重建、IndexNow 推送及 `[Tibo重置预告]` Issue 手动置顶覆写）；GitHub Pages 新增全局顶部悬浮自动置顶条（`#tibo-top-pin`）与前端 0 延迟直连校对（Data from [GPT Resets](https://gpt-resets.com/) · CC BY 4.0），自动抓取 16 条带 X 原帖链接的官方重置时间线与中文科技资讯。
 - **2026-12-26 (`v1.4.0`)**：GitHub Pages 置顶上线 **「🔥 Tibo（`@thsottiaux`）Codex 官方重置活动与提前预告实时汇总」**（独立结构化 [`docs/tibo-resets.json`](docs/tibo-resets.json) 数据源、2026 历史重置时间线、OpenAI 官方 `status.openai.com` 实时波动探测、储备重置卡 Banked Reset 兑换规则与 Issue 爆料入口），并修复点击「清空倒计时」时重置时间副标题未同步清空的小问题。
 - **2026-12-26 (`v1.3.0`)**：GitHub Pages 升级为 **「Codex 实时充值比价/现货查询 + 5h/周额度实时重置倒计时 + 96 种套餐交互计算器（含 WildCard 迁移）」** 三合一工作台；`check-codex-env.ps1` / `.sh` 新增 `[4/4]` 本地 `~/.codex/sessions` `rate_limits` 额度重置自查与一键带参跳转浏览器倒计时。
 - **2026-12-26 (`v1.2.0`)**：GitHub Pages 上线零依赖 **「2026 Codex 费用与套餐交互计算器」**；同步 2026-12-26 实时核验参考价（补齐 MiraiAPI 10M 参考 ¥8.9、更新 30 天保号参考 ¥9.9）；自检脚本快捷菜单新增费用计算器直达入口并同步 7 项登录诊断工具链接。
