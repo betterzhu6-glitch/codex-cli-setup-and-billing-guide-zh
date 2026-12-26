@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 GPT 怎么充值 &amp; Codex 怎么充值？ChatGPT Plus 订阅、苹果礼品卡与 API 排坑指南</title>
-  <meta name="description" content="2026 国内 GPT 怎么充值与 OpenAI Codex 怎么充值完整实操对照：美区 Apple ID 免税州苹果礼品卡内购、Stripe 拒付（Your card was declined）排查、Plus/Pro/Codex 点数与 API 账单边界及 insufficient_quota 零密钥自检脚本。" />
-  <meta name="keywords" content="GPT怎么充值,ChatGPT Plus怎么充值,Codex怎么充值,美区Apple ID苹果礼品卡,Your card was declined,Codex点数加购,OPENAI_API_KEY insufficient_quota,OpenAI API充值" />
+  <title>2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值？套餐计算器、苹果礼品卡与 API 排坑指南</title>
+  <meta name="description" content="2026 国内 codex怎么充值（Codex 怎么充值）与 GPT 怎么充值完整实操指南：内置 Codex 费用与套餐交互计算器，覆盖美区 Apple ID 免税州苹果礼品卡内购、微信/支付宝本人直充、ChatGPT Plus/Pro/Codex 点数与 API 账单边界、Stripe 拒付排查及 insufficient_quota / add-phone 零密钥自检脚本。" />
+  <meta name="keywords" content="codex怎么充值,Codex 怎么充值,GPT怎么充值,ChatGPT Plus怎么充值,Codex点数加购,美区Apple ID苹果礼品卡,Your card was declined,OPENAI_API_KEY insufficient_quota,add-phone手机验证,OpenAI API充值" />
   <link rel="canonical" href="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta name="google-site-verification" content="hOCCtfC61TO5VPSQPg907RSy1fXe-EvYHiRVVZYmyj8" />
   <meta name="msvalidate.01" content="BBFC5F64AD0F10B9F4C3778DE338BCAA" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="2026 GPT 怎么充值 &amp; Codex 怎么充值：ChatGPT Plus、苹果礼品卡与 API 实测排坑" />
-  <meta property="og:description" content="60 秒对比 2026 国内 ChatGPT Plus / Pro、Codex 点数与 OpenAI API 充值路线，附 Stripe 拒付排查与零密钥环境变量冲突自检脚本。" />
+  <meta property="og:title" content="2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值：交互套餐计算器与排坑指南" />
+  <meta property="og:description" content="30 秒测算 ChatGPT Plus / Pro、美区苹果礼品卡、Codex 点数与 API 哪种最划算，附 Stripe 拒付、add-phone 验证与 insufficient_quota 零密钥自检脚本。" />
   <meta property="og:url" content="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/main/assets/social-preview.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "2026 国内怎么充值 ChatGPT Plus 与 OpenAI Codex",
+    "name": "2026 国内 codex怎么充值（Codex 怎么充值）与 ChatGPT Plus 充值完整步骤",
     "inLanguage": "zh-CN",
     "totalTime": "PT10M",
     "step": [
-      { "@type": "HowToStep", "position": 1, "name": "先分清订阅账单与 API 余额", "text": "ChatGPT Plus ($20/月) 与 Pro ($200/月) 包含网页/App 与 Codex 客户端登录配额，与 platform.openai.com 的 API 预付费余额完全独立不互通。" },
-      { "@type": "HowToStep", "position": 2, "name": "按支付条件选择充值通道", "text": "有苹果设备优先走独立美区 Apple ID（选俄勒冈/特拉华免税州）+ 正规苹果礼品卡内购；有境外实体 Visa/Mastercard 直接在 chatgpt.com 网页升级；无海外卡可核对免密码本人账号直充。" },
-      { "@type": "HowToStep", "position": 3, "name": "处理常见拒付或环境变量冲突", "text": "网页绑卡连拒 2 次立刻停手冷却 24 小时；开通 Plus 后 Codex CLI 仍报 insufficient_quota 时运行 check-codex-env 清理残留的 OPENAI_API_KEY。" }
+      { "@type": "HowToStep", "position": 1, "name": "先分清订阅账单、Codex 点数与 API 余额", "text": "ChatGPT Plus ($20/月) 与 Pro ($200/月) 包含网页/App 与 Codex 桌面端/CLI 账号登录配额，周期配额触顶可加购 Codex Credits 点数；两者均与 platform.openai.com 的 API 预付费余额完全独立不互通。" },
+      { "@type": "HowToStep", "position": 2, "name": "按支付条件与代码强度选择充值通道", "text": "有苹果设备优先走独立美区 Apple ID（选俄勒冈/特拉华免税州）+ 正规苹果礼品卡内购；有境外实体 Visa/Mastercard 直接在 chatgpt.com 网页升级；仅支持微信/支付宝且无外币卡时，可核对免密码本人账号直充或短期 API 额度包。" },
+      { "@type": "HowToStep", "position": 3, "name": "排查拒付、add-phone 验证与环境变量冲突", "text": "网页绑卡连拒 2 次立刻停手冷却 24 小时；首次登录 Codex 卡在 auth.openai.com/add-phone 时确保网络一致并使用非 VoIP 号段；开通 Plus 后 CLI 仍报 insufficient_quota 时运行 check-codex-env 清理残留的 OPENAI_API_KEY。" }
     ]
   }
   </script>
@@ -35,10 +35,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "2026 国内 GPT 怎么充值最稳？没有海外信用卡怎么办？",
+        "name": "2026 国内 codex怎么充值（Codex 怎么充值）最划算？没有海外信用卡怎么办？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "有 iPhone/iPad/Mac 时，最稳的官方自助路线是注册独立美区 Apple ID（账单州选俄勒冈或特拉华免消费税），仅在 App Store 切换登录兑换正规 $20/$25 美区苹果礼品卡并在正版 OpenAI ChatGPT App 内购 Plus；没有苹果设备时，可核对免密码本人账号直充方案，切勿交出账号密码或购买共享号。"
+          "text": "日常主力开发最稳的方案是开通 ChatGPT Plus 后在 Codex 桌面端/CLI 直接账号登录。有 iPhone/iPad/Mac 时可注册独立美区 Apple ID（选俄勒冈或特拉华免税州）仅在 App Store 兑换正规 $20/$25 美区苹果礼品卡内购；无苹果设备且只有微信/支付宝时，可核对免密码本人账号直充（2026-12-26 核验参考 ¥119/月起，实时价格与库存以商品页为准）或短期 API 体验包（参考 ¥8.9 起），切勿交出账号密码或购买多人共享号。"
         }
       },
       {
@@ -51,92 +51,628 @@
       },
       {
         "@type": "Question",
+        "name": "Plus 周期内 Codex 额度用完了怎么补充？和 OpenAI API 余额互通吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不互通。已有 Plus/Pro 订阅在周期内触发限额时，可按需加购 Codex Credits 点数（如 250 点或 500 点，仅用于账号登录态补充）；若仅跑脚本或短期大流量冲刺，则可使用独立 API 余额或兼容 API 额度包，两者无法互转。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "官网绑卡提示 Your card was declined 怎么解决？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "国内双币卡常被 Stripe BIN 规则拦截，连拒 2 次应立即停手冷却 24 小时避免账号进支付黑名单，核对账单邮编与出口节点一致性，或直接改走美区苹果礼品卡内购。"
+          "text": "国内双币卡常被 Stripe BIN 规则拦截，连拒 2 次应立即停手冷却 24 小时避免账号进入支付风控，核对账单邮编与出口节点一致性，或直接改走美区苹果礼品卡内购 / 免密码本人直充。"
         }
       }
     ]
   }
   </script>
   <style>
-    :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; }
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card-2: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #238636;
+      --green-border: #2ea043;
+      --amber: #d29922;
+      --purple: #8957e5;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
-    .hero { background: linear-gradient(135deg, #161b22 0%, #101d2c 100%); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 24px; }
-    h1 { margin: 0 0 10px; font-size: 1.8rem; line-height: 1.35; }
-    h2 { margin-top: 32px; font-size: 1.32rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
-    h3 { margin-top: 20px; font-size: 1.05rem; color: var(--accent); }
-    .muted { color: var(--muted); font-size: 0.95rem; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #161b22 0%, #0f1f33 65%, #141b2d 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #1c2128;
+      color: #c9d1d9;
+    }
+    .badge.hot { border-color: #1f6feb; color: #79c0ff; background: rgba(31, 111, 235, 0.14); }
+    .badge.ok { border-color: #2ea043; color: #56d364; background: rgba(46, 160, 67, 0.14); }
+    h1 { margin: 0 0 10px; font-size: 1.82rem; line-height: 1.35; }
+    h2 { margin-top: 34px; font-size: 1.32rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { margin-top: 18px; font-size: 1.05rem; color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.94rem; }
     .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.94rem; border: 1px solid var(--border); color: var(--text); background: #21262d; }
-    .btn.primary { background: #238636; border-color: #2ea043; color: #fff; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 0.92rem; }
-    th { background: #1c2128; }
-    pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 0.9rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: #21262d;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: #8b949e; background: #292f37; transform: translateY(-1px); }
+    .btn.primary { background: var(--green); border-color: var(--green-border); color: #fff; }
+    .btn.primary:hover { background: #2ea043; }
+    .btn.accent { background: #1f6feb; border-color: #388bfd; color: #fff; }
+    .btn.accent:hover { background: #388bfd; }
+    .btn.star { background: rgba(210, 153, 34, 0.15); border-color: rgba(210, 153, 34, 0.6); color: #f2cc60; }
+    .btn.star:hover { background: rgba(210, 153, 34, 0.25); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+
+    /* Interactive Calculator */
+    .calc-section {
+      background: linear-gradient(180deg, #161b22 0%, #121821 100%);
+      border: 1px solid #2b4c7e;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin: 24px 0;
+    }
+    .calc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .calc-head h2 { margin: 0; border: none; padding: 0; font-size: 1.32rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .calc-group { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .calc-label { font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; color: #c9d1d9; display: block; }
+    .opt-list { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #161b22;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-btn:hover { border-color: #58a6ff; }
+    .opt-btn.active {
+      border-color: #58a6ff;
+      background: rgba(88, 166, 255, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(88, 166, 255, 0.35);
+    }
+    .opt-btn small { display: block; color: var(--muted); font-size: 0.79rem; margin-top: 2px; }
+
+    .result-box {
+      margin-top: 18px;
+      background: #0d1117;
+      border: 1px solid #2ea043;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .result-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .result-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: rgba(46, 160, 67, 0.18);
+      color: #56d364;
+      margin-bottom: 6px;
+    }
+    .result-title { margin: 0; font-size: 1.2rem; color: #fff; }
+    .result-price {
+      text-align: right;
+      background: #161b22;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      min-width: 180px;
+    }
+    .result-price strong { display: block; font-size: 1.22rem; color: #56d364; }
+    .result-price span { font-size: 0.78rem; color: var(--muted); }
+    .result-reasons { margin: 12px 0; padding-left: 18px; font-size: 0.92rem; }
+    .result-reasons li { margin-bottom: 5px; }
+    .alert-addon {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(210, 153, 34, 0.5);
+      background: rgba(210, 153, 34, 0.1);
+      font-size: 0.89rem;
+    }
+    .alert-addon strong { color: #f2cc60; }
+    .compare-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .mini-tier {
+      background: #161b22;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.82rem;
+    }
+    .mini-tier.hl { border-color: #58a6ff; background: rgba(88, 166, 255, 0.1); }
+    .mini-tier b { display: block; color: #e6edf3; margin-bottom: 3px; }
+    .mini-tier .p { color: #56d364; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border-radius: 8px; overflow: hidden; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 0.9rem; }
+    th { background: var(--card-2); }
+    .code-wrap { position: relative; }
+    pre {
+      background: #0b0f14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      margin: 12px 0;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #21262d;
+      color: #c9d1d9;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #fff; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #79c0ff; }
     pre code { color: #e6edf3; }
     a { color: var(--accent); }
-    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+    .star-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(210, 153, 34, 0.12), rgba(31, 111, 235, 0.12));
+      border: 1px solid rgba(210, 153, 34, 0.45);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 26px 0 12px;
+    }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+
+    @media (max-width: 720px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .compare-bars { grid-template-columns: 1fr 1fr; }
+      .result-price { text-align: left; width: 100%; }
+      h1 { font-size: 1.48rem; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <h1>2026 GPT 怎么充值 &amp; Codex 怎么充值完全指南</h1>
-      <p class="muted">面向中文用户与开发者的 <strong>ChatGPT Plus / Pro 订阅、美区苹果礼品卡内购、Codex 点数加购与 OpenAI API 预付费</strong>实操对照页，附 <code>insufficient_quota</code> 环境变量冲突与 <code>Your card was declined</code> 排坑清单。</p>
+      <div class="badges">
+        <span class="badge hot">2026-12-26 实时核验</span>
+        <span class="badge ok">codex怎么充值 · 交互计算器</span>
+        <span class="badge">MIT 开源零密钥脚本 v1.2.0</span>
+      </div>
+      <h1>2026 codex怎么充值（Codex 怎么充值）&amp; GPT 怎么充值完全指南</h1>
+      <p class="muted">面向中文开发者的 <strong>OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI</strong> 充值选型与排坑页：支持 30 秒交互测算 <strong>ChatGPT Plus / Pro 订阅、美区苹果礼品卡内购、Codex 点数加购与 API 额度包</strong>，附 <code>insufficient_quota</code> 环境变量冲突与 <code>auth.openai.com/add-phone</code> 零密钥自检脚本。</p>
       <div class="btns">
-        <a class="btn primary" href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-gpt-recharge">GPT 怎么充值完整图文教程</a>
-        <a class="btn" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-codex-recharge">Codex 怎么充值实测教程</a>
-        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases">下载一键环境自检脚本</a>
-        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">GitHub 开源仓库</a>
+        <a class="btn accent" href="#calculator">🧮 30 秒测算 Codex 省钱方案</a>
+        <a class="btn primary" href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-codex-recharge">Codex 怎么充值图文教程</a>
+        <a class="btn" href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-gpt-recharge">GPT 怎么充值避坑指南</a>
+        <a class="btn" href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-hero-shop-cat">核对 Plus / 点数 / 接码实时现货</a>
+        <a class="btn star" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ GitHub 仓库 &amp; 下载脚本</a>
+      </div>
+    </section>
+
+    <section id="calculator" class="calc-section" aria-label="2026 Codex 费用与套餐交互计算器">
+      <div class="calc-head">
+        <h2>🧮 2026 Codex 费用与套餐交互计算器</h2>
+        <span class="muted">勾选你的实际条件，实时给出最稳、最省钱的充值组合（参考价核验日期：2026-12-26）</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-group">
+          <span class="calc-label">1. 你的 Codex 使用频率与强度</span>
+          <div class="opt-list" data-field="usage">
+            <button type="button" class="opt-btn active" data-val="daily">
+              日常主力开发 + 网页聊天（推荐多数开发者）
+              <small>每天写代码 2–6 小时，需要 Codex 客户端 + ChatGPT Plus 网页端</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="light">
+              轻度尝鲜 / 偶尔跑脚本或修 Bug
+              <small>不想包月，只想低成本体验或按 Token 跑自动化脚本</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="topup">
+              已有 Plus / Pro，但当前周期 Codex 额度触顶
+              <small>不想升级到 Pro，只需要在本月内补充 Codex 额度</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="pro">
+              重度全职 AI 编程 / 长上下文多任务 Agent
+              <small>Plus 限额频繁不够用，追求更高并发与大配额</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">2. 你当前的支付条件</span>
+          <div class="opt-list" data-field="pay">
+            <button type="button" class="opt-btn active" data-val="cn">
+              仅微信 / 支付宝（无海外卡、无美区 Apple ID）
+              <small>希望流程省事，且绝不交出账号密码</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="apple">
+              有 iPhone / iPad / Mac（可走美区苹果礼品卡）
+              <small>愿意注册独立美区 Apple ID + 免税州内购官方订阅</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="card">
+              持有境外实体 Visa / Mastercard（支持 3DS）
+              <small>希望直接在 chatgpt.com 或 platform.openai.com 绑卡扣费</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">3. 首次登录是否卡在 <code>add-phone</code> 手机验证？</span>
+          <div class="opt-list" data-field="sms">
+            <button type="button" class="opt-btn active" data-val="no">
+              未卡验证 / 账号已绑定海外手机号
+              <small>可直接进入订阅或充值步骤</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="once">
+              卡在 <code>auth.openai.com/add-phone</code>（首次单次过验证）
+              <small>仅需 1 次非 VoIP 海外短信验证码，通过后立刻开本地 TOTP 2FA</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="multi">
+              预计 30 天内会换电脑 / 多次复验
+              <small>需要 30 天内同一号段可重复收码（如 2 条短信）</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">4. 已开 Plus 但在终端报 <code>insufficient_quota</code>？</span>
+          <div class="opt-list" data-field="quota">
+            <button type="button" class="opt-btn active" data-val="no">
+              没有报错 / 还没开始使用 CLI
+              <small>按正常充值路径配置即可</small>
+            </button>
+            <button type="button" class="opt-btn" data-val="yes">
+              已开 Plus 却报 <code>insufficient_quota</code> / <code>429</code>
+              <small>先别重复花钱充值！多半是本地残留了旧的 OPENAI_API_KEY</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="calc-result" class="result-box" aria-live="polite">
+        <!-- Rendered dynamically by JS (with immediate default state on load) -->
       </div>
     </section>
 
     <section class="card">
-      <h2>60 秒速查：2026 国内怎么充值 GPT 与 Codex？</h2>
+      <h2>60 秒速查：2026 国内 codex怎么充值 与 GPT 怎么充值？</h2>
       <ul>
-        <li><strong>有 iPhone / iPad / Mac（无海外信用卡首选）</strong>：注册独立美区 Apple ID（账单州填俄勒冈州 Oregon / 特拉华州 Delaware 免销售税），<strong>仅在 App Store 切换账号</strong>兑换正规 $20/$25 美区苹果礼品卡，在正版 OpenAI ChatGPT App 内购 Plus（$19.99/月，含 Codex 基础配额），详见 <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-apple-gift">苹果礼品卡免税州内购全步骤</a>。</li>
+        <li><strong>有 iPhone / iPad / Mac（无海外信用卡首选官方自助）</strong>：注册独立美区 Apple ID（账单州填俄勒冈州 Oregon / 特拉华州 Delaware 免销售税），<strong>仅在 App Store 切换账号</strong>兑换正规 $20/$25 美区苹果礼品卡，在正版 OpenAI ChatGPT App 内购 Plus（$19.99/月，含 Codex 基础配额），详见 <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-apple-gift">苹果礼品卡免税州内购全步骤</a>。</li>
         <li><strong>持有境外实体 Visa / Mastercard</strong>：直接在 <code>chatgpt.com</code> 网页升级 Plus ($20/月) 或 Pro ($200/月)；若连拒 2 次 <code>Your card was declined</code> 立即停手冷却 24 小时，排查见 <a href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-card-declined">Stripe 拒付排查指南</a>。</li>
-        <li><strong>只跑脚本 / CI 或避开客户端手机验证</strong>：在 <code>platform.openai.com</code> 预付费（$5 起，首充务必关 <code>Use auto-reload</code>），注意 API 余额与 ChatGPT Plus 完全不互通，详见 <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-plus-vs-api">Plus / Pro / API 区别与费用对比</a>。</li>
+        <li><strong>无海外卡、仅微信/支付宝</strong>：核对免密码本人账号直充（2026-12-26 核验参考：Plus <strong>¥119/月起</strong>、Codex 250 点 <strong>¥73</strong>、500 点 <strong>¥142</strong>、API 10M 体验包 <strong>¥8.9 起</strong>；实时价格与库存以商品页为准），切勿把密码交给第三方代登或购买多人共享成品号。</li>
+        <li><strong>只跑脚本 / CI 或避开客户端手机验证</strong>：在 <code>platform.openai.com</code> 预付费（$5 起，首充务必关 <code>Use auto-reload</code>）或选用兼容 API 额度包；注意 API 余额与 ChatGPT Plus 完全不互通，详见 <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-plus-vs-api">Plus / Pro / API 区别与费用对比</a>。</li>
       </ul>
     </section>
 
-    <h2>一、三套独立计费体系对比（避免充错账号）</h2>
+    <h2>一、三套独立计费体系对照（避免充错账号）</h2>
     <table>
       <thead>
-        <tr><th>计费体系</th><th>使用入口</th><th>官方基准</th><th>关键边界</th></tr>
+        <tr><th>计费体系</th><th>使用入口</th><th>官方定价 / 12-26 核验参考</th><th>关键边界与注意</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>ChatGPT Plus / Pro 订阅</strong></td><td>网页 / App / Codex App &amp; CLI 账号登录</td><td>Plus $20/月 · Pro $200/月</td><td>含 Codex 配额，不能用于 API Key 调用</td></tr>
-        <tr><td><strong>Codex Credits 点数加购</strong></td><td>已有 Plus/Pro 账号登录态补充</td><td>按官方点数包叠加</td><td>周期配额触顶按需补充，不可转 API 余额</td></tr>
-        <tr><td><strong>OpenAI API 预付费</strong></td><td><code>OPENAI_API_KEY</code> / 自定义脚本</td><td>$5 起按 Token 计费</td><td>与 Plus 订阅隔离，切记设置月度硬上限</td></tr>
+        <tr><td><strong>ChatGPT Plus / Pro 订阅</strong></td><td>网页 / App / Codex 桌面端 &amp; CLI 账号登录</td><td>官方 Plus $20/月 · Pro $200/月<br /><span class="muted">本人直充参考 ¥119/月起 · Pro 5x 参考 ¥702/月起</span></td><td>含 Codex 配额，<strong>不可</strong>用于 <code>OPENAI_API_KEY</code> 调用</td></tr>
+        <tr><td><strong>Codex Credits 点数加购</strong></td><td>已有 Plus/Pro 账号登录态补充</td><td>250 点参考 <strong>¥73</strong> · 500 点参考 <strong>¥142</strong></td><td>周期配额触顶按需补充，不可转 API 余额</td></tr>
+        <tr><td><strong>OpenAI API / 兼容额度包</strong></td><td><code>OPENAI_API_KEY</code> / 自定义 Base URL</td><td>官方 $5 起按量计费<br /><span class="muted">10M 包参考 ¥8.9 / ¥11.9 · 50M 包参考 ¥21.9</span></td><td>与 Plus 订阅隔离，切记设置月度硬上限</td></tr>
+        <tr><td><strong>过 <code>add-phone</code> 短信验证</strong></td><td>首次登录 Codex 客户端安全校验</td><td>单次接码参考 <strong>¥3</strong> · 30 天保号（2 条）参考 <strong>¥9.9</strong></td><td>避开公开免费站与 VoIP，过验后立刻开本地 TOTP 2FA</td></tr>
       </tbody>
     </table>
+    <p class="muted">注：上方第三方参考价采集自 2026-12-26 公开商品页面，<strong>实时售价、库存与兑换规则均以实际商品页为准</strong>。</p>
 
     <h2>二、已开 Plus 却报 <code>insufficient_quota</code>？运行零密钥自检脚本</h2>
-    <p>多数情况下是电脑终端残留旧的 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code> 覆盖了 Plus 订阅态：</p>
-    <pre><code># macOS / Linux / WSL2
+    <p>多数情况下是电脑终端残留旧的 <code>OPENAI_API_KEY</code> 或 <code>OPENAI_BASE_URL</code> 覆盖了 Plus 订阅态，全程不打印明文密钥：</p>
+    <div class="code-wrap">
+      <button type="button" class="copy-btn" id="copy-cmd-btn">复制命令</button>
+      <pre><code id="cmd-block"># macOS / Linux / WSL2
 bash scripts/check-codex-env.sh --redact
 
-# Windows PowerShell
+# Windows PowerShell（支持右键「使用 PowerShell 运行」，结束自动停留并带快捷菜单）
 powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1 -Redact</code></pre>
+    </div>
 
-    <h2>三、免费图文深度专题、社区专栏与按需核对入口</h2>
+    <div class="star-banner">
+      <div>
+        <strong>觉得这个 Codex 费用计算器或自检脚本帮到了你？</strong>
+        <div class="muted">给 GitHub 仓库点一颗 ⭐ Star 收藏，下次续费、加购点数或换机排查 <code>insufficient_quota</code> 随时回查。</div>
+      </div>
+      <div class="btns" style="margin-top:0;">
+        <a class="btn star" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh">⭐ 去 GitHub 点 Star 收藏</a>
+        <a class="btn" href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases">下载独立自检脚本 (v1.2.0)</a>
+      </div>
+    </div>
+
+    <h2>三、免费图文深度专题、开源工具与按需现货核对入口</h2>
     <ul>
-      <li><strong>AI 福利站免费专题集群</strong>：<a href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-gpt">GPT 怎么充值（2026 完整教程）</a> ｜ <a href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-codex">Codex 怎么充值实测教程</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-apple">苹果礼品卡免税州指南</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-declined">Stripe 拒付排查</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-compare">Plus vs Pro vs API 对比</a></li>
-      <li><strong>同系列开源排错工具</strong>：<a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">codex-login-troubleshooter（add-phone 过验证 7 项自检）</a> ｜ <a href="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/">ai-cli-env-doctor（三大 AI CLI 三合一体检）</a> ｜ <a href="https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide">gemini-pro-jp-student-guide（77★ Gemini 指南）</a></li>
+      <li><strong>AI 福利站免费专题集群</strong>：<a href="https://gptwelfare.com/guides/codex-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-codex">Codex 怎么充值（2026 完整实测教程）</a> ｜ <a href="https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-gpt">GPT 怎么充值（国内避坑全流程）</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-apple-gift-card/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-apple">美区苹果礼品卡免税州指南</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-card-declined/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-declined">Stripe 拒付排查</a> ｜ <a href="https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-compare">Plus vs Pro vs API 对比</a> ｜ <a href="https://gptwelfare.com/guides/codex-welfare-sms-guide/?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-footer-sms">Codex 福利与短信接码避坑</a></li>
+      <li><strong>同系列开源排错工具</strong>：<a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">codex-login-troubleshooter（add-phone 过验证 7 项深度自检）</a> ｜ <a href="https://betterzhu6-glitch.github.io/ai-cli-env-doctor/">ai-cli-env-doctor（三大 AI CLI 三合一体检）</a> ｜ <a href="https://github.com/betterzhu6-glitch/gemini-pro-jp-student-guide">gemini-pro-jp-student-guide（80★ Gemini 指南）</a></li>
       <li><strong>社区实操专栏</strong>：<a href="https://cloud.tencent.com/developer/article/2821724">腾讯云：2026 国内 GPT 怎么充值与结算架构排查</a> ｜ <a href="https://zhuanlan.zhihu.com/p/2119950981580571862">知乎：美区苹果礼品卡 5 步 + 4 条防封红线</a> ｜ <a href="https://juejin.cn/post/7723080415805112339">掘金：Codex CLI 429/1455 排查实测</a> ｜ <a href="https://blog.csdn.net/qq_60901210/article/details/173005885">CSDN：AI 编程 CLI 排错全指南</a></li>
-      <li><strong>按需现货核对（实时售价与库存以商品页为准）</strong>：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-cat">GPT &amp; Codex 充值分类页</a> ｜ <a href="https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-plus">ChatGPT Plus 本人直充</a> ｜ <a href="https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-sms">Codex 单次接码</a> ｜ <a href="https://goodshopit.online/blog/gpt-recharge-options?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-blog">商城充值方式说明</a></li>
+      <li><strong>按需现货核对（实时售价与库存以商品页为准）</strong>：<a href="https://goodshopit.online/categories/gpt-recharge?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-cat">GPT &amp; Codex 全部现货分类</a> ｜ <a href="https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-plus">ChatGPT Plus 本人直充</a> ｜ <a href="https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-c250">Codex 250 点加购</a> ｜ <a href="https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-api10m">Codex API 10M 包</a> ｜ <a href="https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-sms">Codex 单次接码</a> ｜ <a href="https://goodshopit.online/products/goodshop-openai-pingme-30d?utm_source=github&amp;utm_medium=gh_pages&amp;utm_campaign=codex-cli-guide&amp;utm_content=pages-shop-sms30d">30 天接码保号</a></li>
     </ul>
 
     <footer>
       MIT License · Maintained by <a href="https://github.com/betterzhu6-glitch">betterzhu6-glitch</a> · Last updated: 2026-12-26
     </footer>
   </main>
+
+  <script>
+    (function () {
+      var UTM = "utm_source=github&utm_medium=gh_pages&utm_campaign=codex-cli-guide";
+      var state = { usage: "daily", pay: "cn", sms: "no", quota: "no" };
+
+      function link(base, content) {
+        return base + (base.indexOf("?") === -1 ? "?" : "&") + UTM + "&utm_content=" + content;
+      }
+
+      function computePlan() {
+        var plan = {
+          tag: "推荐方案",
+          title: "",
+          price: "",
+          priceNote: "实时价格与库存以对应页面为准",
+          tierKey: "plus",
+          reasons: [],
+          ctas: []
+        };
+
+        if (state.usage === "light") {
+          plan.tierKey = "api";
+          if (state.pay === "card") {
+            plan.tag = "低门槛按量方案";
+            plan.title = "OpenAI 官方 API 预付费（$5 起按 Token 计费）";
+            plan.price = "$5 起（约 ¥36）";
+            plan.reasons = [
+              "适合偶尔跑脚本或短期测试，不浪费 $20/月订阅费，且无需走 Codex 客户端手机验证。",
+              "首充务必在 Billing 页面关闭 Auto-recharge 并设置月度硬上限，防止脚本循环烧光余额。",
+              "注意：API 余额不会变成网页端 ChatGPT Plus 会员，两者完全独立。"
+            ];
+            plan.ctas = [
+              { label: "查看 Codex API 与订阅边界教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-light-card-guide"), cls: "primary" },
+              { label: "Plus / Pro / API 费用对比", url: link("https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/", "calc-light-card-compare"), cls: "" }
+            ];
+          } else {
+            plan.tag = "低门槛免绑卡方案";
+            plan.title = "短期 Codex API 体验包（10M Token / 10M Credits）";
+            plan.price = "参考 ¥8.9 ～ ¥21.9";
+            plan.reasons = [
+              "无需海外信用卡、无需美区 Apple ID，也可直接绕开客户端 add-phone 验证快速跑通代码任务。",
+              "按需选 10M 体验包（MiraiAPI 参考 ¥8.9 / ZxAPI 参考 ¥11.9）或 50M 冲刺包（参考 ¥21.9）。",
+              "如果后续变成每天高频写代码 + 网页聊天，再切回 ChatGPT Plus 订阅性价比更高。"
+            ];
+            plan.ctas = [
+              { label: "核对 Codex API 10M 实时现货", url: link("https://goodshopit.online/products/goodshop-prodseller-codex10m", "calc-light-api10m"), cls: "primary" },
+              { label: "核对 50M 冲刺包现货", url: link("https://goodshopit.online/products/goodshop-prodseller-codex50m", "calc-light-api50m"), cls: "" },
+              { label: "看 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-light-guide"), cls: "" }
+            ];
+          }
+        } else if (state.usage === "topup") {
+          plan.tierKey = "credits";
+          plan.tag = "周期触顶补货方案";
+          plan.title = "Codex Credits 点数加购（250 点 / 500 点）";
+          plan.price = "参考 ¥73 / ¥142";
+          plan.reasons = [
+            "专为已有 ChatGPT Plus/Pro 但当月 Codex 限额提前触顶的场景设计，无需直接跳升到 $200/月 Pro。",
+            "250 点（参考 ¥73）适合单次项目冲刺；重度收尾可选 500 点（参考 ¥142）。",
+            "提醒：Codex 点数仅用于账号登录态补充，不可转入 platform.openai.com 的 API 余额。"
+          ];
+          plan.ctas = [
+            { label: "核对 Codex 250 点实时现货", url: link("https://goodshopit.online/products/goodshop-gpt-credit250-direct", "calc-topup-c250"), cls: "primary" },
+            { label: "核对 Codex 500 点实时现货", url: link("https://goodshopit.online/products/goodshop-gpt-credit500-direct", "calc-topup-c500"), cls: "" },
+            { label: "看点数与 Plus/Pro 区别说明", url: link("https://goodshopit.online/blog/plans-and-codex-credits", "calc-topup-blog"), cls: "" }
+          ];
+        } else if (state.usage === "pro") {
+          plan.tierKey = "pro";
+          if (state.pay === "card") {
+            plan.tag = "重度主力官方方案";
+            plan.title = "官方 ChatGPT Pro 订阅（$200/月）";
+            plan.price = "$200/月（约 ¥1,450）";
+            plan.reasons = [
+              "适合重度多任务 Agent 与长上下文全天候开发，官网直绑外币卡续费最透明。",
+              "若 Stripe 提示 Your card was declined，连拒 2 次务必停手冷却 24 小时，切勿频繁换卡硬试。",
+              "如预算敏感，也可以先用 Plus + 按需加购 Codex 点数过渡。"
+            ];
+            plan.ctas = [
+              { label: "看 Plus vs Pro vs API 实测对比", url: link("https://gptwelfare.com/guides/chatgpt-plus-vs-pro-vs-api/", "calc-pro-card-compare"), cls: "primary" },
+              { label: "Stripe 拒付排查清单", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-pro-card-declined"), cls: "" }
+            ];
+          } else {
+            plan.tag = "重度主力免外币卡方案";
+            plan.title = "ChatGPT Pro 5x 本人账号直充（免交密码）";
+            plan.price = "参考 ¥702/月起";
+            plan.reasons = [
+              "相比官方网页 $200/月直购，可先核对免密码本人账号月付直充（2026-12-26 核验参考 ¥702/月起）。",
+              "全程充值到你本人账号，绝不交出账号密码，也避开多人共享号带来的风控与历史记录泄露。",
+              "如果每月仅 1–2 周特别重度，更省钱的组合是「Plus 本人直充 + Codex 250/500 点数按需加购」。"
+            ];
+            plan.ctas = [
+              { label: "核对 Pro 5x 本人直充实时现货", url: link("https://goodshopit.online/products/goodshop-gpt-pro-5x-direct", "calc-pro-direct"), cls: "primary" },
+              { label: "对比全部 GPT/Codex 规格", url: link("https://goodshopit.online/categories/gpt-recharge", "calc-pro-cat"), cls: "" },
+              { label: "查看 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-pro-guide"), cls: "" }
+            ];
+          }
+        } else {
+          // daily
+          plan.tierKey = "plus";
+          if (state.pay === "apple") {
+            plan.tag = "无外币卡最稳官方自助";
+            plan.title = "美区 Apple ID（免税州）+ 苹果礼品卡内购 ChatGPT Plus";
+            plan.price = "$19.99/月（约 ¥145）";
+            plan.reasons = [
+              "账单走 Apple App Store，风控显著低于网页端 Stripe，开通后直接用账号登录 Codex 客户端与 CLI。",
+              "务必在独立美区 Apple ID 中填写俄勒冈（Oregon）或特拉华（Delaware）免税州地址，并仅在 App Store 切换登录。",
+              "如果嫌注册美区 ID 与购卡繁琐，也可以直接对比下方免密码本人账号直充。"
+            ];
+            plan.ctas = [
+              { label: "看美区苹果礼品卡 5 步图文教程", url: link("https://gptwelfare.com/guides/chatgpt-apple-gift-card/", "calc-daily-apple-guide"), cls: "primary" },
+              { label: "对比免密码 Plus 本人直充（参考 ¥119/月起）", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-apple-alt"), cls: "" },
+              { label: "Codex 充值与登录避坑教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-daily-apple-codex"), cls: "" }
+            ];
+          } else if (state.pay === "card") {
+            plan.tag = "日常主力官方直绑";
+            plan.title = "ChatGPT Plus 官网直绑外币卡（$20/月）";
+            plan.price = "$20/月（约 ¥145）";
+            plan.reasons = [
+              "包含网页/App 与 Codex 桌面端/CLI 配额，日常写代码 + 聊天性价比最高。",
+              "确保账单邮编与发卡行预留一致，且下单与 3DS 验证走同一稳定海外节点。",
+              "若 Stripe 连续拒付 2 次请立即停手冷却 24 小时，改走苹果内购或免密码本人直充。"
+            ];
+            plan.ctas = [
+              { label: "GPT 怎么充值与防拒付指南", url: link("https://gptwelfare.com/guides/gpt-recharge/", "calc-daily-card-guide"), cls: "primary" },
+              { label: "Your card was declined 排查", url: link("https://gptwelfare.com/guides/chatgpt-card-declined/", "calc-daily-card-declined"), cls: "" },
+              { label: "备选：核对免密码 Plus 直充", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-card-alt"), cls: "" }
+            ];
+          } else {
+            plan.tag = "日常主力省心推荐";
+            plan.title = "ChatGPT Plus 本人账号直充（免交密码 · 含 Codex 配额）";
+            plan.price = "参考 ¥119/月起";
+            plan.reasons = [
+              "无需海外信用卡与美区 Apple ID，支持微信/支付宝，开通后直接用本人账号登录 Codex App / VS Code / CLI。",
+              "2026-12-26 核验参考价 ¥119/月起（对比官方 $20≈¥145），全程免交账号密码，切勿贪便宜买无质保共享号。",
+              "下单支付后请按说明完成兑换核验，并回到 ChatGPT 设置 → Plan 确认已变为 Plus。"
+            ];
+            plan.ctas = [
+              { label: "核对 ChatGPT Plus 本人直充实时现货", url: link("https://goodshopit.online/products/goodshop-gpt-plus-direct", "calc-daily-cn-plus"), cls: "primary" },
+              { label: "先看 2026 Codex 充值完整教程", url: link("https://gptwelfare.com/guides/codex-recharge/", "calc-daily-cn-guide"), cls: "accent" },
+              { label: "浏览全部 GPT/Codex 充值分类", url: link("https://goodshopit.online/categories/gpt-recharge", "calc-daily-cn-cat"), cls: "" }
+            ];
+          }
+        }
+
+        return plan;
+      }
+
+      function render() {
+        var p = computePlan();
+        var reasonsHtml = p.reasons.map(function (r) { return "<li>" + r + "</li>"; }).join("");
+        var ctasHtml = p.ctas.map(function (c) {
+          return '<a class="btn ' + c.cls + '" href="' + c.url + '">' + c.label + '</a>';
+        }).join("");
+
+        var addons = "";
+        if (state.quota === "yes") {
+          addons += '<div class="alert-addon">' +
+            '<strong>⚠ 先别重复充值！</strong> 已开 Plus 却报 <code>insufficient_quota</code> 90% 是终端残留了 <code>OPENAI_API_KEY</code>，请先在终端运行 <code>unset OPENAI_API_KEY</code>（Windows：<code>Remove-Item Env:OPENAI_API_KEY</code>）或下载本仓库 <code>check-codex-env</code> 零密钥自检脚本排查。' +
+            ' <a href="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/releases">下载自检脚本 →</a>' +
+          '</div>';
+        }
+        if (state.sms === "once") {
+          addons += '<div class="alert-addon">' +
+            '<strong>📱 附加建议（过 add-phone 验证）：</strong> 避开公开免费接码站与 VoIP 虚拟号，确保浏览器与终端出口 IP 一致；单次过验可核对 <a href="' + link("https://goodshopit.online/products/codex-phone-once-channel-2", "calc-addon-sms-once") + '">Codex 单次接码·渠道2（参考 ¥3）</a>，或先用 <a href="https://betterzhu6-glitch.github.io/codex-login-troubleshooter/">codex-login-troubleshooter（7 项自检）</a> 排障，通过后立即开启本地 TOTP 2FA。' +
+          '</div>';
+        } else if (state.sms === "multi") {
+          addons += '<div class="alert-addon">' +
+            '<strong>📱 附加建议（30 天换机/多次复验）：</strong> 单次号无法二次收码，建议核对 <a href="' + link("https://goodshopit.online/products/goodshop-openai-pingme-30d", "calc-addon-sms-30d") + '">OpenAI 30 天独享保号·共 2 条短信（参考 ¥9.9）</a>，配合 <a href="' + link("https://gptwelfare.com/guides/codex-welfare-sms-guide/", "calc-addon-sms-guide") + '">短信验证避坑教程</a> 降低风控重试。' +
+          '</div>';
+        }
+
+        var tiers = [
+          { k: "api", name: "API 短期体验包", val: "¥8.9 ～ ¥21.9", desc: "轻度尝鲜 / 跑脚本" },
+          { k: "plus", name: "ChatGPT Plus", val: "¥119/月起 · $20", desc: "日常开发 + 网页" },
+          { k: "credits", name: "Codex 点数加购", val: "250点 ¥73 · 500点 ¥142", desc: "Plus 周期触顶补货" },
+          { k: "pro", name: "ChatGPT Pro 5x", val: "¥702/月起 · $200", desc: "全天候重度 Agent" }
+        ];
+        var barsHtml = tiers.map(function (t) {
+          return '<div class="mini-tier' + (t.k === p.tierKey ? " hl" : "") + '"><b>' + t.name + '</b><div class="p">' + t.val + '</div><span class="muted">' + t.desc + '</span></div>';
+        }).join("");
+
+        document.getElementById("calc-result").innerHTML =
+          '<div class="result-top">' +
+            '<div><span class="result-tag">' + p.tag + '</span><h3 class="result-title">' + p.title + '</h3></div>' +
+            '<div class="result-price"><strong>' + p.price + '</strong><span>' + p.priceNote + '</span></div>' +
+          '</div>' +
+          '<ul class="result-reasons">' + reasonsHtml + '</ul>' +
+          addons +
+          '<div class="btns">' + ctasHtml + '</div>' +
+          '<div class="compare-bars">' + barsHtml + '</div>';
+      }
+
+      document.querySelectorAll(".opt-list").forEach(function (group) {
+        var field = group.getAttribute("data-field");
+        group.querySelectorAll(".opt-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            group.querySelectorAll(".opt-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+            state[field] = btn.getAttribute("data-val");
+            render();
+          });
+        });
+      });
+
+      var copyBtn = document.getElementById("copy-cmd-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var txt = document.getElementById("cmd-block").innerText;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              copyBtn.textContent = "已复制";
+              setTimeout(function () { copyBtn.textContent = "复制命令"; }, 1800);
+            });
+          }
+        });
+      }
+
+      render();
+    })();
+  </script>
 </body>
 </html>

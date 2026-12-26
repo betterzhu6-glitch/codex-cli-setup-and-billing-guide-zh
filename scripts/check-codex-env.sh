@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · macOS/Linux/WSL2)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · macOS/Linux/WSL2)
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
 #            安装状态与 OpenAI 端点连通性。
@@ -41,6 +41,7 @@ SHOP_CAT_URL="https://goodshopit.online/categories/gpt-recharge?${UTM_BASE}&utm_
 SMS_ONCE_URL="https://goodshopit.online/products/codex-phone-once-channel-2?${UTM_BASE}&utm_content=menu-sms-ch2"
 CODEX_API_URL="https://goodshopit.online/products/goodshop-prodseller-codex10m?${UTM_BASE}&utm_content=menu-codex-api10m"
 LOGIN_TOOL_REPO_URL="https://github.com/betterzhu6-glitch/codex-login-troubleshooter"
+CALC_URL="https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator"
 REPO_URL="https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh"
 
 if [[ -t 1 ]] && [[ -z "${NO_COLOR:-}" ]]; then
@@ -116,7 +117,8 @@ show_interactive_menu() {
   echo "  [4] Codex 点数加购 & 全部 GPT 现货分类页           : goodshopit.online/categories/gpt-recharge"
   echo "  [5] Codex 单次接码·渠道2（过 add-phone 手机验证）  : goodshopit.online/products/codex-phone-once-channel-2"
   echo "  [6] Codex API 10M 短期包（按量直用，免客户端验证） : goodshopit.online/products/goodshop-prodseller-codex10m"
-  echo "  [7] Codex 登录 6 项深度自检工具（OAuth/IPv6/ASN）  : ${LOGIN_TOOL_REPO_URL}"
+  echo "  [7] Codex 登录 7 项深度自检工具（OAuth/IPv6/1455） : ${LOGIN_TOOL_REPO_URL}"
+  echo "  [8] 2026 Codex 费用与套餐交互计算器（在线选型）    : ${CALC_URL}"
   if [[ "$is_interactive" == true ]]; then
     printf '%s  [Enter] 直接关闭退出%s\n' "$C_DIM" "$C_RESET"
   fi
@@ -128,7 +130,7 @@ show_interactive_menu() {
 
   local choice=""
   while true; do
-    printf '%s请输入 1~7 一键跳转浏览器，或直接按 Enter 退出: %s' "$C_CYAN" "$C_RESET"
+    printf '%s请输入 1~8 一键跳转浏览器，或直接按 Enter 退出: %s' "$C_CYAN" "$C_RESET"
     if ! read -r choice; then
       break
     fi
@@ -141,8 +143,9 @@ show_interactive_menu() {
       4) open_browser_url "$SHOP_CAT_URL" "GoodShopit GPT/Codex 全部现货" ;;
       5) open_browser_url "$SMS_ONCE_URL" "Codex 单次接码·渠道2" ;;
       6) open_browser_url "$CODEX_API_URL" "Codex API 10M 短期包" ;;
-      7) open_browser_url "$LOGIN_TOOL_REPO_URL" "Codex 登录 6 项深度诊断工具" ;;
-      *) printf '  %s输入无效，请输入 1~7，或直接按 Enter 键关闭退出。%s\n' "$C_YELLOW" "$C_RESET" ;;
+      7) open_browser_url "$LOGIN_TOOL_REPO_URL" "Codex 登录 7 项深度诊断工具" ;;
+      8) open_browser_url "$CALC_URL" "2026 Codex 费用与套餐交互计算器" ;;
+      *) printf '  %s输入无效，请输入 1~8，或直接按 Enter 键关闭退出。%s\n' "$C_YELLOW" "$C_RESET" ;;
     esac
   done
 }
@@ -151,7 +154,7 @@ redact_label="未开启（标准模式）"
 [[ "$REDACT" == true ]] && redact_label="已开启（录屏/截图脱敏）"
 
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
-printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
+printf '%s%s   OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Unix/WSL2)%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s%s======================================================================%s\n' "$C_CYAN" "$C_BOLD" "$C_RESET"
 printf '%s系统: %s | 时间: %s | 脱敏模式: %s%s\n' "$C_DIM" "$(uname -s) $(uname -m)" "$(date '+%Y-%m-%d %H:%M:%S')" "$redact_label" "$C_RESET"
 
@@ -207,7 +210,7 @@ else
     if [[ "$code" =~ ^[234][0-9]{2}$ ]]; then
       if [[ "$code" == "403" ]]; then
         warn "${url} -> HTTP 403（已连通，但当前节点可能触发 WAF/地区限制）"
-        add_fix_hint "【排查节点与验证环境】当前出口 IP 触发了 403，建议切换纯净海外节点，或使用配套的 codex-login-troubleshooter 做 6 项深度诊断。"
+        add_fix_hint "【排查节点与验证环境】当前出口 IP 触发了 403，建议切换纯净海外节点，或使用配套的 codex-login-troubleshooter 做 7 项深度诊断。"
       else
         ok "${url} -> HTTP ${code}（端点可达）"
       fi

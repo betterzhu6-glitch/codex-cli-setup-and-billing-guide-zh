@@ -1,5 +1,5 @@
 ﻿# ==============================================================================
-# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · Windows)
+# OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Windows)
 # 适用平台 : Windows PowerShell 5.1 / PowerShell 7+
 # 自检目的 : 排查已开通 ChatGPT Plus/Pro 却在 Codex CLI 报 insufficient_quota 的根因
 #            （环境变量 OPENAI_API_KEY / OPENAI_BASE_URL 残留冲突），同时核验 Node/Codex
@@ -57,6 +57,7 @@ $script:ShopCatUrl = "https://goodshopit.online/categories/gpt-recharge?$($scrip
 $script:SmsOnceUrl = "https://goodshopit.online/products/codex-phone-once-channel-2?$($script:UtmBase)&utm_content=menu-sms-ch2"
 $script:CodexApiUrl = "https://goodshopit.online/products/goodshop-prodseller-codex10m?$($script:UtmBase)&utm_content=menu-codex-api10m"
 $script:LoginToolRepoUrl = 'https://github.com/betterzhu6-glitch/codex-login-troubleshooter'
+$script:CalcUrl = 'https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/#calculator'
 $script:RepoUrl = 'https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh'
 
 function Write-ColorLine {
@@ -153,7 +154,8 @@ function Show-InteractiveMenu {
     Write-Host '  [4] Codex 点数加购 & 全部 GPT 现货分类页           : goodshopit.online/categories/gpt-recharge'
     Write-Host '  [5] Codex 单次接码·渠道2（过 add-phone 手机验证）  : goodshopit.online/products/codex-phone-once-channel-2'
     Write-Host '  [6] Codex API 10M 短期包（按量直用，免客户端验证） : goodshopit.online/products/goodshop-prodseller-codex10m'
-    Write-Host ("  [7] Codex 登录 6 项深度自检工具（OAuth/IPv6/ASN）  : {0}" -f $script:LoginToolRepoUrl)
+    Write-Host ("  [7] Codex 登录 7 项深度自检工具（OAuth/IPv6/1455） : {0}" -f $script:LoginToolRepoUrl)
+    Write-Host ("  [8] 2026 Codex 费用与套餐交互计算器（在线选型）    : {0}" -f $script:CalcUrl)
     if ($isInteractive) {
         Write-ColorLine '  [Enter] 直接关闭当前窗口' -Color DarkGray
     }
@@ -163,7 +165,7 @@ function Show-InteractiveMenu {
 
     while ($true) {
         try {
-            $choice = Read-Host '请输入 1~7 一键跳转浏览器，或直接按 Enter 退出'
+            $choice = Read-Host '请输入 1~8 一键跳转浏览器，或直接按 Enter 退出'
         } catch {
             break
         }
@@ -175,11 +177,12 @@ function Show-InteractiveMenu {
             '4' { Open-BrowserUrl -Url $script:ShopCatUrl -Label 'GoodShopit GPT/Codex 全部现货' }
             '5' { Open-BrowserUrl -Url $script:SmsOnceUrl -Label 'Codex 单次接码·渠道2' }
             '6' { Open-BrowserUrl -Url $script:CodexApiUrl -Label 'Codex API 10M 短期包' }
-            '7' { Open-BrowserUrl -Url $script:LoginToolRepoUrl -Label 'Codex 登录 6 项深度诊断工具' }
+            '7' { Open-BrowserUrl -Url $script:LoginToolRepoUrl -Label 'Codex 登录 7 项深度诊断工具' }
+            '8' { Open-BrowserUrl -Url $script:CalcUrl -Label '2026 Codex 费用与套餐交互计算器' }
             'q' { return }
             '0' { return }
             default {
-                Write-ColorLine '  输入无效，请输入 1~7，或直接按 Enter 键关闭窗口。' -Color Yellow
+                Write-ColorLine '  输入无效，请输入 1~8，或直接按 Enter 键关闭窗口。' -Color Yellow
             }
         }
     }
@@ -187,7 +190,7 @@ function Show-InteractiveMenu {
 
 $redactLabel = if ($Redact) { '已开启（录屏/截图脱敏）' } else { '未开启（标准模式）' }
 Write-ColorLine '======================================================================' -Color Cyan
-Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.1.0 · Windows)' -Color Cyan
+Write-ColorLine '     OpenAI Codex CLI 环境变量冲突与计费自检工具 (v1.2.0 · Windows)' -Color Cyan
 Write-ColorLine '======================================================================' -Color Cyan
 Write-ColorLine ("PowerShell: {0} | 时间: {1} | 脱敏模式: {2}" -f $PSVersionTable.PSVersion.ToString(), (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $redactLabel) -Color DarkGray
 
@@ -273,7 +276,7 @@ foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
         $req.Method = 'HEAD'
         $req.Timeout = 8000
         $req.AllowAutoRedirect = $false
-        $req.UserAgent = 'codex-env-checker/1.1.0'
+        $req.UserAgent = 'codex-env-checker/1.2.0'
         $resp = $req.GetResponse()
         $code = [int]$resp.StatusCode
         $resp.Close()
@@ -286,7 +289,7 @@ foreach ($target in @('https://chatgpt.com', 'https://api.openai.com')) {
     if ($code -ge 200 -and $code -lt 500) {
         if ($code -eq 403) {
             Write-Warn ("{0} -> HTTP 403（已连通，但当前节点可能触发 WAF/地区限制）" -f $target)
-            Add-FixHint '【排查节点与验证环境】当前出口 IP 触发了 403，建议切换纯净海外节点，或使用配套的 codex-login-troubleshooter 做 6 项深度诊断。'
+            Add-FixHint '【排查节点与验证环境】当前出口 IP 触发了 403，建议切换纯净海外节点，或使用配套的 codex-login-troubleshooter 做 7 项深度诊断。'
         } else {
             Write-Ok ("{0} -> HTTP {1}（端点可达）" -f $target, $code)
         }
