@@ -19,6 +19,14 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "2026-12 统一 Token 共享池与 Pro 100 / Pro 200 / Pro 500 有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 年 12 月起 ChatGPT 与 Codex 正式合并为统一 Token 共享池（按模型、推理强度与上下文 Token 消耗计量；日常 Instant 即时文字聊天不消耗共享池）。Plus（$20/月）受 5 小时窗口与每周上限双限制；Pro 分为 Pro 100（$100/月，仅周上限无 5h 限制，不含 Ultrafast）、Pro 200（$200/月，更高周池并支持指定模型 Ultrafast 极速模式）和 Pro 500（$500/月，顶配周池与多模型 Ultrafast）。"
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Codex Plus 和 Pro 最核心的配额区别是什么？",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -81,12 +89,22 @@
   <main class="wrap">
     <section class="hero">
       <div class="badges">
-        <span class="badge hot">Plus vs Pro 5x / 20x / 50x</span>
-        <span class="badge ok">联动 60 秒实时售价</span>
+        <span class="badge hot">Plus vs Pro 100 / 200 / 500（5x / 20x / 50x）</span>
+        <span class="badge ok">2026-12 统一 Token 共享池</span>
         <span class="badge warn">盈亏平衡互动滑块</span>
       </div>
-      <h1>Codex Plus 和 Pro 区别（2026 配额与盈亏平衡对比工具）</h1>
-      <p class="muted">先看清 <strong>Plus</strong> 与各档 <strong>Pro</strong> 在 5 小时限额、周配额倍率与实际月费上的核心差异，再用下方滑块输入你每月的额外补点需求，直接算出继续用 Plus+补点 还是升级 Pro 更省钱。</p>
+      <h1>Codex Plus 和 Pro 区别（2026-12 共享池与 Pro 100/200/500 对比）</h1>
+      <p class="muted">先看清 2026 年 12 月最新 <strong>统一 Token 共享池</strong> 下 <strong>Go / Plus / Pro 100 / Pro 200 / Pro 500</strong>（对应商店常见 Pro 5x / 20x / 50x 档位）在 5 小时限额、周配额、Ultrafast 极速模式与实际月费上的差异，再用滑块测算「Plus + 补点」还是直接升 Pro 更省钱。</p>
+    </section>
+
+    <section class="card" aria-label="2026-12 统一 Token 共享池核心变化">
+      <h2 style="margin-top:0;">📌 2026-12 官方新规则速查（统一 Token 共享池 · 合池计量）</h2>
+      <ul style="margin:6px 0 0;">
+        <li><strong>ChatGPT 与 Codex 正式合池</strong>：Plus、Pro（100 / 200 / 500）与 Business 的高推理对话、深度研究、生图、文件/语音与 Codex 编码共用同一个 <strong>Token 共享池</strong>，按模型、推理强度和上下文长度计量，不再按旧的固定消息条数计算。</li>
+        <li><strong>Instant 即时文字聊天不耗共享池</strong>：遵守防滥用规则下，日常基础 Instant 文字对话不限次数且不扣共享池；池子触顶后仍可继续用 Instant 聊天，但 Codex 与高推理任务需等待刷新、用储备重置卡或加购 Codex 点数。</li>
+        <li><strong>Pro 三档均无 5 小时短窗打断</strong>：Pro 100（$100/月，对应常规 Pro 5x 档）仅设每周上限、不含 Ultrafast；Pro 200（$200/月，对应 20x 档）支持指定模型（如 GPT-6.2 Sol Work）Ultrafast 极速模式；Pro 500（$500/月，对应 50x 档）享最高周池与多模型 Ultrafast。加购点数可延长用量，但不会自动解锁更高档专属的 Ultrafast。</li>
+        <li><strong>Pro 附带独立月度 API Credits 权益</strong>：符合条件的 Pro 100 / 200 / 500 订阅用户可另行领取对应面额（$100 / $200 / $500）月度 API 开发者额度（与 ChatGPT/Codex 互动共享池隔离，具体资格以官方账号页为准）。</li>
+      </ul>
     </section>
 
     <!-- Break-even Interactive Slider -->
@@ -232,13 +250,13 @@
         var tb = document.getElementById("pvp-matrix-body");
         if (!tb || !priceState) return;
         var rows = [
-          { key: "go_direct", limit: "基础限额", pos: "轻量入门聊天/简单代码", off: "区域定价" },
-          { key: "plus", limit: "5h 滚动 + 周上限", pos: "日常主力开发（性价比最高）", off: "$20 / 月" },
-          { key: "pro5x_cl", limit: "无 5h 短窗限制", pos: "智利区 Pro 5x（高性价比重度）", off: "区域定价" },
-          { key: "pro5x_eg", limit: "无 5h 短窗限制", pos: "埃及区 Pro 5x", off: "区域定价" },
-          { key: "pro5x", limit: "无 5h 短窗限制", pos: "常规 Pro 5x（重度全天候开发）", off: "$200 / 月" },
-          { key: "pro20x", limit: "无 5h 短窗限制", pos: "高倍率 20x 多 Agent 并发", off: "高阶 Pro" },
-          { key: "pro50x", limit: "无 5h 短窗限制", pos: "超高倍率 50x 极速队列", off: "顶配 Pro" }
+          { key: "go_direct", limit: "按月额度", pos: "轻量入门聊天 / 桌面端基础代码", off: "$8 / 月" },
+          { key: "plus", limit: "5h 滚动 + 周上限", pos: "日常主力开发（统一 Token 共享池，性价比最高）", off: "$20 / 月" },
+          { key: "pro5x_cl", limit: "仅周上限（无 5h）", pos: "智利区 Pro 100 / 5x 档（高性价比无 5h 打断）", off: "区域定价" },
+          { key: "pro5x_eg", limit: "仅周上限（无 5h）", pos: "埃及区 Pro 100 / 5x 档", off: "区域定价" },
+          { key: "pro5x", limit: "仅周上限（无 5h）", pos: "Pro 100 / 5x 档（无 5h 打断，不含 Ultrafast）", off: "$100 / 月" },
+          { key: "pro20x", limit: "仅周上限（无 5h）", pos: "Pro 200 / 20x 档（更高周池 + 指定模型 Ultrafast）", off: "$200 / 月" },
+          { key: "pro50x", limit: "仅周上限（无 5h）", pos: "Pro 500 / 50x 档（顶配周池 + 多模型 Ultrafast）", off: "$500 / 月" }
         ];
         tb.innerHTML = rows.map(function (r) {
           var it = getItem(r.key);

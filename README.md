@@ -49,17 +49,33 @@ powershell -ExecutionPolicy Bypass -File scripts/check-codex-env.ps1
 
 ![Codex CLI 环境变量冲突与计费自检脱敏运行效果（-Redact）](assets/demo-terminal-redacted.svg)
 
-## 2. 2026 Codex 充值方案与参考价速查
+## 2. 2026-12 Codex 充值方案、统一 Token 共享池与全档位速查
 
-> 不确定怎么组合最划算？使用 **[全 6 档 Codex 点数比价与拆单省钱工具 (`/codex-recharge/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/)** 30 秒算出每百点最低单价（如 2,500 点拆买省 ¥7、25,000 点拆买省 ¥55）。下方第三方参考价核验于 **2026-12-26**，**实时价格与库存均以实际商品页为准**。
+> 不确定怎么组合最划算？使用 **[全 6 档 Codex 点数比价与拆单省钱工具 (`/codex-recharge/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/)** 30 秒算出每百点最低单价（如 `2,500 点` 拆买 `2×1,000 + 500` 省 ¥7、`25,000 点` 拆买 `5×5,000` 省 ¥55），或用 **[Plus vs Pro 100/200/500 盈亏滑块 (`/plus-vs-pro/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/)** 测算临界点。下方第三方参考价核验于 **2026-12-27**，**实时价格与库存均以实际商品页为准**。
 
-| 充值方案 / 使用方式 | 实际消耗来源 | 官方价 / 12-26 核验参考 | 适用场景 | 实时核对 / 教程 |
+### 2.1 2026 年 12 月最新官方机制（合池前后的核心差异）
+- **统一 Token 共享池（Shared Usage Limits）**：2026 年 12 月起，OpenAI 将 **ChatGPT 与 Codex 额度正式合池**，Plus / Pro（100 / 200 / 500）/ Business 统一按实际 **Token 消耗**（取决于模型、推理强度、上下文长度与任务复杂度）扣减，不再沿用旧版粗放消息条数限制。
+- **Instant 即时聊天不消耗共享池**：在防滥用范围内，日常 Instant 基础文字对话不限次数、不扣共享 Token 池；只有开启高推理、高级模型、生图、语音或运行 Codex 任务时才会扣减池内额度。
+- **Plus vs Pro 100 / Pro 200 / Pro 500 限流窗口差异**：
+  - **Go（官方 `$8/月`）**：按月轻量额度，适合桌面端入门简单代码；
+  - **Plus（官方 `$20/月`）**：受 **5 小时滚动窗口 + 每周上限** 双重限制；
+  - **Pro 100（官方 `$100/月`，商店常见对应 Pro 5x 档）**：**仅每周上限（无 5 小时打断）**，不含 Ultrafast 极速模式；
+  - **Pro 200（官方 `$200/月`，商店常见对应 Pro 20x 档）**：更高每周共享池（无 5h 限制）+ 支持指定模型（如 `GPT-6.2 Sol Work`）**Ultrafast 极速模式**；
+  - **Pro 500（官方 `$500/月`，商店常见对应 Pro 50x 档）**：最高每周共享池（无 5h 限制）+ 多模型 **Ultrafast 极速模式**。
+  - *(注：符合条件的 Pro 100 / 200 / 500 用户还可另行领取对应面额 `$100 / $200 / $500` 的月度 API 开发者权益，仍与 ChatGPT/Codex 互动共享池隔离；给 Pro 100/200 补点数可延长用量，但不会解锁更高档专属 Ultrafast。)*
+
+| 充值方案 / 使用方式 | 限流窗口与消耗来源 | 官方价 / 12-27 核验参考 | 适用场景 | 实时核对 / 教程 |
 | :--- | :--- | :--- | :--- | :--- |
-| **ChatGPT Plus 订阅**（账号登录） | Plus 订阅配额（网页 + Codex App / CLI） | 官方 `$20/月`（美区苹果礼品卡 `$19.99`）<br/>免密码本人直充参考 **¥119/月起** | 日常主力开发 + 网页聊天 | [图文教程](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-codex-guide) ｜ [核对现货](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-gpt-plus) |
-| **Codex 点数加购**（Credits） | 已有 Plus/Pro 账号登录态补充配额 | 250 点参考 **¥73**<br/>500 点参考 **¥142** | 本月 Plus 额度提前触顶 | [250 点现货](https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-c250) ｜ [500 点现货](https://goodshopit.online/products/goodshop-gpt-credit500-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-c500) |
-| **ChatGPT Pro 5x**（账号登录） | Pro 高配额订阅 | 官方 `$200/月`<br/>本人直充参考 **¥702/月起** | 重度多任务 Agent / 长上下文 | [核对现货](https://goodshopit.online/products/goodshop-gpt-pro-5x-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-pro5x) |
-| **API 预付费 / 兼容额度包** | `OPENAI_API_KEY` + Base URL | 官方 `$5` 起按量<br/>10M 参考 **¥8.9 / ¥11.9** · 50M 参考 **¥21.9** | 轻度尝鲜、脚本 CI、跳过客户端验证 | [10M 现货](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-api10m) ｜ [50M 现货](https://goodshopit.online/products/goodshop-prodseller-codex50m?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-api50m) |
+| **ChatGPT Plus 订阅**（账号登录） | 5h 滚动 + 周共享池（网页 + Codex App/IDE/CLI） | 官方 `$20/月`（美区苹果内购 `$19.99`）<br/>免密码本人直充参考 **¥119/月起** | 日常主力开发 + 网页聊天（性价比最高） | [图文教程](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-codex-guide) ｜ [核对现货](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-gpt-plus) |
+| **Codex 点数加购**（全 6 档 Credits） | 已有 Plus/Pro 账号登录态补充用量（不转 API） | 250 点 **¥73** · 500 点 **¥142** · 1,000 点 **¥275**<br/>5,000 点 **¥1,349**（最低 ¥26.98/百点；2,500/25,000 建议拆单） | 周期内偶发触顶应急补量 | [全6档比价器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/) ｜ [1000点现货](https://goodshopit.online/products/goodshop-gpt-credit1000-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-c1000) |
+| **ChatGPT Pro 100 / 200 / 500**（5x / 20x / 50x） | **仅每周共享池（无 5h 限制）**；Pro 200/500 含 Ultrafast | 官方 `$100 / $200 / $500/月`<br/>本人直充参考 Pro 5x **¥702 起**（智利区 ¥649 起）· 20x **¥1,119** | 全天候多 Agent 并发、不想被 5h 打断 | [盈亏对比](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/) ｜ [Pro 5x 现货](https://goodshopit.online/products/goodshop-gpt-pro-5x-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-pro5x) |
+| **API 预付费 / 兼容额度包** | `OPENAI_API_KEY` + Base URL（与订阅隔离） | 官方 `$5` 起按量<br/>10M 参考 **¥8.9 / ¥11.9** · 50M 参考 **¥21.9** | 轻度尝鲜、脚本 CI、跳过客户端验证 | [API 估算器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/) ｜ [10M 现货](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-api10m) |
 | **过 `add-phone` 短信验证** | 首次登录 Codex 手机安全校验 | 单次接码参考 **¥3**<br/>30 天保号（2 条）参考 **¥9.9** | 首次验证 / 30 天内换机复验 | [单次接码](https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-sms-once) ｜ [30 天保号](https://goodshopit.online/products/goodshop-openai-pingme-30d?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=table-sms-30d) |
+
+### 2.2 实测踩坑复盘：3 条国内付款路径与触限省钱经验
+1. **触限前先做 3 个零成本动作**：① 运行上方 `v1.4.0` 自检脚本确认不是残留 `OPENAI_API_KEY` 假报警；② 用 [`/quota-checker/`](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/) 本地读取 `~/.codex/sessions` 看 5h/7d 还有多久刷新；③ 看 [`/tibo-reset/`](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/) 核对近期有无官方重置或账号内储备重置卡（Banked Reset，`<80%` 可手动用、`≤10%` 自动触发、`30 天` 过期）。
+2. **国内 3 条付款路线实测结论**：有苹果设备优先「美区独立 Apple ID（俄勒冈/特拉华免税州）+ 正规苹果礼品卡内购」，切记**只切 App Store 不切 iCloud**；有境外实体卡直付时连拒 2 次务必冷却 24 小时；无苹果设备且原 WildCard 停服的，先在官网 Billing 关掉失效虚拟卡自动续费，再在到期后选不交密码的本人账号直充或按量 API 过渡。
+3. **点数加购务必算每百点单价**：大面额不一定最便宜，例如 `2,500 点` 与 `25,000 点` 在当前公开标价下存在单价倒挂，按需拆成 `1,000 点` / `5,000 点` 组合反而更省；每月额外补点长期超过约 `2,250 点` 时，再考虑直接切 Pro 100 / 5x 档。
 
 ## 3. 高频报错速查（insufficient_quota / add-phone / 绑卡拒付）
 
