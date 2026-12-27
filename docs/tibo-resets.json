@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-27T19:57:09Z",
-  "checkedAt": "2026-12-27T19:57:08.169Z",
+  "updatedAt": "2026-12-27T23:40:39Z",
+  "checkedAt": "2026-12-27T23:39:30.965Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -23,33 +23,43 @@
     "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%8C%E5%A6%82%202026-12-27%2008%3A00%EF%BC%89%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
   },
   "upcoming": {
-    "status": "just_reset",
+    "status": "scheduled",
     "pinned": true,
-    "pinTone": "live",
+    "pinTone": "urgent",
     "sourceTier": "official",
     "sourceTierLabel": "官方确认",
-    "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
-    "pinHeadline": "Tibo 已于 12-27 12:25（北京时间）触发 Codex 全局重置，速查账号回满",
-    "title": "Tibo（@thsottiaux）已于 2026-12-27 12:25（北京时间）触发 Codex 全局重置",
-    "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
+    "badge": "🚨 官方确认提前预告 · 自动置顶倒计时",
+    "pinHeadline": "Tibo 官方提前预告：全局额度重置最迟 12-28 08:00（北京时间）落地",
+    "title": "Tibo（@thsottiaux）官方预告下一轮 Codex 全局额度重置：最迟 2026-12-28 08:00（北京时间）落地",
+    "detail": "已采集到 @thsottiaux 公开原帖定档窗口（最迟 2026-12-28 08:00（北京时间））。建议重置落地前先放心用完当前 5h/周剩余配额，不必急着加购点数；窗口到期后 2 小时若未确认将自动撤下本置顶。",
     "quote": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-27T04:25:00Z",
-    "startsAt": null,
-    "startsAtCst": "",
-    "expiresAt": "2026-12-28T04:25:00Z",
+    "announcedAt": "2026-12-27T01:21:52Z",
+    "startsAt": "2026-12-28T00:00:00Z",
+    "startsAtCst": "2026-12-28 08:00（北京时间）",
+    "expiresAt": "2026-12-28T02:00:00Z",
     "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
     "secondarySignal": null,
-    "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
+    "nextWatchWindow": "最迟 12-28 08:00（北京时间）（到期自动撤下）"
   },
-  "scheduledReset": null,
+  "scheduledReset": {
+    "scheduled_for": "2026-12-28T00:00:00.000Z",
+    "reset_type": "full",
+    "status": "pending",
+    "tweet_id": "2136995950824673692",
+    "tweet_url": "https://x.com/thsottiaux/status/2136995950824673692",
+    "author": "thsottiaux",
+    "text": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+    "context_text": "It is time",
+    "observed_at": "2026-12-27T01:21:52.000Z"
+  },
   "activeWatch": null,
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-03T19:57:09.537Z"
+    "by": "2027-01-03T23:39:53.011Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -378,18 +388,18 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
     },
     {
+      "title": "OpenAI产品负责人Tibo：第二次额度重置将于明日8时前落地",
+      "source": "TradingView",
+      "publishedAt": "2026-12-26T00:56:55Z",
+      "date": "2026-12-26",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MQmRPcm1FMmxZQXFqMUp4dWh3RTJnX3dObWFrNGJFMUhhd0xUaWszOUU5X1ROUlJ0SFBsUVAzd092ckVrM1JMVmp1QUdUSG9YdjhkNlA3WEhLZUdGNVBSS3p3NXJ4Zw?oc=5"
+    },
+    {
       "title": "OpenAI核心产品负责人Tibo称额度二次重置最迟周日8时落地",
       "source": "搜狐网",
       "publishedAt": "2026-12-25T23:24:27Z",
       "date": "2026-12-26",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Hb01mRmdUQjdjdnJhRXZBQ3l2TGdUYjJXbDhTc0huVS1lcHdCek1ueDFmZ09NV3VjcEh6ODZIUnZPVTJHcWw5S2dJU3RGX0xiVmc?oc=5"
-    },
-    {
-      "title": "Codex全员重置晚点近5小时落地，Tibo预告明天再重置一次",
-      "source": "BlockBeats",
-      "publishedAt": "2026-12-02T08:00:00Z",
-      "date": "2026-12-02",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA5RkZrMmdIVVI4UGRHcVF0dmFvbWxja0IzamlMMzg5TjBJMkV3UEhHSUdxeV93M3pZTnIzYWVkWTQydXRrazE2R0RnTTJGVnlCZTMyTUpR?oc=5"
     }
   ]
 }
