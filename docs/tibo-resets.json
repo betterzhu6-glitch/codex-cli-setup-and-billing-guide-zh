@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-27T23:40:39Z",
-  "checkedAt": "2026-12-27T23:39:30.965Z",
+  "updatedAt": "2026-12-28T05:30:13Z",
+  "checkedAt": "2026-12-28T05:29:40.785Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -23,43 +23,33 @@
     "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%8C%E5%A6%82%202026-12-27%2008%3A00%EF%BC%89%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
   },
   "upcoming": {
-    "status": "scheduled",
+    "status": "just_reset",
     "pinned": true,
-    "pinTone": "urgent",
+    "pinTone": "live",
     "sourceTier": "official",
     "sourceTierLabel": "官方确认",
-    "badge": "🚨 官方确认提前预告 · 自动置顶倒计时",
-    "pinHeadline": "Tibo 官方提前预告：全局额度重置最迟 12-28 08:00（北京时间）落地",
-    "title": "Tibo（@thsottiaux）官方预告下一轮 Codex 全局额度重置：最迟 2026-12-28 08:00（北京时间）落地",
-    "detail": "已采集到 @thsottiaux 公开原帖定档窗口（最迟 2026-12-28 08:00（北京时间））。建议重置落地前先放心用完当前 5h/周剩余配额，不必急着加购点数；窗口到期后 2 小时若未确认将自动撤下本置顶。",
+    "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
+    "pinHeadline": "Tibo 已于 12-28 08:05（北京时间）触发 Codex 全局重置，速查账号回满",
+    "title": "Tibo（@thsottiaux）已于 2026-12-28 08:05（北京时间）触发 Codex 全局重置",
+    "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
     "quote": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-27T01:21:52Z",
-    "startsAt": "2026-12-28T00:00:00Z",
-    "startsAtCst": "2026-12-28 08:00（北京时间）",
-    "expiresAt": "2026-12-28T02:00:00Z",
+    "announcedAt": "2026-12-28T00:05:00Z",
+    "startsAt": null,
+    "startsAtCst": "",
+    "expiresAt": "2026-12-29T00:05:00Z",
     "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
     "secondarySignal": null,
-    "nextWatchWindow": "最迟 12-28 08:00（北京时间）（到期自动撤下）"
+    "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
   },
-  "scheduledReset": {
-    "scheduled_for": "2026-12-28T00:00:00.000Z",
-    "reset_type": "full",
-    "status": "pending",
-    "tweet_id": "2136995950824673692",
-    "tweet_url": "https://x.com/thsottiaux/status/2136995950824673692",
-    "author": "thsottiaux",
-    "text": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
-    "context_text": "It is time",
-    "observed_at": "2026-12-27T01:21:52.000Z"
-  },
+  "scheduledReset": null,
   "activeWatch": null,
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-03T23:39:53.011Z"
+    "by": "2027-01-04T05:30:13.838Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -67,15 +57,33 @@
     "activeIncidents": []
   },
   "stats": {
-    "totalRecorded": 86,
-    "lastGlobalResetDate": "2026-12-27T04:25:00.000Z",
-    "daysSinceLast": 1,
-    "avgIntervalDays": "约 5.5 天（累计 86 次）",
+    "totalRecorded": 87,
+    "lastGlobalResetDate": "2026-12-28T00:05:00.000Z",
+    "daysSinceLast": 0,
+    "avgIntervalDays": "约 5.4 天（累计 87 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
   },
   "manualOverride": null,
   "events": [
+    {
+      "id": "landed-codex-20261228T000500Z",
+      "date": "2026-12-28",
+      "announcedAt": "2026-12-28T00:05:00Z",
+      "announcedAtCst": "2026-12-28 08:05（北京时间）",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "sourceTier": "official",
+      "sourceTierLabel": "官方确认",
+      "announced": true,
+      "title": "12月28日 圣诞假期 Codex 全局重置落地（并预告二次重置）",
+      "scope": "全部符合条件付费用户（Plus / Pro / Business）",
+      "summary": "Tibo（@thsottiaux） 确认首轮圣诞全局重置已基本生效，并提前预告次日美西时间下午 4 点（北京时间次日早 8 点）前推送第二轮重置。",
+      "originalText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "sourceLabel": "@thsottiaux",
+      "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
+      "permalink": "https://gpt-resets.com/resets/2026-12-28"
+    },
     {
       "id": "landed-codex-20261227T042500Z",
       "date": "2026-12-27",
@@ -86,12 +94,12 @@
       "sourceTier": "official",
       "sourceTierLabel": "官方确认",
       "announced": true,
-      "title": "12月27日 圣诞假期 Codex 全局重置落地（并预告二次重置）",
+      "title": "12月27日 Tibo 确认 Codex 全局额度重置生效",
       "scope": "全部符合条件付费用户（Plus / Pro / Business）",
-      "summary": "Tibo（@thsottiaux） 确认首轮圣诞全局重置已基本生效，并提前预告次日美西时间下午 4 点（北京时间次日早 8 点）前推送第二轮重置。",
-      "originalText": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+      "summary": "Tibo（@thsottiaux） 确认本轮全局重置已触发并推送至符合条件的付费账号。",
+      "originalText": "At 4pm PST today, something was pressed. It takes 10-15 minutes for the world to notice.",
       "sourceLabel": "@thsottiaux",
-      "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
+      "sourceUrl": "https://x.com/thsottiaux/status/2137338978378641753",
       "permalink": "https://gpt-resets.com/resets/2026-12-27"
     },
     {
@@ -345,32 +353,14 @@
       "sourceLabel": "@thsottiaux",
       "sourceUrl": "https://x.com/thsottiaux/status/2119296267545419987",
       "permalink": "https://gpt-resets.com/"
-    },
-    {
-      "id": "2119232059537514598",
-      "date": "2026-11-08",
-      "announcedAt": "2026-11-08T00:54:31Z",
-      "announcedAtCst": "2026-11-08 08:54（北京时间）",
-      "type": "multiplier",
-      "typeLabel": "倍率 / 规则调整",
-      "sourceTier": "official",
-      "sourceTierLabel": "官方确认",
-      "announced": true,
-      "title": "11月08日 Pro / Business 配额规则与高倍率档位更新",
-      "scope": "付费套餐（Plus / Pro / Business）",
-      "summary": "Tibo（@thsottiaux） 明确 Pro 档位无 5 小时窗口限制及对应倍率/翻倍配额调整。",
-      "originalText": "@Tech_girl We doubled the usage on Pro plans and Business 100",
-      "sourceLabel": "@thsottiaux",
-      "sourceUrl": "https://x.com/thsottiaux/status/2119232059537514598",
-      "permalink": "https://gpt-resets.com/"
     }
   ],
   "news": [
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
-      "publishedAt": "2026-12-27T14:59:01Z",
-      "date": "2026-12-27",
+      "publishedAt": "2026-12-27T22:50:31Z",
+      "date": "2026-12-28",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
@@ -388,18 +378,18 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
     },
     {
-      "title": "OpenAI产品负责人Tibo：第二次额度重置将于明日8时前落地",
-      "source": "TradingView",
-      "publishedAt": "2026-12-26T00:56:55Z",
-      "date": "2026-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MQmRPcm1FMmxZQXFqMUp4dWh3RTJnX3dObWFrNGJFMUhhd0xUaWszOUU5X1ROUlJ0SFBsUVAzd092ckVrM1JMVmp1QUdUSG9YdjhkNlA3WEhLZUdGNVBSS3p3NXJ4Zw?oc=5"
-    },
-    {
       "title": "OpenAI核心产品负责人Tibo称额度二次重置最迟周日8时落地",
       "source": "搜狐网",
       "publishedAt": "2026-12-25T23:24:27Z",
       "date": "2026-12-26",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Hb01mRmdUQjdjdnJhRXZBQ3l2TGdUYjJXbDhTc0huVS1lcHdCek1ueDFmZ09NV3VjcEh6ODZIUnZPVTJHcWw5S2dJU3RGX0xiVmc?oc=5"
+    },
+    {
+      "title": "OpenAI Skydive登陆Windows：ChatGPT接管电脑，Codex额度重置背后的AI落地与GEO启示",
+      "source": "zgeo.net",
+      "publishedAt": "2026-12-21T04:21:06Z",
+      "date": "2026-12-21",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBGbTFlSHY4cTRIa1BueUZReVFUYm16UTlxZmlLRzVQZk9RUHZJNTAyUjhTM2ZCSENLWjNHdDdxZzN4aFYxWkhsSEZzS1dRSXlUaUZCc2JxRmdGVnBTQXlxcndIWXQyWng1aWQwWVFfTmo3UQ?oc=5"
     }
   ]
 }
