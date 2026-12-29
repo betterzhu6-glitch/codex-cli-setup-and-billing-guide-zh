@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-28T15:56:02Z",
-  "checkedAt": "2026-12-28T15:54:42.720Z",
+  "updatedAt": "2026-12-29T00:34:08Z",
+  "checkedAt": "2026-12-29T00:32:46.986Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -29,16 +29,16 @@
     "sourceTier": "official",
     "sourceTierLabel": "官方确认",
     "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
-    "pinHeadline": "Tibo 已于 12-28 08:05（北京时间）触发 Codex 全局重置，速查账号回满",
-    "title": "Tibo（@thsottiaux）已于 2026-12-28 08:05（北京时间）触发 Codex 全局重置",
+    "pinHeadline": "Tibo 已于 12-29 07:25（北京时间）触发 Codex 全局重置，速查账号回满",
+    "title": "Tibo（@thsottiaux）已于 2026-12-29 07:25（北京时间）触发 Codex 全局重置",
     "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
-    "quote": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays. Lands by 4pm PST.",
+    "quote": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-28T00:05:00Z",
+    "announcedAt": "2026-12-28T23:25:00Z",
     "startsAt": null,
     "startsAtCst": "",
-    "expiresAt": "2026-12-29T00:05:00Z",
-    "sourceUrl": "https://x.com/thsottiaux/status/2136995950824673692",
+    "expiresAt": "2026-12-29T23:25:00Z",
+    "sourceUrl": "https://x.com/thsottiaux/status/2137685978311720999",
     "secondarySignal": null,
     "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
   },
@@ -49,7 +49,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-04T15:55:29.848Z"
+    "by": "2027-01-05T00:33:14.552Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -57,15 +57,33 @@
     "activeIncidents": []
   },
   "stats": {
-    "totalRecorded": 87,
-    "lastGlobalResetDate": "2026-12-28T00:05:00.000Z",
-    "daysSinceLast": 1,
-    "avgIntervalDays": "约 5.4 天（累计 87 次）",
+    "totalRecorded": 88,
+    "lastGlobalResetDate": "2026-12-28T23:25:00.000Z",
+    "daysSinceLast": 0,
+    "avgIntervalDays": "约 5.4 天（累计 88 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
   },
   "manualOverride": null,
   "events": [
+    {
+      "id": "landed-codex-20261228T232500Z",
+      "date": "2026-12-29",
+      "announcedAt": "2026-12-28T23:25:00Z",
+      "announcedAtCst": "2026-12-29 07:25（北京时间）",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "sourceTier": "official",
+      "sourceTierLabel": "官方确认",
+      "announced": true,
+      "title": "12月29日 Tibo 确认 Codex 全局额度重置生效",
+      "scope": "全部符合条件付费用户（Plus / Pro / Business）",
+      "summary": "Tibo（@thsottiaux） 确认本轮全局重置已触发并推送至符合条件的付费账号。",
+      "originalText": "We thought about shipping some spyware, but instead we're going to stick to the script and ship a reset by 4pm PST. Enjoy.",
+      "sourceLabel": "@thsottiaux",
+      "sourceUrl": "https://x.com/thsottiaux/status/2137685978311720999",
+      "permalink": "https://gpt-resets.com/resets/2026-12-28"
+    },
     {
       "id": "landed-codex-20261228T000500Z",
       "date": "2026-12-28",
@@ -335,31 +353,13 @@
       "sourceLabel": "@thsottiaux",
       "sourceUrl": "https://x.com/thsottiaux/status/2120999993079451919",
       "permalink": "https://gpt-resets.com/resets/2026-11-12"
-    },
-    {
-      "id": "2119296267545419987",
-      "date": "2026-11-08",
-      "announcedAt": "2026-11-08T05:09:39Z",
-      "announcedAtCst": "2026-11-08 13:09（北京时间）",
-      "type": "multiplier",
-      "typeLabel": "倍率 / 规则调整",
-      "sourceTier": "official",
-      "sourceTierLabel": "官方确认",
-      "announced": true,
-      "title": "11月08日 Pro / Business 配额规则与高倍率档位更新",
-      "scope": "Pro 套餐（无 5 小时上限 · 10x/20x/50x Plus 倍率）",
-      "summary": "Tibo（@thsottiaux） 明确 Pro 档位无 5 小时窗口限制及对应倍率/翻倍配额调整。",
-      "originalText": "Saw some confusions, but all Pro plans have no 5-hour limits, and give the following usage compared to Plus. ✅ Pro 100 = 10X ✅ Pro 200 = 20X ✅ Pro 500 = 50X, access to ultrafast",
-      "sourceLabel": "@thsottiaux",
-      "sourceUrl": "https://x.com/thsottiaux/status/2119296267545419987",
-      "permalink": "https://gpt-resets.com/"
     }
   ],
   "news": [
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-      "source": "36氪",
-      "publishedAt": "2026-12-28T06:42:56Z",
+      "source": "36Kr",
+      "publishedAt": "2026-12-28T09:57:46Z",
       "date": "2026-12-28",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
@@ -378,18 +378,18 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
     },
     {
-      "title": "OpenAI产品负责人Tibo：第二次额度重置将于明日8时前落地",
-      "source": "TradingView",
-      "publishedAt": "2026-12-26T00:56:55Z",
-      "date": "2026-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MQmRPcm1FMmxZQXFqMUp4dWh3RTJnX3dObWFrNGJFMUhhd0xUaWszOUU5X1ROUlJ0SFBsUVAzd092ckVrM1JMVmp1QUdUSG9YdjhkNlA3WEhLZUdGNVBSS3p3NXJ4Zw?oc=5"
-    },
-    {
       "title": "OpenAI核心产品负责人Tibo称额度二次重置最迟周日8时落地",
       "source": "搜狐网",
       "publishedAt": "2026-12-25T23:24:27Z",
       "date": "2026-12-26",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Hb01mRmdUQjdjdnJhRXZBQ3l2TGdUYjJXbDhTc0huVS1lcHdCek1ueDFmZ09NV3VjcEh6ODZIUnZPVTJHcWw5S2dJU3RGX0xiVmc?oc=5"
+    },
+    {
+      "title": "OpenAI Codex负责人Tibo：使用额度将于12月2日8:00全局重置",
+      "source": "TradingView",
+      "publishedAt": "2026-12-01T08:00:00Z",
+      "date": "2026-12-01",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1RdmFEenREVFkxTTJNcmdTem9VV2c4VVNCaTZqb3ZzeGd4TzNnU3N2UFNmZi1CZ0habDh5d1ZHcDV5bTIzNldmTnZkRE5BTmItVjFKU1dGX0IybnlDXzVacVlDbkhyQnc?oc=5"
     }
   ]
 }
