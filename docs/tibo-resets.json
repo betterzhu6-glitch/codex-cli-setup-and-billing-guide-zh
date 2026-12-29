@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-29T07:57:34Z",
-  "checkedAt": "2026-12-29T07:56:47.160Z",
+  "updatedAt": "2026-12-29T16:25:22Z",
+  "checkedAt": "2026-12-29T16:23:47.038Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -85,7 +85,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-05T07:57:33.765Z"
+    "by": "2027-01-05T16:24:36.608Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -95,7 +95,7 @@
   "stats": {
     "totalRecorded": 88,
     "lastGlobalResetDate": "2026-12-28T23:25:00.000Z",
-    "daysSinceLast": 0,
+    "daysSinceLast": 1,
     "avgIntervalDays": "约 5.4 天（累计 88 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
@@ -407,6 +407,13 @@
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUmVNWFpGMGFLTXdKVFpsZjk4dEpqYklrb0VScjhnZ01zS0FIbUpSSXBITVlOSXVRSGx5LUhpMVktTG1kLW44UlEtdkVwTVQzbXMwUmdhdFVJMmdhLWstYS1YSGhJQWdPSHdGaXZROWtmd3ZpOXA0TWZpQ1VCUXhtUEhlbWJEaGpCRTUwcXdPV2pabXpoUWxj?oc=5"
     },
     {
+      "title": "这 Codex 重置也不预告一下，那明天还重置吗？ ​",
+      "source": "新浪网",
+      "publishedAt": "2026-12-29T00:48:00Z",
+      "date": "2026-12-29",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1XZ3BrdDJzUGdvUXpoTW1aY3hKR0FpbWpESWhUVTdjdFhQdk4td2V2Y2tEUlYzMTJmR3E1NlhFa2dmOVRSUXpWQTRfV1NxUVNVODZwWW1lX2FQWFVUUU5IeXBDOA?oc=5"
+    },
+    {
       "title": "OpenAI圣诞福利继续！Codex明天将迎第三轮额度重置",
       "source": "驱动之家",
       "publishedAt": "2026-12-27T01:49:00Z",
@@ -419,13 +426,6 @@
       "publishedAt": "2026-12-26T07:59:00Z",
       "date": "2026-12-26",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
-    },
-    {
-      "title": "OpenAI核心产品负责人Tibo称额度二次重置最迟周日8时落地",
-      "source": "搜狐网",
-      "publishedAt": "2026-12-25T23:24:27Z",
-      "date": "2026-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Hb01mRmdUQjdjdnJhRXZBQ3l2TGdUYjJXbDhTc0huVS1lcHdCek1ueDFmZ09NV3VjcEh6ODZIUnZPVTJHcWw5S2dJU3RGX0xiVmc?oc=5"
     }
   ]
 }
