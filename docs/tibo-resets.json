@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-30T17:56:18Z",
-  "checkedAt": "2026-12-30T17:55:37.385Z",
+  "updatedAt": "2026-12-30T23:28:16Z",
+  "checkedAt": "2026-12-30T23:27:51.519Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -49,7 +49,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-06T17:56:02.190Z"
+    "by": "2027-01-06T23:28:07.108Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -359,8 +359,8 @@
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
-      "publishedAt": "2026-12-30T06:20:59Z",
-      "date": "2026-12-30",
+      "publishedAt": "2026-12-30T19:25:02Z",
+      "date": "2026-12-31",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
@@ -385,11 +385,11 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
     },
     {
-      "title": "OpenAI AI 额度二次重置最迟北京时间明日8 时落地- 产业链",
-      "source": "光通信Pro",
-      "publishedAt": "2026-12-26T00:00:50Z",
+      "title": "OpenAI核心产品负责人Tibo称额度二次重置最迟周日8时落地-yeeyi",
+      "source": "yeeyi",
+      "publishedAt": "2026-12-26T01:31:29Z",
       "date": "2026-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE42M1JlN2x1akFHOEJ3eVdtM01GQ1FRWFB0cWdhRmloTUVIWXRlX2NleFhqZmRtekpESlJTXzVqLXVsaEpWZmgtTnlfdlcxNzVzN3ItX1FCVQ?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE51Z0dKNHByWWZONlVZd2FqRG5VNEhIdmgzM0JNUGtwUFBFMUJmZGtROFBoS2Y3dkJyandzNXR1Y0xmUXZzN21vVzA5a0RTZGZweGNsdVhR?oc=5"
     }
   ]
 }
