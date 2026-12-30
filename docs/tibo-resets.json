@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-30T10:28:33Z",
-  "checkedAt": "2026-12-30T10:26:56.639Z",
+  "updatedAt": "2026-12-30T17:56:18Z",
+  "checkedAt": "2026-12-30T17:55:37.385Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -23,69 +23,33 @@
     "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%8C%E5%A6%82%202026-12-27%2008%3A00%EF%BC%89%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
   },
   "upcoming": {
-    "status": "watch",
+    "status": "just_reset",
     "pinned": true,
-    "pinTone": "warn",
-    "sourceTier": "observed",
-    "sourceTierLabel": "社区监测信号（非定档）",
-    "badge": "⚡ 社区信号（强烈信号）· 尚未官宣具体时间",
-    "pinHeadline": "监测到 @thsottiaux 释放强烈信号（尚未定档具体时间）",
-    "title": "监测到 @thsottiaux 释放重置强烈信号（非官方定时承诺）",
-    "detail": "自动监测到官方核心账号公开发言暗示后续可能触发重置，但目前尚未官宣确切落地时间；到期后将自动撤下。",
-    "quote": "@Orion_DesignsX ok",
+    "pinTone": "live",
+    "sourceTier": "official",
+    "sourceTierLabel": "官方确认",
+    "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
+    "pinHeadline": "Tibo 已于 12-30 09:37（北京时间）触发 Codex 全局重置，速查账号回满",
+    "title": "Tibo（@thsottiaux）已于 2026-12-30 09:37（北京时间）触发 Codex 全局重置",
+    "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
+    "quote": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-30T01:40:43Z",
+    "announcedAt": "2026-12-30T01:37:03Z",
     "startsAt": null,
     "startsAtCst": "",
-    "expiresAt": "2026-12-31T01:40:43Z",
-    "sourceUrl": "https://x.com/thsottiaux/status/2138087855608275015",
-    "secondarySignal": {
-      "level": "strong",
-      "levelLabel": "强烈信号",
-      "sourceTier": "observed",
-      "sourceTierLabel": "社区监测信号（非官方定档）",
-      "text": "@Orion_DesignsX ok",
-      "tweetUrl": "https://x.com/thsottiaux/status/2138087855608275015",
-      "author": "@thsottiaux",
-      "expiresAt": "2026-12-31T01:40:43Z",
-      "expiresAtCst": "12-31 09:40（北京时间）",
-      "hints": [
-        {
-          "text": "@Orion_DesignsX ok",
-          "url": "https://x.com/thsottiaux/status/2138087855608275015",
-          "author": "@thsottiaux",
-          "observedAtCst": "12-30 09:40（北京时间）"
-        }
-      ]
-    },
-    "nextWatchWindow": "观察期至 12-31 09:40（北京时间）"
+    "expiresAt": "2026-12-31T01:37:03Z",
+    "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+    "secondarySignal": null,
+    "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
   },
   "scheduledReset": null,
-  "activeWatch": {
-    "level": "strong",
-    "levelLabel": "强烈信号",
-    "sourceTier": "observed",
-    "sourceTierLabel": "社区监测信号（非官方定档）",
-    "text": "@Orion_DesignsX ok",
-    "tweetUrl": "https://x.com/thsottiaux/status/2138087855608275015",
-    "author": "@thsottiaux",
-    "expiresAt": "2026-12-31T01:40:43Z",
-    "expiresAtCst": "12-31 09:40（北京时间）",
-    "hints": [
-      {
-        "text": "@Orion_DesignsX ok",
-        "url": "https://x.com/thsottiaux/status/2138087855608275015",
-        "author": "@thsottiaux",
-        "observedAtCst": "12-30 09:40（北京时间）"
-      }
-    ]
-  },
+  "activeWatch": null,
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-06T10:27:37.972Z"
+    "by": "2027-01-06T17:56:02.190Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -95,7 +59,7 @@
   "stats": {
     "totalRecorded": 89,
     "lastGlobalResetDate": "2026-12-30T01:37:03.000Z",
-    "daysSinceLast": 0,
+    "daysSinceLast": 1,
     "avgIntervalDays": "约 5.3 天（累计 89 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
@@ -394,7 +358,7 @@
   "news": [
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-      "source": "36氪",
+      "source": "36Kr",
       "publishedAt": "2026-12-30T06:20:59Z",
       "date": "2026-12-30",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
@@ -405,13 +369,6 @@
       "publishedAt": "2026-12-29T00:59:24Z",
       "date": "2026-12-29",
       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUmVNWFpGMGFLTXdKVFpsZjk4dEpqYklrb0VScjhnZ01zS0FIbUpSSXBITVlOSXVRSGx5LUhpMVktTG1kLW44UlEtdkVwTVQzbXMwUmdhdFVJMmdhLWstYS1YSGhJQWdPSHdGaXZROWtmd3ZpOXA0TWZpQ1VCUXhtUEhlbWJEaGpCRTUwcXdPV2pabXpoUWxj?oc=5"
-    },
-    {
-      "title": "这 Codex 重置也不预告一下，那明天还重置吗？ ​",
-      "source": "新浪网",
-      "publishedAt": "2026-12-29T00:48:00Z",
-      "date": "2026-12-29",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1XZ3BrdDJzUGdvUXpoTW1aY3hKR0FpbWpESWhUVTdjdFhQdk4td2V2Y2tEUlYzMTJmR3E1NlhFa2dmOVRSUXpWQTRfV1NxUVNVODZwWW1lX2FQWFVUUU5IeXBDOA?oc=5"
     },
     {
       "title": "OpenAI圣诞福利继续！Codex明天将迎第三轮额度重置",
@@ -426,6 +383,13 @@
       "publishedAt": "2026-12-26T07:59:00Z",
       "date": "2026-12-26",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5lNGd2UHEtVlQzTWhTdnVFTHJJdTRhWTZ2RkRnVzBNb3Qxb3A0eV9PanFkejVHdF9pWDRzU2ZYajM5dFkzbnV6WkFBNllscmFyT1NhLUZLX3JTNEJpMTRaU05zSk85S0xEOFBrbXRB0gFzQVVfeXFMTzBtZFFpVm9IMDN4Y2dsR0M5YV9nc0g2N1lvMlB4Qkh6MTJ4NXlNNEsycmlmZjF2cjl0d3phWDhkZko0X0FMRWc1b2pJTW1fRU9iLVNvOS11MEhGS2J2dnlkazdzb2JBQkZMeWs2bzJvelVqSQ?oc=5"
+    },
+    {
+      "title": "OpenAI AI 额度二次重置最迟北京时间明日8 时落地- 产业链",
+      "source": "光通信Pro",
+      "publishedAt": "2026-12-26T00:00:50Z",
+      "date": "2026-12-26",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE42M1JlN2x1akFHOEJ3eVdtM01GQ1FRWFB0cWdhRmloTUVIWXRlX2NleFhqZmRtekpESlJTXzVqLXVsaEpWZmgtTnlfdlcxNzVzN3ItX1FCVQ?oc=5"
     }
   ]
 }
