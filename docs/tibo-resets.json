@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-29T22:20:09Z",
-  "checkedAt": "2026-12-29T22:19:48.981Z",
+  "updatedAt": "2026-12-30T02:56:04Z",
+  "checkedAt": "2026-12-30T02:55:55.022Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -28,55 +28,55 @@
     "pinTone": "warn",
     "sourceTier": "observed",
     "sourceTierLabel": "社区监测信号（非定档）",
-    "badge": "⚡ 社区信号（升温预警）· 尚未官宣具体时间",
-    "pinHeadline": "监测到 @thsottiaux 释放升温预警（尚未定档具体时间）",
-    "title": "监测到 @thsottiaux 释放重置升温预警（非官方定时承诺）",
+    "badge": "⚡ 社区信号（强烈信号）· 尚未官宣具体时间",
+    "pinHeadline": "监测到 @thsottiaux 释放强烈信号（尚未定档具体时间）",
+    "title": "监测到 @thsottiaux 释放重置强烈信号（非官方定时承诺）",
     "detail": "自动监测到官方核心账号公开发言暗示后续可能触发重置，但目前尚未官宣确切落地时间；到期后将自动撤下。",
-    "quote": "@mgeorgi We will reset again tomorrow",
+    "quote": "@Orion_DesignsX ok",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-29T00:58:05Z",
+    "announcedAt": "2026-12-30T01:40:43Z",
     "startsAt": null,
     "startsAtCst": "",
-    "expiresAt": "2026-12-30T20:00:00Z",
-    "sourceUrl": "https://x.com/thsottiaux/status/2137714741552595054",
+    "expiresAt": "2026-12-31T01:40:43Z",
+    "sourceUrl": "https://x.com/thsottiaux/status/2138087855608275015",
     "secondarySignal": {
-      "level": "elevated",
-      "levelLabel": "升温预警",
+      "level": "strong",
+      "levelLabel": "强烈信号",
       "sourceTier": "observed",
       "sourceTierLabel": "社区监测信号（非官方定档）",
-      "text": "@mgeorgi We will reset again tomorrow",
-      "tweetUrl": "https://x.com/thsottiaux/status/2137714741552595054",
+      "text": "@Orion_DesignsX ok",
+      "tweetUrl": "https://x.com/thsottiaux/status/2138087855608275015",
       "author": "@thsottiaux",
-      "expiresAt": "2026-12-30T20:00:00Z",
-      "expiresAtCst": "12-31 04:00（北京时间）",
+      "expiresAt": "2026-12-31T01:40:43Z",
+      "expiresAtCst": "12-31 09:40（北京时间）",
       "hints": [
         {
-          "text": "@mgeorgi We will reset again tomorrow",
-          "url": "https://x.com/thsottiaux/status/2137714741552595054",
+          "text": "@Orion_DesignsX ok",
+          "url": "https://x.com/thsottiaux/status/2138087855608275015",
           "author": "@thsottiaux",
-          "observedAtCst": "12-29 08:58（北京时间）"
+          "observedAtCst": "12-30 09:40（北京时间）"
         }
       ]
     },
-    "nextWatchWindow": "观察期至 12-31 04:00（北京时间）"
+    "nextWatchWindow": "观察期至 12-31 09:40（北京时间）"
   },
   "scheduledReset": null,
   "activeWatch": {
-    "level": "elevated",
-    "levelLabel": "升温预警",
+    "level": "strong",
+    "levelLabel": "强烈信号",
     "sourceTier": "observed",
     "sourceTierLabel": "社区监测信号（非官方定档）",
-    "text": "@mgeorgi We will reset again tomorrow",
-    "tweetUrl": "https://x.com/thsottiaux/status/2137714741552595054",
+    "text": "@Orion_DesignsX ok",
+    "tweetUrl": "https://x.com/thsottiaux/status/2138087855608275015",
     "author": "@thsottiaux",
-    "expiresAt": "2026-12-30T20:00:00Z",
-    "expiresAtCst": "12-31 04:00（北京时间）",
+    "expiresAt": "2026-12-31T01:40:43Z",
+    "expiresAtCst": "12-31 09:40（北京时间）",
     "hints": [
       {
-        "text": "@mgeorgi We will reset again tomorrow",
-        "url": "https://x.com/thsottiaux/status/2137714741552595054",
+        "text": "@Orion_DesignsX ok",
+        "url": "https://x.com/thsottiaux/status/2138087855608275015",
         "author": "@thsottiaux",
-        "observedAtCst": "12-29 08:58（北京时间）"
+        "observedAtCst": "12-30 09:40（北京时间）"
       }
     ]
   },
@@ -85,7 +85,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-05T22:19:50.141Z"
+    "by": "2027-01-06T02:56:00.837Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -93,15 +93,33 @@
     "activeIncidents": []
   },
   "stats": {
-    "totalRecorded": 88,
-    "lastGlobalResetDate": "2026-12-28T23:25:00.000Z",
-    "daysSinceLast": 1,
-    "avgIntervalDays": "约 5.4 天（累计 88 次）",
+    "totalRecorded": 89,
+    "lastGlobalResetDate": "2026-12-30T01:37:03.000Z",
+    "daysSinceLast": 0,
+    "avgIntervalDays": "约 5.3 天（累计 89 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
   },
   "manualOverride": null,
   "events": [
+    {
+      "id": "2138086935554113935",
+      "date": "2026-12-30",
+      "announcedAt": "2026-12-30T01:37:03Z",
+      "announcedAtCst": "2026-12-30 09:37（北京时间）",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "sourceTier": "official",
+      "sourceTierLabel": "官方确认",
+      "announced": true,
+      "title": "12月30日 圣诞假期 Codex 全局重置落地（并预告二次重置）",
+      "scope": "全部符合条件付费用户（Plus / Pro / Business）",
+      "summary": "Tibo（@thsottiaux） 确认首轮圣诞全局重置已基本生效，并提前预告次日美西时间下午 4 点（北京时间次日早 8 点）前推送第二轮重置。",
+      "originalText": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and happy holidays to you all.",
+      "sourceLabel": "@thsottiaux",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138086935554113935",
+      "permalink": "https://gpt-resets.com/resets/2026-12-30"
+    },
     {
       "id": "landed-codex-20261228T232500Z",
       "date": "2026-12-29",
@@ -371,24 +389,6 @@
       "sourceLabel": "@thsottiaux",
       "sourceUrl": "https://x.com/thsottiaux/status/2125299248782778588",
       "permalink": "https://gpt-resets.com/resets/2026-11-24"
-    },
-    {
-      "id": "2120999993079451919",
-      "date": "2026-11-13",
-      "announcedAt": "2026-11-12T21:59:39Z",
-      "announcedAtCst": "2026-11-13 05:59（北京时间）",
-      "type": "banked",
-      "typeLabel": "储备重置卡",
-      "sourceTier": "official",
-      "sourceTierLabel": "官方确认",
-      "announced": true,
-      "title": "11月13日 官方激活储备重置卡（Banked Reset）",
-      "scope": "全量符合条件账号（Plus / Pro / Business）",
-      "summary": "Tibo（@thsottiaux） 宣布储备重置卡已推送至符合条件账号，可在 Usage 设置或 CLI /usage 中按需手动兑换。",
-      "originalText": "We shipped some good updates to dots today and the banked reset has been activated and should land in everyones accounts sometime soon!",
-      "sourceLabel": "@thsottiaux",
-      "sourceUrl": "https://x.com/thsottiaux/status/2120999993079451919",
-      "permalink": "https://gpt-resets.com/resets/2026-11-12"
     }
   ],
   "news": [
