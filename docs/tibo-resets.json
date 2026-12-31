@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-31T11:59:55Z",
-  "checkedAt": "2026-12-31T11:58:38.318Z",
+  "updatedAt": "2026-12-31T19:46:27Z",
+  "checkedAt": "2026-12-31T19:45:42.089Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -59,7 +59,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-07T11:59:19.060Z"
+    "by": "2027-01-07T19:45:53.878Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -69,7 +69,7 @@
   "stats": {
     "totalRecorded": 88,
     "lastGlobalResetDate": "2026-12-30T01:37:03.000Z",
-    "daysSinceLast": 1,
+    "daysSinceLast": 2,
     "avgIntervalDays": "约 5.4 天（累计 88 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
@@ -367,11 +367,25 @@
   ],
   "news": [
     {
+      "title": "OpenAI Codex 负责人 Tibo：已安排明日再次重置用户额度",
+      "source": "CryptoRank",
+      "publishedAt": "2026-12-31T15:36:15Z",
+      "date": "2026-12-31",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5TW5lNEh2QmZLRm1tUm1WSFBVM2h2N0t5RDlWMHY2Rl9sVV9iTEs0QVNibm82YXFZZW1wcGNaSXdEcDFSUjdoQjRzcnlPODZqdG1FUWVUblhFMy1J?oc=5"
+    },
+    {
       "title": "OpenAI回应Codex限额反复重置 月内发布太密集",
       "source": "www.itsdw.cn",
       "publishedAt": "2026-12-31T10:29:08Z",
       "date": "2026-12-31",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9iV2hnc3dqQ1JnNF92SVQ3YVpRelhDSGFUMmlYV2tGQkI5NHVUWk1zU1NHRE5rMEhNLTdPbXRMNnZ2NGJqNEIyREptM3E?oc=5"
+    },
+    {
+      "title": "2026 年最后一次？OpenAI Tibo 暗讽Anthropic Claude 事件，还要再为大家重置一次- 产业链",
+      "source": "光通信Pro",
+      "publishedAt": "2026-12-31T10:05:45Z",
+      "date": "2026-12-31",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE40T0piempod2c3XzNVZzVPWUw2X052djFMMVhLdXNxU0stYzNERWJOTmw1M3FqQW1Bd3U4MG5HbDRBRm9hbUJ6a0Fmd21tY1RMQmRjTTFpbw?oc=5"
     },
     {
       "title": "OpenAI Codex负责人Tibo称12月产品发布太密，承认还要再重置一次",
@@ -381,25 +395,11 @@
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1Hekp4TkNVZGIzU2R3eWpLaEs0dnBORnZoUGNjMmZuX0N3TEl6UWNna0lpWTJtd1dIS1lwNVV4M1VYeFNSODRndXVqU2Y?oc=5"
     },
     {
-      "title": "OpenAI花式阴阳Anthropic！为新品发太多“道歉” Codex额度将再次重置",
-      "source": "搜狐网",
-      "publishedAt": "2026-12-31T06:04:44Z",
-      "date": "2026-12-31",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPak1NekI5QTE3b1JveXZKcnh0MGdLNzVPa0xwZ2dqTDVRSVZ4S3dLQUNocXZiWVczV1pVNFE0MzhFYld5MV84Ukx4bjZzWXNsQzRjSzJMbHY2M0dveEh4bVNsNThJYjBOS282TXNfS255djFocW15YXFGTC1sN21UU2FNS05BV1Az?oc=5"
-    },
-    {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
-      "publishedAt": "2026-12-31T05:36:31Z",
+      "publishedAt": "2026-12-31T09:42:48Z",
       "date": "2026-12-31",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
-    },
-    {
-      "title": "OpenAI Codex产品负责人Tibo：明天将再重置一次。",
-      "source": "富途牛牛",
-      "publishedAt": "2026-12-29T00:59:24Z",
-      "date": "2026-12-29",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUmVNWFpGMGFLTXdKVFpsZjk4dEpqYklrb0VScjhnZ01zS0FIbUpSSXBITVlOSXVRSGx5LUhpMVktTG1kLW44UlEtdkVwTVQzbXMwUmdhdFVJMmdhLWstYS1YSGhJQWdPSHdGaXZROWtmd3ZpOXA0TWZpQ1VCUXhtUEhlbWJEaGpCRTUwcXdPV2pabXpoUWxj?oc=5"
     }
   ]
 }
