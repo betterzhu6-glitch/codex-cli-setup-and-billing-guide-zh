@@ -1,12 +1,12 @@
-# 2026 codex怎么充值（Codex充值实时查询）& Tibo 官方重置活动汇总 / ChatGPT Plus、点数与 API 排坑指南
+# 2027 codex怎么充值（Codex充值实时查询）& Tibo 官方重置活动汇总 / ChatGPT Plus、点数与 API 排坑指南
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![LINUX DO 社区友链](https://img.shields.io/badge/Community-LINUX%20DO-1e293b)](https://linux.do/)
 [![Tibo重置与实时比价](https://img.shields.io/badge/在线工具-8页中文Codex工具站-f59e0b)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/tibo-reset/)
-[![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2026%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
+[![Codex 怎么充值](https://img.shields.io/badge/Codex%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-2027%20%E5%AE%8C%E6%95%B4%E6%95%99%E7%A8%8B-2563eb)](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge)
 [![GPT 怎么充值](https://img.shields.io/badge/GPT%20%E6%80%8E%E4%B9%88%E5%85%85%E5%80%BC-Plus%20%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97-10b981)](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=top-badge-gpt)
 
-面向中文开发者的 **2026 codex怎么充值（Codex充值 / Codex 怎么充值）+ Tibo（`@thsottiaux`）官方重置活动汇总** 一站式工具仓（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **🔥 Tibo 官方全局重置与提前预告汇总（含储备重置卡 Banked Reset 规则与 OpenAI 实时状态探测）**、**📡 Codex 实时充值比价与现货查询**、**⏱️ 本地零上传 5h/周额度重置倒计时**、**🧮 96 种套餐计算器（含 WildCard 迁移）** 与 **4 项零密钥自检脚本**。
+面向中文开发者的 **2027 codex怎么充值（Codex充值 / Codex 怎么充值）+ Tibo（`@thsottiaux`）官方重置活动汇总** 一站式工具仓（覆盖 OpenAI Codex 桌面端 / VS Code 插件 / Codex CLI），集成 **🔥 Tibo 官方全局重置与提前预告汇总（含储备重置卡 Banked Reset 规则与 OpenAI 实时状态探测）**、**📡 Codex 实时充值比价与现货查询**、**⏱️ 本地零上传 5h/周额度重置倒计时**、**🧮 96 种套餐计算器（含 WildCard 迁移）** 与 **4 项零密钥自检脚本**（[🧭 访问开源工具总站](https://betterzhu6-glitch.github.io/)）。
 
 > **🚀 在线免费中文 Codex 工具站（GitHub Pages 纯静态 · 8 个独立工具页）**
 > - **⚡ [工具站总览 (`/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/)**：汇总 Tibo 重置实时状态、每百点最低单价与 8 大工具入口。
@@ -15,10 +15,10 @@
 > - **⏱️ [个人 5h / 7 天周额度重置查询 (`/quota-checker/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/quota-checker/)**：严格本地零上传，配合 `v1.4.0` 自检脚本通过 RFC 3986 URL `#hash` 片段一键带入并加载后立即擦除地址栏。
 > - **🧮 [点数消耗估算 & 历史价格 (`/credits-calculator/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/credits-calculator/)** ｜ **⚖️ [Plus vs Pro 盈亏对比 (`/plus-vs-pro/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/plus-vs-pro/)** ｜ **📊 [API 费用计算 (`/api-cost/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/api-cost/)** ｜ **🛠️ [报错交互排障树 (`/troubleshooting/`)](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/troubleshooting/)**。
 
-> **60 秒速查（2026 codex怎么充值 / GPT 怎么充值？）**
-> 1. **日常写代码 + 聊天最稳路线**：开通 **ChatGPT Plus（官方 $20/月）** 后直接用账号登录 Codex；有苹果设备可走「独立美区 Apple ID + 免税州 + 正规苹果礼品卡内购」，无海外卡可核对免密码本人账号直充（2026-12-26 核验参考 **¥119/月起**），完整图解见 [Codex 怎么充值（2026 完整教程）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-codex-recharge) 与 [GPT 怎么充值（2026 国内 ChatGPT Plus 避坑）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-gpt-recharge)。
-> 2. **Plus 周期配额触顶补充**：已有 Plus/Pro 用完额度，可按需加购 **Codex Credits 点数**（250 点参考 **¥73** / 500 点参考 **¥142**，仅限账号登录态，不转入 API 余额）。
-> 3. **轻度尝鲜 / 跳过客户端验证 / 跑脚本冲刺**：单独给 `platform.openai.com` 预付费余额（$5 起）或配置兼容 API 额度包（10M 参考 **¥8.9 / ¥11.9**）；**注意与 Plus 订阅完全不互通**。
+> **60 秒速查（2027 codex怎么充值 / GPT 怎么充值？）**
+> 1. **日常写代码 + 聊天最稳路线**：开通 **ChatGPT Plus（官方 $20/月）** 后直接用账号登录 Codex；有苹果设备可走「独立美区 Apple ID + 免税州 + 正规苹果礼品卡内购」，无海外卡可核对免密码本人账号直充（参考 **¥119/月起** → [核对 Plus 本人直充现货](https://goodshopit.online/products/goodshop-gpt-plus-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-gpt-plus)），完整图解见 [Codex 怎么充值（2027 完整教程）](https://gptwelfare.com/guides/codex-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-codex-recharge) 与 [GPT 怎么充值（2027 国内 ChatGPT Plus 避坑）](https://gptwelfare.com/guides/gpt-recharge/?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-gpt-recharge)。
+> 2. **Plus 周期配额触顶补充**：已有 Plus/Pro 用完额度，可按需加购 **Codex Credits 点数**（[250 点](https://goodshopit.online/products/goodshop-gpt-credit250-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-c250) / [1000 点](https://goodshopit.online/products/goodshop-gpt-credit1000-direct?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-c1000)，仅限账号登录态，不转入 API 余额；或用 [全 6 档实时比价器](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/codex-recharge/) 算每百点最低单价）。
+> 3. **轻度尝鲜 / 跳过客户端验证 / 跑脚本冲刺**：单独给 `platform.openai.com` 预付费余额（$5 起）或核对兼容 API 额度包（[10M 短期包](https://goodshopit.online/products/goodshop-prodseller-codex10m?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-api10m)）；如卡 `add-phone` 手机验证，可看 [Codex 单次接码·渠道2](https://goodshopit.online/products/codex-phone-once-channel-2?utm_source=github&utm_medium=readme&utm_campaign=codex-cli-guide&utm_content=tldr-sms-ch2)；**注意 API 与 Plus 订阅完全不互通**。
 >
 > **English TL;DR:** Open-source 8-page static utility hub ([GitHub Pages](https://betterzhu6-glitch.github.io/codex-cli-setup-and-billing-guide-zh/)), local zero-upload 5h/7d quota reset checker (`/quota-checker/`), Tibo reset tracker (`/tibo-reset/`), 6-tier credits price comparator (`/codex-recharge/`), and zero-secret environment diagnostic scripts (`v1.4.0`, `scripts/check-codex-env.sh` & `scripts/check-codex-env.ps1`) for **OpenAI Codex CLI / App** billing conflicts (`insufficient_quota` caused by leftover `OPENAI_API_KEY` when signed in with ChatGPT Plus/Pro) and `auth.openai.com/add-phone` SMS verification checks.
 
