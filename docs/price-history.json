@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "https://goodshopit.online/codex-prices.json",
-  "updatedAt": "2026-12-30T23:28:18Z",
+  "updatedAt": "2026-12-31T11:59:57Z",
   "disclaimer": "仅记录公开商品页接口的真实历史快照，不构造历史数据；最终售价与库存以商品页为准。",
   "labels": {
     "plus": "ChatGPT Plus 本人账号直充｜月付订阅",
@@ -246,7 +246,7 @@
     },
     {
       "date": "2026-12-31",
-      "at": "2026-12-30T23:28:18Z",
+      "at": "2026-12-31T11:59:57Z",
       "prices": {
         "plus": 119.0,
         "pro5x": 702.0,
@@ -278,7 +278,7 @@
         "credit2500": true,
         "credit5000": true,
         "credit25000": true,
-        "api10m_mirai": false,
+        "api10m_mirai": true,
         "api50m": true,
         "api100m_mirai": true,
         "api10m_zx": true,
@@ -290,6 +290,15 @@
     }
   ],
   "changes": [
+    {
+      "at": "2026-12-31T11:59:57Z",
+      "date": "2026-12-31",
+      "key": "api10m_mirai",
+      "name": "Codex API（MiraiAPI）｜1000 万 Token · 1 天",
+      "kind": "stock",
+      "from": false,
+      "to": true
+    },
     {
       "at": "2026-12-30T23:28:18Z",
       "date": "2026-12-31",
