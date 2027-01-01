@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2026-12-31T19:46:27Z",
-  "checkedAt": "2026-12-31T19:45:42.089Z",
+  "updatedAt": "2027-01-01T01:17:18Z",
+  "checkedAt": "2027-01-01T01:16:44.583Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -23,43 +23,33 @@
     "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%8C%E5%A6%82%202026-12-27%2008%3A00%EF%BC%89%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
   },
   "upcoming": {
-    "status": "scheduled",
+    "status": "just_reset",
     "pinned": true,
-    "pinTone": "urgent",
+    "pinTone": "live",
     "sourceTier": "official",
     "sourceTierLabel": "官方确认",
-    "badge": "🚨 官方确认提前预告 · 自动置顶倒计时",
-    "pinHeadline": "Tibo 官方提前预告：全局额度重置最迟 01-01 16:00（北京时间）落地",
-    "title": "Tibo（@thsottiaux）官方预告下一轮 Codex 全局额度重置：最迟 2027-01-01 16:00（北京时间）落地",
-    "detail": "已采集到 @thsottiaux 公开原帖定档窗口（最迟 2027-01-01 16:00（北京时间））。建议重置落地前先放心用完当前 5h/周剩余配额，不必急着加购点数；窗口到期后 2 小时若未确认将自动撤下本置顶。",
-    "quote": "@Cowsep Tomorrow = Reset",
+    "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
+    "pinHeadline": "Tibo 已于 01-01 09:06（北京时间）触发 Codex 全局重置，速查账号回满",
+    "title": "Tibo（@thsottiaux）已于 2027-01-01 09:06（北京时间）触发 Codex 全局重置",
+    "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
+    "quote": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
     "author": "@thsottiaux",
-    "announcedAt": "2026-12-31T05:36:44Z",
-    "startsAt": "2027-01-01T08:00:00Z",
-    "startsAtCst": "2027-01-01 16:00（北京时间）",
-    "expiresAt": "2027-01-01T10:00:00Z",
-    "sourceUrl": "https://x.com/thsottiaux/status/2138509638547222619",
+    "announcedAt": "2027-01-01T01:06:00Z",
+    "startsAt": null,
+    "startsAtCst": "",
+    "expiresAt": "2027-01-02T01:06:00Z",
+    "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
     "secondarySignal": null,
-    "nextWatchWindow": "最迟 01-01 16:00（北京时间）（到期自动撤下）"
+    "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
   },
-  "scheduledReset": {
-    "scheduled_for": "2027-01-01T08:00:00.000Z",
-    "reset_type": "full",
-    "status": "pending",
-    "tweet_id": "2138509638547222619",
-    "tweet_url": "https://x.com/thsottiaux/status/2138509638547222619",
-    "author": "thsottiaux",
-    "text": "@Cowsep Tomorrow = Reset",
-    "context_text": null,
-    "observed_at": "2026-12-31T05:36:44.000Z"
-  },
+  "scheduledReset": null,
   "activeWatch": null,
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-07T19:45:53.878Z"
+    "by": "2027-01-08T01:17:18.585Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -67,15 +57,33 @@
     "activeIncidents": []
   },
   "stats": {
-    "totalRecorded": 88,
-    "lastGlobalResetDate": "2026-12-30T01:37:03.000Z",
-    "daysSinceLast": 2,
-    "avgIntervalDays": "约 5.4 天（累计 88 次）",
+    "totalRecorded": 89,
+    "lastGlobalResetDate": "2027-01-01T01:06:00.000Z",
+    "daysSinceLast": 0,
+    "avgIntervalDays": "约 5.4 天（累计 89 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
   },
   "manualOverride": null,
   "events": [
+    {
+      "id": "landed-codex-20270101T010600Z",
+      "date": "2027-01-01",
+      "announcedAt": "2027-01-01T01:06:00Z",
+      "announcedAtCst": "2027-01-01 09:06（北京时间）",
+      "type": "global",
+      "typeLabel": "全局重置",
+      "sourceTier": "official",
+      "sourceTierLabel": "官方确认",
+      "announced": true,
+      "title": "01月01日 Tibo 确认 Codex 全局额度重置生效",
+      "scope": "全部符合条件付费用户（Plus / Pro / Business）",
+      "summary": "Tibo（@thsottiaux） 确认本轮全局重置已触发并推送至符合条件的付费账号。",
+      "originalText": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
+      "sourceLabel": "@thsottiaux",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
+      "permalink": "https://gpt-resets.com/resets/2027-01-01"
+    },
     {
       "id": "2138086935554113935",
       "date": "2026-12-30",
@@ -345,27 +353,16 @@
       "sourceLabel": "@thsottiaux",
       "sourceUrl": "https://x.com/thsottiaux/status/2125299248782778588",
       "permalink": "https://gpt-resets.com/resets/2026-11-24"
-    },
-    {
-      "id": "2120999993079451919",
-      "date": "2026-11-13",
-      "announcedAt": "2026-11-12T21:59:39Z",
-      "announcedAtCst": "2026-11-13 05:59（北京时间）",
-      "type": "banked",
-      "typeLabel": "储备重置卡",
-      "sourceTier": "official",
-      "sourceTierLabel": "官方确认",
-      "announced": true,
-      "title": "11月13日 官方激活储备重置卡（Banked Reset）",
-      "scope": "全量符合条件账号（Plus / Pro / Business）",
-      "summary": "Tibo（@thsottiaux） 宣布储备重置卡已推送至符合条件账号，可在 Usage 设置或 CLI /usage 中按需手动兑换。",
-      "originalText": "We shipped some good updates to dots today and the banked reset has been activated and should land in everyones accounts sometime soon!",
-      "sourceLabel": "@thsottiaux",
-      "sourceUrl": "https://x.com/thsottiaux/status/2120999993079451919",
-      "permalink": "https://gpt-resets.com/resets/2026-11-12"
     }
   ],
   "news": [
+    {
+      "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
+      "source": "36Kr",
+      "publishedAt": "2026-12-31T21:12:14Z",
+      "date": "2027-01-01",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
+    },
     {
       "title": "OpenAI Codex 负责人 Tibo：已安排明日再次重置用户额度",
       "source": "CryptoRank",
@@ -393,13 +390,6 @@
       "publishedAt": "2026-12-31T09:45:26Z",
       "date": "2026-12-31",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1Hekp4TkNVZGIzU2R3eWpLaEs0dnBORnZoUGNjMmZuX0N3TEl6UWNna0lpWTJtd1dIS1lwNVV4M1VYeFNSODRndXVqU2Y?oc=5"
-    },
-    {
-      "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
-      "source": "36Kr",
-      "publishedAt": "2026-12-31T09:42:48Z",
-      "date": "2026-12-31",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     }
   ]
 }
