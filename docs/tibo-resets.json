@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2027-01-01T01:17:18Z",
-  "checkedAt": "2027-01-01T01:16:44.583Z",
+  "updatedAt": "2027-01-01T08:49:40Z",
+  "checkedAt": "2027-01-01T08:49:09.364Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -49,7 +49,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-08T01:17:18.585Z"
+    "by": "2027-01-08T08:49:33.426Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -357,6 +357,13 @@
   ],
   "news": [
     {
+      "title": "回旋镖来了，Codex 被曝偷传用户代码，Tibo 重置哥紧急回应：存了， 但没用",
+      "source": "虎嗅网",
+      "publishedAt": "2027-01-01T01:43:02Z",
+      "date": "2027-01-01",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40amZlSTVlMUQyejJ4M0xxTlhGcWRmMGU4UE83TVVQUTVYbjU1Sm44Vjh1dEFyaVBQbHZkT0NuZXhvSkczTFBhWXFzdllmOU8tRzcwNg?oc=5"
+    },
+    {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
       "publishedAt": "2026-12-31T21:12:14Z",
@@ -383,13 +390,6 @@
       "publishedAt": "2026-12-31T10:05:45Z",
       "date": "2026-12-31",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE40T0piempod2c3XzNVZzVPWUw2X052djFMMVhLdXNxU0stYzNERWJOTmw1M3FqQW1Bd3U4MG5HbDRBRm9hbUJ6a0Fmd21tY1RMQmRjTTFpbw?oc=5"
-    },
-    {
-      "title": "OpenAI Codex负责人Tibo称12月产品发布太密，承认还要再重置一次",
-      "source": "凤凰网科技",
-      "publishedAt": "2026-12-31T09:45:26Z",
-      "date": "2026-12-31",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1Hekp4TkNVZGIzU2R3eWpLaEs0dnBORnZoUGNjMmZuX0N3TEl6UWNna0lpWTJtd1dIS1lwNVV4M1VYeFNSODRndXVqU2Y?oc=5"
     }
   ]
 }
