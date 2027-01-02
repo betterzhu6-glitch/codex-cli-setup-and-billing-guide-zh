@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2027-01-01T17:12:18Z",
-  "checkedAt": "2027-01-01T17:11:11.040Z",
+  "updatedAt": "2027-01-02T03:12:43Z",
+  "checkedAt": "2027-01-02T03:11:54.208Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -23,21 +23,21 @@
     "submitIssue": "https://github.com/betterzhu6-glitch/codex-cli-setup-and-billing-guide-zh/issues/new?title=%5BTibo%E9%87%8D%E7%BD%AE%E9%A2%84%E5%91%8A%5D%20&body=%E5%85%AC%E5%91%8A%E6%97%B6%E9%97%B4%EF%BC%88%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4%EF%BC%8C%E5%A6%82%202026-12-27%2008%3A00%EF%BC%89%EF%BC%9A%0A%E5%AE%98%E6%96%B9%E5%8E%9F%E6%96%87%E9%93%BE%E6%8E%A5%EF%BC%88X%20%2F%20OpenAI%EF%BC%89%EF%BC%9A%0A%E8%A6%86%E7%9B%96%E5%A5%97%E9%A4%90%EF%BC%88Plus%2FPro%2FBusiness%EF%BC%89%EF%BC%9A%0A%E9%87%8D%E7%BD%AE%E7%B1%BB%E5%9E%8B%EF%BC%88%E5%85%A8%E5%B1%80%E9%87%8D%E7%BD%AE%20%2F%20%E5%82%A8%E5%A4%87%E9%87%8D%E7%BD%AE%E5%8D%A1%20%2F%20%E9%A2%9D%E5%BA%A6%E7%BF%BB%E5%80%8D%EF%BC%89%EF%BC%9A"
   },
   "upcoming": {
-    "status": "just_reset",
-    "pinned": true,
-    "pinTone": "live",
-    "sourceTier": "official",
-    "sourceTierLabel": "官方确认",
-    "badge": "✅ 官方确认 · 24 小时内刚刚触发重置",
-    "pinHeadline": "Tibo 已于 01-01 09:06（北京时间）触发 Codex 全局重置，速查账号回满",
-    "title": "Tibo（@thsottiaux）已于 2027-01-01 09:06（北京时间）触发 Codex 全局重置",
-    "detail": "本轮官方重置刚刚生效不久，建议立刻打开 Codex CLI 输入 /usage 核对 5h/周额度是否已恢复至 100%。",
+    "status": "watching",
+    "pinned": false,
+    "pinTone": "calm",
+    "sourceTier": "forecast",
+    "sourceTierLabel": "常规观察期",
+    "badge": "👀 常规观察期 · 当前无未落地官方预告",
+    "pinHeadline": "当前无待落地官方重置预告",
+    "title": "最近一次 Tibo 官方重置落地于 2027-01-01；当前无未到期提前预告",
+    "detail": "当前暂无尚未落地的官方定档预告（第三方历史模型估算未来 7 天概率约 79%，仅供参考非官方承诺）。当监测到新的官方预告、社区未官宣重置或强信号时，顶部将自动弹出对应分级的置顶提示，并在过期后自动撤下。",
     "quote": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
     "author": "@thsottiaux",
     "announcedAt": "2027-01-01T01:06:00Z",
     "startsAt": null,
     "startsAtCst": "",
-    "expiresAt": "2027-01-02T01:06:00Z",
+    "expiresAt": null,
     "sourceUrl": "https://x.com/thsottiaux/status/2138805081932001443",
     "secondarySignal": null,
     "nextWatchWindow": "2027-01-01 元旦假期 / 下一次重要模型或 Codex 客户端发版"
@@ -49,7 +49,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 79,
     "days": 7,
-    "by": "2027-01-08T17:11:18.459Z"
+    "by": "2027-01-09T03:12:29.385Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -364,7 +364,7 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
-      "title": "回旋镖来了，Codex 被曝偷传用户代码，Tibo 重置哥紧急回应：存了， 但没用",
+      "title": "OpenAI承认Codex桌面端在隐私设置关闭后仍上传本地代码变更",
       "source": "虎嗅网",
       "publishedAt": "2027-01-01T01:43:02Z",
       "date": "2027-01-01",
