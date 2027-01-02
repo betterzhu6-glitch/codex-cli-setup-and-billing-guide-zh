@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2027-01-02T03:12:43Z",
-  "checkedAt": "2027-01-02T03:11:54.208Z",
+  "updatedAt": "2027-01-02T10:43:31Z",
+  "checkedAt": "2027-01-02T10:41:39.183Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -31,7 +31,7 @@
     "badge": "👀 常规观察期 · 当前无未落地官方预告",
     "pinHeadline": "当前无待落地官方重置预告",
     "title": "最近一次 Tibo 官方重置落地于 2027-01-01；当前无未到期提前预告",
-    "detail": "当前暂无尚未落地的官方定档预告（第三方历史模型估算未来 7 天概率约 79%，仅供参考非官方承诺）。当监测到新的官方预告、社区未官宣重置或强信号时，顶部将自动弹出对应分级的置顶提示，并在过期后自动撤下。",
+    "detail": "当前暂无尚未落地的官方定档预告（第三方历史模型估算未来 7 天概率约 80%，仅供参考非官方承诺）。当监测到新的官方预告、社区未官宣重置或强信号时，顶部将自动弹出对应分级的置顶提示，并在过期后自动撤下。",
     "quote": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here is to an amazing 2027 ahead of us. Enjoy a full usage reset to start the year in style.",
     "author": "@thsottiaux",
     "announcedAt": "2027-01-01T01:06:00Z",
@@ -47,9 +47,9 @@
   "forecast": {
     "sourceTier": "forecast",
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
-    "probabilityPct": 79,
+    "probabilityPct": 80,
     "days": 7,
-    "by": "2027-01-09T03:12:29.385Z"
+    "by": "2027-01-09T10:43:12.134Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -359,8 +359,8 @@
     {
       "title": "刚刚，Tibo承诺「连续28天发布或重置」，OpenAI遭遇信任危机",
       "source": "36Kr",
-      "publishedAt": "2027-01-01T10:28:53Z",
-      "date": "2027-01-01",
+      "publishedAt": "2027-01-02T07:46:17Z",
+      "date": "2027-01-02",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
