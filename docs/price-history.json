@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "https://goodshopit.online/codex-prices.json",
-  "updatedAt": "2027-01-01T17:12:19Z",
+  "updatedAt": "2027-01-02T17:17:25Z",
   "disclaimer": "仅记录公开商品页接口的真实历史快照，不构造历史数据；最终售价与库存以商品页为准。",
   "labels": {
     "plus": "ChatGPT Plus 本人账号直充｜月付订阅",
@@ -335,6 +335,50 @@
     {
       "date": "2027-01-02",
       "at": "2027-01-01T17:12:19Z",
+      "prices": {
+        "plus": 119.0,
+        "pro5x": 702.0,
+        "pro20x": 1119.0,
+        "pro50x": 3500.0,
+        "credit250": 73.0,
+        "credit500": 142.0,
+        "credit1000": 275.0,
+        "credit2500": 699.0,
+        "credit5000": 1349.0,
+        "credit25000": 6800.0,
+        "api10m_mirai": 8.9,
+        "api50m": 21.9,
+        "api100m_mirai": 39.9,
+        "api10m_zx": 11.9,
+        "api50m_zx": 34.9,
+        "api100m_zx": 49.9,
+        "sms_once": 3.0,
+        "sms_30d": 9.9
+      },
+      "inStock": {
+        "plus": true,
+        "pro5x": true,
+        "pro20x": true,
+        "pro50x": true,
+        "credit250": true,
+        "credit500": true,
+        "credit1000": true,
+        "credit2500": true,
+        "credit5000": true,
+        "credit25000": true,
+        "api10m_mirai": true,
+        "api50m": true,
+        "api100m_mirai": true,
+        "api10m_zx": true,
+        "api50m_zx": true,
+        "api100m_zx": true,
+        "sms_once": true,
+        "sms_30d": true
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "at": "2027-01-02T17:17:25Z",
       "prices": {
         "plus": 119.0,
         "pro5x": 702.0,

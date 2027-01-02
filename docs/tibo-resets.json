@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
-  "updatedAt": "2027-01-02T10:43:31Z",
-  "checkedAt": "2027-01-02T10:41:39.183Z",
+  "updatedAt": "2027-01-02T17:17:23Z",
+  "checkedAt": "2027-01-02T17:16:47.424Z",
   "autoSync": {
     "enabled": true,
     "cadence": "GitHub Actions 每 30 分钟巡检（仅实质变化时更新）+ 前端打开实时直连校对",
@@ -49,7 +49,7 @@
     "disclaimer": "第三方历史间隔统计估算，仅供参考，不构成 OpenAI 官方承诺",
     "probabilityPct": 80,
     "days": 7,
-    "by": "2027-01-09T10:43:12.134Z"
+    "by": "2027-01-09T17:17:09.185Z"
   },
   "openaiStatus": {
     "indicator": "none",
@@ -59,7 +59,7 @@
   "stats": {
     "totalRecorded": 89,
     "lastGlobalResetDate": "2027-01-01T01:06:00.000Z",
-    "daysSinceLast": 1,
+    "daysSinceLast": 2,
     "avgIntervalDays": "约 5.4 天（累计 89 次）",
     "longestWaitDays": 67.7,
     "cooldownNote": "常规冷却 48–72 小时，但假期与重大发版期间可能连续多日触发"
@@ -364,11 +364,11 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNTQ5aDRoZ3JCMlV0bFFlVHlFTWtvNDZ1WnlIZ1NkVzJXZFNxT2hDb2xYY21BeFZfQXltRVVGZUkxU0x5b2RyYlhlS0F1QQ?oc=5"
     },
     {
-      "title": "OpenAI承认Codex桌面端在隐私设置关闭后仍上传本地代码变更",
-      "source": "虎嗅网",
-      "publishedAt": "2027-01-01T01:43:02Z",
+      "title": "回旋镖来了！Codex 被曝偷传用户代码，Tibo 重置哥紧急回应：存了，但没用",
+      "source": "爱范儿",
+      "publishedAt": "2026-12-31T22:42:08Z",
       "date": "2027-01-01",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE40amZlSTVlMUQyejJ4M0xxTlhGcWRmMGU4UE83TVVQUTVYbjU1Sm44Vjh1dEFyaVBQbHZkT0NuZXhvSkczTFBhWXFzdllmOU8tRzcwNg?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9Nb3BzZGdPWlpOMXItZERZSExmQ3ZhZFZCMEpXd3hpczd6RXNIUTFlM3VUX3p4dTRvQ0R0ZlROVndkWjA?oc=5"
     },
     {
       "title": "OpenAI Codex 负责人 Tibo：已安排明日再次重置用户额度",
